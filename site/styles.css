@@ -1339,7 +1339,7 @@ input[type="range"]::-moz-range-thumb {
 .techtree-stage {
   position: relative;
   width: 100%;
-  height: 750px;
+  height: 780px;
   background:
     radial-gradient(ellipse 65% 55% at 72% 28%, rgba(176, 102, 255, 0.09), transparent 70%),
     radial-gradient(ellipse 50% 50% at 45% 65%, rgba(0, 240, 255, 0.06), transparent 70%),
@@ -1360,9 +1360,57 @@ input[type="range"]::-moz-range-thumb {
   height: 100%;
 }
 
+.tt-camera-hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 4;
+  background: rgba(5, 9, 20, 0.84);
+  border: 1px solid rgba(100, 145, 255, 0.22);
+  padding: 5px 9px;
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.tt-cam-hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+  letter-spacing: 0.04em;
+}
+
+.tt-cam-btn {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tt-cam-btn:hover {
+  color: #fff;
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.tt-cam-btn.active {
+  color: #041019;
+  background: var(--cyan);
+  border-color: var(--cyan);
+  font-weight: 700;
+}
+
 .tt-zoom-hud {
   position: absolute;
-  bottom: 38px;
+  bottom: 14px;
   right: 14px;
   display: flex;
   gap: 5px;
@@ -1389,7 +1437,7 @@ input[type="range"]::-moz-range-thumb {
   position: absolute;
   pointer-events: none;
   z-index: 10;
-  max-width: 340px;
+  max-width: 390px;
   background: rgba(5, 9, 20, 0.96);
   border: 1px solid rgba(0, 240, 255, 0.45);
   border-radius: 8px;
@@ -1453,6 +1501,27 @@ input[type="range"]::-moz-range-thumb {
   border: 1px solid var(--violet);
 }
 
+.tt-status-pill.destruction {
+  background: rgba(255, 46, 99, 0.22);
+  color: #ff9eb5;
+  border: 1px solid #ff2e63;
+  box-shadow: 0 0 12px rgba(255, 46, 99, 0.35);
+}
+
+.tt-status-pill.replacement {
+  background: rgba(255, 159, 28, 0.20);
+  color: #ffd485;
+  border: 1px solid #ff9f1c;
+  box-shadow: 0 0 12px rgba(255, 159, 28, 0.30);
+}
+
+.tt-status-pill.reformation {
+  background: rgba(16, 245, 155, 0.18);
+  color: #7efcd0;
+  border: 1px solid #10f59b;
+  box-shadow: 0 0 12px rgba(16, 245, 155, 0.28);
+}
+
 .tt-insp-title {
   font-family: var(--font-display);
   font-size: 1.02rem;
@@ -1466,6 +1535,18 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.74rem;
   color: var(--cyan);
   margin: 3px 0 5px;
+}
+
+.tt-insp-law {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #fde68a;
+  background: rgba(252, 211, 77, 0.08);
+  border-left: 2.5px solid #fcd34d;
+  padding: 5px 9px;
+  border-radius: 0 5px 5px 0;
+  margin: 4px 0 6px;
+  line-height: 1.4;
 }
 
 .tt-insp-desc {

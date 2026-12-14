@@ -4,9 +4,9 @@ Interactive empirical observatory and forecasting dashboard tracking the phase t
 
 ## Core Telemetry & Visualizations
 
-1. **Singularity Trajectory & Recursive Crossover Simulator (2000–2034)**
-   - Composite Singularity Proximity Index (`0–100`, where `100` represents self-sustaining recursive intelligence takeoff).
-   - Interactive parameters for *Recursive LLM R&D Feedback*, *Algorithmic Efficiency Doubling*, and *Agent Deployment Autonomy*.
+1. **3D Tech-Tree & Non-Human-Controlled Singularity Space (2000–2035+)**
+   - Interactive 3D orbit & plan-view observatory (`Z=0` empirical/baseline spine + `±Z` 3D causal divergence wings) mapping 56 nodes and 8 Industrial-Era historical mirrors (`1769–1950`) into three non-human-controlled singularity attractors: **Destruction (`☠`)**, **Replacement (`⟁`)**, and **Reformation (`✦`)**.
+   - Enforces distance-from-timeline probability decay grounded in laws of physics, mathematics, thermodynamics, relativity, and information theory, paired with live Horizon Compression & Acceleration parameters.
 2. **Global Cyberattack Volume (2000–2026)**
    - Tracks the scaling of global intrusion campaigns (`0.05M` → `6,840M/yr`), separating traditional human/scripted botnets from AI-orchestrated & autonomous multi-agent swarms (`54.5%` in 2026), with Linear, Log10, and Per-Organization Weekly views.
 3. **Global Economic Damages from Cyberattacks (2000–2026)**

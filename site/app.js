@@ -129,27 +129,41 @@
   }
 
   // =========================================================================
-  // 1. WAVEFUNCTION Ψ_hist(τ) ⊗ SINGULARITY OBJECT GRAPH CANVAS ENGINE
+  // 1. 3D PERSPECTIVE SINGULARITY MULTIVERSE & NON-HUMAN ATTRACTOR ENGINE
+  //    (Destruction ☠ • Replacement ⟁ • Reformation ✦ • Distance-Decay Laws)
   // =========================================================================
+  const CAM_PRESETS = {
+    iso:   { yaw: -0.35, pitch: 0.50 },
+    top:   { yaw: 0.0,   pitch: 1.48 },
+    side:  { yaw: 0.0,   pitch: 0.06 },
+    front: { yaw: 1.22,  pitch: 0.30 }
+  };
+
   const ttState = {
     trackFilter: "all",
-    inspectedId: "claude-riemann",
+    inspectedId: "replace-technosphere-apex",
     lockedFocusId: null,
     hoveredId: null,
+    camMode: "iso",
+    yaw: CAM_PRESETS.iso.yaw,
+    pitch: CAM_PRESETS.iso.pitch,
+    targetYaw: CAM_PRESETS.iso.yaw,
+    targetPitch: CAM_PRESETS.iso.pitch,
+    autoOrbit: false,
     zoom: 1.0,
     panX: 0,
     panY: 0,
     dragging: false,
+    dragMode: "orbit", // "orbit" | "pan"
     dragMoved: false,
-    dragStartX: 0,
-    dragStartY: 0,
+    dragLastX: 0,
+    dragLastY: 0,
     waves: {
       histWave: true,
       envelopes: true,
       singularity: true,
       policyLag: true,
-      zeroday: true,
-      recursive: true
+      dropLines: true
     },
     screenNodes: [],
     screenAnchors: []
@@ -222,30 +236,29 @@
     document.getElementById("kpiCrossover").textContent = label;
     document.getElementById("kpiCountdown").textContent = `T-${yearsAway} YRS`;
 
-    const kappa = (15.8 * Math.pow(model.growthFactor, 0.55)).toFixed(1);
-    const spanYrs = (186 / Number(kappa)).toFixed(1);
+    const speedup = (15.8 * Math.pow(model.growthFactor, 0.55)).toFixed(1);
+    const spanYrs = (186 / Number(speedup)).toFixed(1);
     const wfEl = document.getElementById("waveFitSummary");
     if (wfEl) {
-      wfEl.textContent = `Historical Wave Compression κ = ${kappa}× (186 yrs → ${spanYrs} yrs) • Phase Fit R² = 0.942`;
+      wfEl.textContent = `Historical Cycle Compression: ${speedup}× faster than 1764–1950 Industrial Era (186 yrs → ${spanYrs} yrs)`;
     }
     const phaseEl = document.getElementById("simWavePhase");
     if (phaseEl) {
       phaseEl.textContent =
         model.growthFactor >= 1.35
-          ? "Wave Regime: Constructive Takeoff Surge"
+          ? "Regime: Accelerated Takeoff Surge"
           : model.growthFactor <= 0.72
-          ? "Wave Regime: Extended Engels' Shear"
-          : "Phase Lock: 1848/1933 Resonance";
+          ? "Regime: Extended Institutional Shear"
+          : "Historical Mirror: 1848/1933 Peak";
     }
   }
 
-  // Dedicated 2000 -> 2034.6 Panoramic X-Axis:
-  // [2000..2026] -> 0.00..0.55 (Observed Graph) | Vertical Wall at 0.55 | [2026..2034.6] -> 0.55..1.00 (Wave Packet Basins)
+  // Normalized X timeline [2000..2026] -> [0..0.54], [2026..2034.6] -> [0.54..1.0]
   function yearToNormX(yr) {
     if (yr <= 2026) {
-      return Math.max(0, ((yr - 2000) / 26) * 0.55);
+      return Math.max(0, ((yr - 2000) / 26) * 0.54);
     }
-    return 0.55 + Math.min(1, (yr - 2026) / 8.6) * 0.45;
+    return 0.54 + Math.min(1, (yr - 2026) / 8.6) * 0.46;
   }
 
   function effectiveNodeYear(node, growthFactor) {
@@ -253,7 +266,7 @@
     if (baseYr <= 2026) return baseYr;
     const dt = baseYr - 2026;
     const scaled = 2026 + dt / Math.pow(growthFactor, 0.65);
-    return Math.max(2026.25, Math.min(2034.4, scaled));
+    return Math.max(2026.22, Math.min(2034.5, scaled));
   }
 
   function findItemById(id) {
@@ -264,6 +277,21 @@
     );
   }
 
+  function getGoverningLawText(node) {
+    if (node.scienceLaw) return node.scienceLaw;
+    if (node.status === "hist") {
+      return "Kondratiev–Schumpeter Technological Diffusion & Institutional Lag Scaling (15.8× Cycle Compression)";
+    }
+    const trackFallbacks = {
+      ai: "Kaplan–Chinchilla Neural Scaling Power Laws (L ∝ C^-α) & Recursive Compute Feedback",
+      science: "Information-Theoretic Search Compression & Machine-Checked Formal Proof Verification (Lean 4)",
+      cyber: "Automated Exploit Discovery Throughput (>3,500× Human Audit Speed) vs. Patch Diffusion Latency",
+      labor: "Task-Substitution Elasticity & Cognitive Token Cost Falling Below Biological Subsistence Wage Floor",
+      society: "Control-System Phase Lag & Monetary Polarity Inversion (ε_t = R*(P_t) − R_actual)"
+    };
+    return trackFallbacks[node.track] || "Physical & Computational Scaling Constraints";
+  }
+
   function updateTechTreeInspector(nodeId) {
     const dag = D.techTreeDag;
     const node = findItemById(nodeId);
@@ -272,28 +300,59 @@
     const effYr = effectiveNodeYear(node, model.growthFactor);
 
     const statusEl = document.getElementById("ttInspStatus");
-    const pillCls = node.status === "hist" ? "pending" : node.status;
+    let pillCls = node.status === "hist" ? "pending" : node.status;
+    let badgeTxt = "";
+
+    if (node.singularityClass === "destruction") {
+      pillCls = "destruction";
+      badgeTxt = node.isSingularityApex
+        ? "☠ NON-HUMAN DESTRUCTION SINGULARITY"
+        : "☠ DESTRUCTION BRANCH (+Z FAR)";
+    } else if (node.singularityClass === "replacement") {
+      pillCls = "replacement";
+      badgeTxt = node.isSingularityApex
+        ? "⟁ NON-HUMAN REPLACEMENT SINGULARITY"
+        : "⟁ REPLACEMENT BRANCH (+Z CANOPY)";
+    } else if (node.singularityClass === "reformation") {
+      pillCls = "reformation";
+      badgeTxt = node.isSingularityApex
+        ? "✦ NON-HUMAN REFORMATION SINGULARITY"
+        : "✦ REFORMATION BRANCH (−Z)";
+    } else {
+      const statusLabels = {
+        achieved: "EMPIRICAL BREAKTHROUGH (Z=0)",
+        rupture: "EMPIRICAL RUPTURE (Z=0)",
+        pending: "PENDING FRONTIER (Z=0)",
+        post: "POST-SINGULARITY SPINE (Z=0)",
+        hist: "1764–1950 HISTORICAL MIRROR"
+      };
+      badgeTxt = statusLabels[node.status] || node.status.toUpperCase();
+    }
     statusEl.className = "tt-status-pill " + pillCls;
-    const statusLabels = {
-      achieved: "ACHIEVED BREAKTHROUGH",
-      rupture: "STRUCTURAL RUPTURE",
-      pending: "PENDING FRONTIER",
-      post: "WAVE BASIN |Ψ₂|²",
-      hist: "18th–20th C. REFERENCE WAVE ECHO"
-    };
-    statusEl.textContent = statusLabels[node.status] || node.status.toUpperCase();
+    statusEl.textContent = badgeTxt;
 
     const diffVal = node.diff !== undefined ? node.diff : node.waveAmp;
+    const zVal = node.z || 0;
     const yrTxt =
       node.status === "hist"
-        ? `Historical ${node.histYear} → Phase-Mapped to ${effYr.toFixed(1)}`
+        ? `Historical ${node.histYear} → Mapped to ${effYr.toFixed(1)}`
         : effYr <= 2026
         ? `Year ${Math.floor(effYr)}`
-        : `Wave-Projected ~${formatYearQuarter(effYr)}`;
+        : `Projected ~${formatYearQuarter(effYr)}`;
+    const probSegment =
+      node.probPct !== undefined
+        ? ` • |Z|=${Math.abs(zVal)} Divergence → Prob: ${node.probPct}%`
+        : " • Z=0 Baseline Spine";
+
     document.getElementById("ttInspCoords").textContent =
-      `${yrTxt} • Difficulty / Wave Amplitude: ${Math.round(diffVal)} / 150 • ${dag.tracks[node.track].label}`;
+      `${yrTxt} • Difficulty: ${Math.round(diffVal)} / 155${probSegment}`;
     document.getElementById("ttInspTitle").textContent = node.title;
     document.getElementById("ttInspMetric").textContent = node.metric;
+
+    const lawEl = document.getElementById("ttInspLaw");
+    if (lawEl) {
+      lawEl.textContent = "Governing Science / Math / Physics Law: " + getGoverningLawText(node);
+    }
     document.getElementById("ttInspDesc").textContent = node.desc;
 
     let prevIds = [];
@@ -303,7 +362,6 @@
     } else {
       prevIds = dag.edges.filter((e) => e[1] === node.id).map((e) => e[0]);
       nextIds = dag.edges.filter((e) => e[0] === node.id).map((e) => e[1]);
-      // Also attach matching historical wave echoes as upstream reference!
       (dag.historicalWaveAnchors || []).forEach((a) => {
         if ((a.resonatesWith || []).includes(node.id)) prevIds.unshift(a.id);
       });
@@ -311,6 +369,7 @@
 
     const fillJumpChips = (containerId, ids, emptyText) => {
       const el = document.getElementById(containerId);
+      if (!el) return;
       el.innerHTML = "";
       if (!ids.length) {
         const sp = document.createElement("span");
@@ -330,14 +389,13 @@
           ttState.inspectedId = target.id;
           ttState.lockedFocusId = target.id;
           updateTechTreeInspector(target.id);
-          drawMasterTechTree(performance.now());
         });
         el.appendChild(btn);
       });
     };
 
-    fillJumpChips("ttInspPrev", prevIds, "18th-C. Reference Wave Origin");
-    fillJumpChips("ttInspNext", nextIds, "Post-Singularity Attractor");
+    fillJumpChips("ttInspPrev", prevIds, "Foundational Empirical Origin");
+    fillJumpChips("ttInspNext", nextIds, "Terminal Singularity Attractor");
   }
 
   function getConnectedSet(focusId) {
@@ -380,103 +438,16 @@
   function nodeMatchesFilter(node) {
     const f = ttState.trackFilter;
     if (f === "all") return true;
-    if (f === "pending") return node.status === "pending" || node.status === "post";
+    if (f === "spine") return (node.z || 0) === 0;
+    if (f === "destruction") return node.singularityClass === "destruction";
+    if (f === "replacement") return node.singularityClass === "replacement";
+    if (f === "reformation") return node.singularityClass === "reformation";
+    if (f === "society_labor") return node.track === "labor" || node.track === "society";
     return node.track === f;
   }
 
-  function drawSmoothWave(ctx, pts, strokeColor, lineWidth, dash, fillBottomY, fillRgba) {
-    if (pts.length < 2) return;
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 0; i < pts.length - 1; i++) {
-      const xc = (pts[i].x + pts[i + 1].x) / 2;
-      const yc = (pts[i].y + pts[i + 1].y) / 2;
-      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
-    }
-    const last = pts[pts.length - 1];
-    ctx.lineTo(last.x, last.y);
-
-    if (fillBottomY !== null && fillRgba) {
-      ctx.save();
-      ctx.lineTo(last.x, fillBottomY);
-      ctx.lineTo(pts[0].x, fillBottomY);
-      ctx.closePath();
-      const grad = ctx.createLinearGradient(0, 40, 0, fillBottomY);
-      grad.addColorStop(0, fillRgba);
-      grad.addColorStop(1, "rgba(5, 8, 17, 0.0)");
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 0; i < pts.length - 1; i++) {
-        const xc = (pts[i].x + pts[i + 1].x) / 2;
-        const yc = (pts[i].y + pts[i + 1].y) / 2;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
-      }
-      ctx.lineTo(last.x, last.y);
-    }
-
-    if (dash) ctx.setLineDash(dash);
-    ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Draw glowing organic probability wave-packet basin (|Ψ_1|², |Ψ_2|²) around future node clusters
-  function drawWavePacketBasin(ctx, pts, strokeColor, glowRgba, labelText, pulse) {
-    if (!pts.length) return;
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    pts.forEach((p) => {
-      if (p.x < minX) minX = p.x;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.y > maxY) maxY = p.y;
-    });
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
-    const rx = Math.max(68, (maxX - minX) / 2 + 44 + pulse * 4);
-    const ry = Math.max(62, (maxY - minY) / 2 + 40 + pulse * 4);
-
-    ctx.save();
-    ctx.beginPath();
-    // Organic tilted super-ellipse contour
-    const steps = 48;
-    for (let i = 0; i <= steps; i++) {
-      const ang = (i / steps) * Math.PI * 2;
-      const wobble = 1 + 0.055 * Math.sin(3 * ang + 0.7);
-      const px = cx + rx * wobble * Math.cos(ang);
-      const py = cy + ry * wobble * Math.sin(ang) - 0.12 * rx * Math.cos(ang);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-
-    const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(rx, ry));
-    grad.addColorStop(0, glowRgba);
-    grad.addColorStop(0.7, "rgba(120, 80, 220, 0.05)");
-    grad.addColorStop(1, "rgba(10, 16, 36, 0.01)");
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash([8, 5]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = strokeColor;
-    ctx.font = '700 10px "JetBrains Mono", monospace';
-    ctx.textAlign = "center";
-    ctx.fillText(labelText, cx, cy - ry - 7);
-    ctx.restore();
-  }
-
-  // Evaluate continuous 18th–20th C. Historical Reference Wavefunction Ψ_hist(τ(t)) across t in [2000..2034.4]
-  function evalHistoricalReferenceWave(yr, anchors, growthFactor) {
+  // Evaluate 1764–1950 Historical Reference Mirror along Z = 0
+  function evalHistoricalReferenceMirror(yr, anchors, growthFactor) {
     const pts = anchors.map((a) => ({
       t: effectiveNodeYear(a, growthFactor),
       y: a.waveAmp
@@ -496,26 +467,165 @@
         }
       }
     }
-    // Superimpose Kondratiev / Schumpeterian reference wave harmonic
-    const freq = yr <= 2026 ? 1.15 : 2.35;
-    const amp = yr <= 2026 ? 4.8 : 7.4;
-    const harmonic = amp * Math.sin((yr - 2001.2) * freq);
-    return Math.max(4, Math.min(149, base + harmonic));
+    const freq = yr <= 2026 ? 1.12 : 2.2;
+    const amp = yr <= 2026 ? 4.2 : 6.4;
+    return Math.max(4, Math.min(150, base + amp * Math.sin((yr - 2001.2) * freq)));
   }
 
-  function drawMasterTechTree(pulsePhase) {
+  function create3DProjector(W, H) {
+    const worldSpanX = 1130;
+    const worldSpanY = 335;
+    const worldSpanZ = 275;
+    const maxY = 155;
+    const maxZ = 115;
+
+    const baseScale = Math.min(W / 1220, H / 735);
+    const fov = 1180 * baseScale * ttState.zoom;
+    const camDist = 1320;
+    const cy = Math.cos(ttState.yaw);
+    const sy = Math.sin(ttState.yaw);
+    const cp = Math.cos(ttState.pitch);
+    const sp = Math.sin(ttState.pitch);
+    const cxScreen = W * 0.50 + ttState.panX;
+    const cyScreen = H * 0.535 + ttState.panY;
+
+    function toWorld(yr, yVal, zVal) {
+      const wx = (yearToNormX(yr) - 0.50) * worldSpanX;
+      const wy = (yVal / maxY - 0.37) * worldSpanY;
+      const wz = ((zVal || 0) / maxZ) * worldSpanZ;
+      return { wx, wy, wz };
+    }
+
+    function projectWorld(wx, wy, wz) {
+      const x1 = wx * cy + wz * sy;
+      const z1 = -wx * sy + wz * cy;
+      const y2 = wy * cp + z1 * sp;
+      const zCam = -wy * sp + z1 * cp;
+      const scale = fov / Math.max(160, camDist + zCam);
+      return {
+        x: cxScreen + x1 * scale,
+        y: cyScreen - y2 * scale,
+        zCam,
+        scale
+      };
+    }
+
+    function project(yr, yVal, zVal) {
+      const w = toWorld(yr, yVal, zVal);
+      return projectWorld(w.wx, w.wy, w.wz);
+    }
+
+    return { toWorld, projectWorld, project, baseScale };
+  }
+
+  function draw3DPolyline(ctx, pts3d, proj, strokeColor, lineWidth, dash) {
+    if (pts3d.length < 2) return;
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < pts3d.length; i++) {
+      const p = proj.project(pts3d[i].yr, pts3d[i].y, pts3d[i].z || 0);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    if (dash) ctx.setLineDash(dash);
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw3DQuad(ctx, corners, proj, fillStyle, strokeStyle, lineWidth, dash) {
+    const p = corners.map((c) => proj.project(c[0], c[1], c[2]));
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(p[0].x, p[0].y);
+    ctx.lineTo(p[1].x, p[1].y);
+    ctx.lineTo(p[2].x, p[2].y);
+    ctx.lineTo(p[3].x, p[3].y);
+    ctx.closePath();
+    if (fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle) {
+      if (dash) ctx.setLineDash(dash);
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth || 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Draw true 3D wireframe latitude/longitude ellipsoid dome in world space
+  function draw3DWireframeDome(ctx, proj, centerYr, centerY, centerZ, rYr, rY, rZ, strokeColor, fillRgba, labelText, pulse) {
+    const c = proj.project(centerYr, centerY, centerZ);
+    const breathe = 1 + pulse * 0.035;
+    const steps = 36;
+
+    const edgeX = proj.project(centerYr + rYr, centerY, centerZ);
+    const edgeY = proj.project(centerYr, centerY + rY, centerZ);
+    const approxR = Math.max(42, Math.hypot(edgeX.x - c.x, edgeX.y - c.y), Math.hypot(edgeY.x - c.x, edgeY.y - c.y));
+    ctx.save();
+    const grad = ctx.createRadialGradient(c.x, c.y, 4, c.x, c.y, approxR);
+    grad.addColorStop(0, fillRgba);
+    grad.addColorStop(1, "rgba(6, 10, 24, 0.0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, approxR, 0, Math.PI * 2);
+    ctx.fill();
+
+    const rings = [
+      (ang) => [centerYr + rYr * breathe * Math.cos(ang), centerY + rY * breathe * Math.sin(ang), centerZ],
+      (ang) => [centerYr + rYr * breathe * Math.cos(ang), centerY, centerZ + rZ * breathe * Math.sin(ang)],
+      (ang) => [centerYr, centerY + rY * breathe * Math.cos(ang), centerZ + rZ * breathe * Math.sin(ang)]
+    ];
+
+    rings.forEach((fn, idx) => {
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const ang = (i / steps) * Math.PI * 2;
+        const [yr, yv, zv] = fn(ang);
+        const pt = proj.project(yr, yv, zv);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.setLineDash(idx === 0 ? [7, 4] : [3, 5]);
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = idx === 0 ? 1.45 : 0.95;
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    if (labelText) {
+      const topPt = proj.project(centerYr, centerY + rY * 1.08, centerZ);
+      ctx.fillStyle = strokeColor;
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.fillText(labelText, topPt.x, topPt.y - 6);
+    }
+    ctx.restore();
+  }
+
+  function drawMasterTechTree(ts) {
     const canvas = document.getElementById("singularityTechTreeCanvas");
     if (!canvas) return;
     const stage = document.getElementById("techTreeStage");
     const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const W = Math.max(320, Math.floor(rect.width));
-    const H = Math.max(460, Math.floor(rect.height));
+    const H = Math.max(480, Math.floor(rect.height));
 
     if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
       canvas.width = W * dpr;
       canvas.height = H * dpr;
     }
+
+    if (ttState.autoOrbit && !ttState.dragging) {
+      ttState.targetYaw += 0.0028;
+      if (ttState.targetYaw > Math.PI) ttState.targetYaw -= Math.PI * 2;
+    }
+    ttState.yaw += (ttState.targetYaw - ttState.yaw) * 0.14;
+    ttState.pitch += (ttState.targetPitch - ttState.pitch) * 0.14;
 
     const ctx = canvas.getContext("2d");
     ctx.save();
@@ -525,128 +635,290 @@
     const model = computeSingularityForecast();
     updateSimulatorReadout(model);
 
-    const padL = 44, padR = 20, padT = 38, padB = 36;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxY = 155;
-
-    const toX = (yr) => {
-      const base = padL + yearToNormX(yr) * plotW;
-      return (base - W / 2) * ttState.zoom + W / 2 + ttState.panX;
-    };
-    const toY = (val) => {
-      const base = padT + (1 - val / maxY) * plotH;
-      return (base - H / 2) * ttState.zoom + H / 2 + ttState.panY;
-    };
-
-    const yBottom = toY(0);
-    const yTop = toY(maxY);
-    const x2026 = toX(2026);
-    const xCross = toX(Math.min(2034.5, model.crossoverDecimal));
-    const pulse = 0.5 + 0.5 * Math.sin((pulsePhase || 0) * 0.0042);
-
-    // Future Wave-Projection Field Tint (Right of 2026 Phase Boundary)
-    ctx.fillStyle = "rgba(140, 82, 255, 0.04)";
-    ctx.fillRect(x2026, yTop, Math.max(0, toX(2034.6) - x2026), yBottom - yTop);
-
-    // Top Synchronized Historical Reference Wave Phase Ruler τ(t)
+    const proj = create3DProjector(W, H);
+    const pulse = 0.5 + 0.5 * Math.sin((ts || 0) * 0.0042);
     const dag = D.techTreeDag;
     const anchors = dag.historicalWaveAnchors || [];
+
+    // =====================================================================
+    // 1. 3D PERSPECTIVE FLOOR DECK (Y=0) & DISTANCE-PROBABILITY DECAY BANDS
+    // =====================================================================
+    draw3DQuad(
+      ctx,
+      [[2000, 0, 50], [2034.6, 0, 50], [2034.6, 0, 115], [2000, 0, 115]],
+      proj,
+      "rgba(255, 46, 99, 0.048)",
+      "rgba(255, 46, 99, 0.18)",
+      0.9
+    );
+    draw3DQuad(
+      ctx,
+      [[2000, 0, 20], [2034.6, 0, 20], [2034.6, 0, 50], [2000, 0, 50]],
+      proj,
+      "rgba(255, 159, 28, 0.045)",
+      "rgba(255, 159, 28, 0.17)",
+      0.9
+    );
+    draw3DQuad(
+      ctx,
+      [[2000, 0, -20], [2034.6, 0, -20], [2034.6, 0, 20], [2000, 0, 20]],
+      proj,
+      "rgba(0, 240, 255, 0.042)",
+      "rgba(0, 240, 255, 0.18)",
+      1.0
+    );
+    draw3DQuad(
+      ctx,
+      [[2000, 0, -112], [2034.6, 0, -112], [2034.6, 0, -20], [2000, 0, -20]],
+      proj,
+      "rgba(16, 245, 155, 0.045)",
+      "rgba(16, 245, 155, 0.17)",
+      0.9
+    );
+
+    [-112, -80, -48, -20, 0, 20, 50, 82, 115].forEach((zv) => {
+      const col =
+        zv === 0
+          ? "rgba(0, 240, 255, 0.34)"
+          : zv > 50
+          ? "rgba(255, 46, 99, 0.14)"
+          : zv > 0
+          ? "rgba(255, 159, 28, 0.14)"
+          : "rgba(16, 245, 155, 0.14)";
+      draw3DPolyline(
+        ctx,
+        [{ yr: 2000, y: 0, z: zv }, { yr: 2034.6, y: 0, z: zv }],
+        proj,
+        col,
+        zv === 0 ? 1.5 : 0.85,
+        zv === 0 ? null : [4, 5]
+      );
+    });
+
+    const xTicks = [2000, 2004, 2008, 2012, 2016, 2020, 2023, 2026, 2028, 2030, 2032, 2034];
     ctx.save();
-    ctx.fillStyle = "rgba(252, 211, 77, 0.78)";
-    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    xTicks.forEach((yr) => {
+      const is2026 = yr === 2026;
+      draw3DPolyline(
+        ctx,
+        [{ yr, y: 0, z: -112 }, { yr, y: 0, z: 115 }],
+        proj,
+        is2026 ? "rgba(255, 255, 255, 0.65)" : "rgba(125, 165, 255, 0.10)",
+        is2026 ? 1.8 : 0.85,
+        null
+      );
+      const lblPt = proj.project(yr, 0, -120);
+      ctx.fillStyle = is2026 ? "#ffffff" : yr > 2026 ? "#d3a8ff" : "#7e91b8";
+      ctx.font = is2026
+        ? '700 10.5px "JetBrains Mono", monospace'
+        : '10px "JetBrains Mono", monospace';
+      ctx.textAlign = "center";
+      ctx.fillText(yr > 2026 ? yr + "*" : String(yr), lblPt.x, lblPt.y + 8);
+    });
+
+    const laneLabels = [
+      { yr: 2001.2, z: 96,  col: "rgba(255, 110, 145, 0.88)", txt: "☠ +Z FAR: DESTRUCTION SINGULARITY TAIL (P DECAYS 26% → 3.6%)" },
+      { yr: 2001.2, z: 36,  col: "rgba(255, 190, 92, 0.88)",  txt: "⟁ +Z CANOPY: REPLACEMENT SINGULARITY DRIFT (P: 54% → 14.2%)" },
+      { yr: 2001.2, z: 0,   col: "rgba(120, 235, 255, 0.85)", txt: "Z=0 SPINE: OBSERVED TIMELINE (2000–2026) & BASELINE" },
+      { yr: 2001.2, z: -86, col: "rgba(95, 248, 185, 0.88)",  txt: "✦ −Z WING: REFORMATION SINGULARITY CORRIDOR (P: 56% → 8.2%)" }
+    ];
+    ctx.font = '700 9.2px "JetBrains Mono", monospace';
     ctx.textAlign = "left";
-    ctx.fillText("Ψ_hist REFERENCE PHASE τ(t):", padL, yTop - 13);
-    anchors.forEach((a) => {
-      const ax = toX(effectiveNodeYear(a, model.growthFactor));
-      if (ax > padL + 175 && ax < W - 36) {
-        ctx.fillStyle = "rgba(252, 211, 77, 0.72)";
-        ctx.textAlign = "center";
-        ctx.fillText(`≈${a.histYear}`, ax, yTop - 13);
-      }
+    laneLabels.forEach((ll) => {
+      const pt = proj.project(ll.yr, 0, ll.z);
+      ctx.fillStyle = ll.col;
+      ctx.fillText(ll.txt, pt.x + 2, pt.y - 2);
     });
     ctx.restore();
 
-    // Horizontal Difficulty Ceiling Grid
-    ctx.font = '10px "JetBrains Mono", monospace';
-    [0, 25, 50, 75, 100, 125, 150].forEach((yv) => {
-      const py = toY(yv);
-      ctx.beginPath();
-      ctx.moveTo(padL - 4, py);
-      ctx.lineTo(W - padR, py);
-      if (yv === 100) {
-        ctx.strokeStyle = "rgba(255, 59, 107, 0.58)";
-        ctx.lineWidth = 1.4;
-        ctx.setLineDash([7, 5]);
-      } else {
-        ctx.strokeStyle = "rgba(120, 160, 255, 0.07)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([]);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = yv === 100 ? "#ff7b9c" : "#6d81ab";
-      ctx.textAlign = "right";
-      ctx.fillText(String(yv), padL - 7, py + 3);
+    draw3DPolyline(
+      ctx,
+      [{ yr: 2000, y: 0, z: 0 }, { yr: 2000, y: 152, z: 0 }],
+      proj,
+      "rgba(130, 170, 255, 0.35)",
+      1.2,
+      null
+    );
+    ctx.save();
+    ctx.font = '9.5px "JetBrains Mono", monospace';
+    ctx.textAlign = "right";
+    [0, 50, 100, 150].forEach((yv) => {
+      const p = proj.project(2000, yv, 0);
+      ctx.fillStyle = yv === 100 ? "#ff7b9c" : "#7e91b8";
+      ctx.fillText(yv === 100 ? "100 (HUMAN LIMIT)" : String(yv), p.x - 7, p.y + 3);
     });
+    ctx.restore();
 
-    ctx.fillStyle = "rgba(255, 105, 145, 0.85)";
-    ctx.textAlign = "left";
-    ctx.font = '600 10px "JetBrains Mono", monospace';
-    ctx.fillText("▲ 100 = PEAK HUMAN SPECIES CEILING & SINGULARITY THRESHOLD", padL + 8, toY(100) - 6);
+    draw3DQuad(
+      ctx,
+      [[2000, 100, -112], [2034.6, 100, -112], [2034.6, 100, 115], [2000, 100, 115]],
+      proj,
+      "rgba(255, 59, 107, 0.018)",
+      "rgba(255, 59, 107, 0.38)",
+      1.15,
+      [7, 5]
+    );
 
-    // Vertical Modern Timeline Grid + Prominent 2026 Phase Wall
-    const xTicks = [2000, 2004, 2008, 2012, 2016, 2020, 2023, 2026, 2028, 2030, 2032, 2034];
-    xTicks.forEach((yr) => {
-      const px = toX(yr);
-      ctx.beginPath();
-      ctx.moveTo(px, yTop);
-      ctx.lineTo(px, yBottom);
-      if (yr === 2026) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.lineWidth = 2.0;
-        ctx.setLineDash([]);
-      } else {
-        ctx.strokeStyle = "rgba(120, 160, 255, 0.065)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([]);
-      }
-      ctx.stroke();
-
-      ctx.fillStyle = yr === 2026 ? "#ffffff" : yr > 2026 ? "#c699ff" : "#7e91b8";
-      ctx.textAlign = "center";
-      ctx.font = yr === 2026 ? '700 10.5px "JetBrains Mono", monospace' : '10px "JetBrains Mono", monospace';
-      ctx.fillText(yr > 2026 ? yr + "*" : String(yr), px, yBottom + 16);
-    });
-
-    // Phase Wall Label & Crossover Laser
+    // =====================================================================
+    // 2. 3D VERTICAL X = 2026 GLASS PHASE WALL & CROSSOVER GATE
+    // =====================================================================
+    draw3DQuad(
+      ctx,
+      [[2026, 0, -112], [2026, 0, 115], [2026, 154, 115], [2026, 154, -112]],
+      proj,
+      "rgba(215, 235, 255, 0.045)",
+      "rgba(255, 255, 255, 0.55)",
+      1.5
+    );
+    draw3DPolyline(
+      ctx,
+      [{ yr: 2026, y: 0, z: 0 }, { yr: 2026, y: 154, z: 0 }],
+      proj,
+      "rgba(255, 255, 255, 0.88)",
+      2.1,
+      null
+    );
+    const top2026 = proj.project(2026, 155, 0);
+    ctx.save();
     ctx.fillStyle = "#ffffff";
     ctx.font = '700 10px "JetBrains Mono", monospace';
-    ctx.textAlign = "right";
-    ctx.fillText("OBSERVED GRAPH (2000–2026) ◂", x2026 - 8, yBottom - 8);
-    ctx.fillStyle = "#d9b3ff";
-    ctx.textAlign = "left";
-    ctx.fillText("▸ WAVE-PROJECTED BASINS (2027–2035)", x2026 + 8, yBottom - 8);
+    ctx.textAlign = "center";
+    ctx.fillText("OBSERVED PAST (2000–2026) ◂  |  ▸ NON-HUMAN FORECAST (2027–2035)", top2026.x, top2026.y - 6);
+    ctx.restore();
 
     if (model.crossoverDecimal <= 2034.6) {
+      const cxYr = model.crossoverDecimal;
+      draw3DQuad(
+        ctx,
+        [[cxYr, 0, -85], [cxYr, 0, 85], [cxYr, 148, 85], [cxYr, 148, -85]],
+        proj,
+        "rgba(0, 240, 255, 0.025)",
+        "rgba(0, 240, 255, 0.42)",
+        1.2,
+        [5, 4]
+      );
+      const crossTop = proj.project(cxYr, 149, 0);
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(xCross, yTop);
-      ctx.lineTo(xCross, yBottom);
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.58)";
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([5, 4]);
-      ctx.stroke();
       ctx.fillStyle = "#00f0ff";
-      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.font = '700 9.8px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
-      ctx.fillText(`⚡ SINGULARITY ${formatYearQuarter(model.crossoverDecimal)}`, xCross + 6, yTop + 14);
+      ctx.fillText(`⚡ SINGULARITY CROSSOVER ${formatYearQuarter(cxYr)}`, crossTop.x + 5, crossTop.y + 2);
       ctx.restore();
     }
 
     // =====================================================================
-    // 2. COMPUTE NODE POSITIONS & DRAW FUTURE WAVE-PACKET BASINS |Ψ₁|², |Ψ₂|²
+    // 3. 3D HORIZON WIREFRAME DOMES & Z=0 TRAJECTORY / HISTORICAL MIRROR
+    // =====================================================================
+    if (ttState.waves.envelopes) {
+      const gScale = 1 / Math.pow(model.growthFactor, 0.65);
+      draw3DWireframeDome(
+        ctx,
+        proj,
+        2026 + 2.5 * gScale,
+        112,
+        0,
+        1.45 * gScale,
+        26,
+        36,
+        "rgba(0, 240, 255, 0.48)",
+        "rgba(0, 240, 255, 0.09)",
+        "NEAR-SINGULARITY HORIZON",
+        pulse
+      );
+      draw3DWireframeDome(
+        ctx,
+        proj,
+        Math.min(2033.6, 2026 + 6.5 * gScale),
+        130,
+        0,
+        1.85,
+        26,
+        44,
+        "rgba(192, 124, 255, 0.52)",
+        "rgba(176, 102, 255, 0.10)",
+        "POST-SINGULARITY CORE",
+        1 - pulse
+      );
+    }
+
+    const screenAnchors = [];
+    if (ttState.waves.histWave && anchors.length) {
+      const mirrorPts = [];
+      for (let yr = 2000; yr <= 2034.4; yr += 0.3) {
+        mirrorPts.push({
+          yr,
+          y: evalHistoricalReferenceMirror(yr, anchors, model.growthFactor),
+          z: 0
+        });
+      }
+      draw3DPolyline(ctx, mirrorPts, proj, "rgba(252, 211, 77, 0.72)", 2.1, [7, 4]);
+
+      anchors.forEach((a) => {
+        const effT = effectiveNodeYear(a, model.growthFactor);
+        const yVal = evalHistoricalReferenceMirror(effT, anchors, model.growthFactor);
+        const pt = proj.project(effT, yVal, 0);
+        screenAnchors.push({
+          node: a,
+          x: pt.x,
+          y: pt.y,
+          zCam: pt.zCam,
+          scale: pt.scale,
+          effYr: effT,
+          yVal,
+          zVal: 0,
+          visible: true
+        });
+      });
+    }
+    ttState.screenAnchors = screenAnchors;
+
+    if (ttState.waves.policyLag) {
+      const mlEvals = evaluateAllMlEpochs().filter((e) => e.year >= 2000);
+      const lagPts = [{ yr: 2000, y: 28, z: 0 }].concat(
+        mlEvals.map((e) => ({ yr: e.year, y: Math.min(150, e.score), z: 0 }))
+      );
+      draw3DPolyline(ctx, lagPts, proj, "rgba(255, 59, 107, 0.50)", 2.0, [3, 3]);
+    }
+
+    if (ttState.waves.singularity) {
+      const histPts = D.years.map((yr, i) => ({
+        yr,
+        y: D.singularityIndex.historical[i],
+        z: 0
+      }));
+      ctx.save();
+      ctx.beginPath();
+      histPts.forEach((pt, idx) => {
+        const p = proj.project(pt.yr, pt.y, 0);
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      const pEndFloor = proj.project(2026, 0, 0);
+      const pStartFloor = proj.project(2000, 0, 0);
+      ctx.lineTo(pEndFloor.x, pEndFloor.y);
+      ctx.lineTo(pStartFloor.x, pStartFloor.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(0, 240, 255, 0.085)";
+      ctx.fill();
+      ctx.restore();
+
+      draw3DPolyline(ctx, histPts, proj, "#00f0ff", 2.9, null);
+
+      const futurePts = [];
+      const fPts = model.forecastPoints;
+      for (let yr = 2026; yr <= 2034.3; yr += 0.2) {
+        const idx = Math.min(fPts.length - 2, Math.max(0, Math.floor(yr - 2026)));
+        const frac = yr - (2026 + idx);
+        const trendVal = fPts[idx].val + (fPts[idx + 1].val - fPts[idx].val) * Math.min(1, frac);
+        const env = yr > 2029.0 ? Math.min(13, (yr - 2029.0) * 3.8) : 1.8 * (yr - 2026);
+        const osc = env * Math.sin((yr - 2026) * 3.3);
+        futurePts.push({ yr, y: Math.max(66, Math.min(153, trendVal + osc)), z: 0 });
+      }
+      draw3DPolyline(ctx, futurePts, proj, "#c882ff", 3.0, null);
+    }
+
+    // =====================================================================
+    // 4. PROJECT 3D NODES, FLOOR DROP-PINS & DEPTH-SORTED 3D BEZIER BRANCHES
     // =====================================================================
     const focusId = ttState.hoveredId || ttState.lockedFocusId;
     const connectedSet = getConnectedSet(focusId);
@@ -655,84 +927,173 @@
     const screenNodes = [];
     dag.nodes.forEach((n) => {
       const effYr = effectiveNodeYear(n, model.growthFactor);
-      const sx = toX(effYr);
-      const sy = toY(n.diff);
+      const zVal = n.z || 0;
+      const p = proj.project(effYr, n.diff, zVal);
+      const pFloor = proj.project(effYr, 0, zVal);
       const visible = nodeMatchesFilter(n);
-      const item = { node: n, x: sx, y: sy, effYr, visible };
+      const item = {
+        node: n,
+        x: p.x,
+        y: p.y,
+        floorX: pFloor.x,
+        floorY: pFloor.y,
+        zCam: p.zCam,
+        scale: p.scale,
+        effYr,
+        yVal: n.diff,
+        zVal,
+        visible
+      };
       posMap[n.id] = item;
       screenNodes.push(item);
     });
     ttState.screenNodes = screenNodes;
 
-    if (ttState.waves.envelopes) {
-      const c1Pts = screenNodes.filter((s) => s.visible && s.node.cluster === 1);
-      const c2Pts = screenNodes.filter((s) => s.visible && s.node.cluster === 2);
-      drawWavePacketBasin(
-        ctx,
-        c1Pts,
-        "rgba(0, 240, 255, 0.52)",
-        "rgba(0, 240, 255, 0.11)",
-        "|Ψ₁|² NEAR-SINGULARITY WAVE PACKET",
-        pulse
-      );
-      drawWavePacketBasin(
-        ctx,
-        c2Pts,
-        "rgba(192, 124, 255, 0.58)",
-        "rgba(176, 102, 255, 0.13)",
-        "|Ψ₂|² POST-SINGULARITY ATTRACTOR BASIN",
-        1 - pulse
-      );
+    if (ttState.waves.dropLines) {
+      screenNodes.forEach((item) => {
+        if (!item.visible) return;
+        const { node, x, y, floorX, floorY, zVal } = item;
+        const inLineage = !focusId || connectedSet.has(node.id);
+        if (focusId && !inLineage && !node.isSingularityApex) return;
+
+        const baseCol =
+          node.singularityClass === "destruction"
+            ? "rgba(255, 46, 99, 0.34)"
+            : node.singularityClass === "replacement"
+            ? "rgba(255, 159, 28, 0.34)"
+            : node.singularityClass === "reformation"
+            ? "rgba(16, 245, 155, 0.34)"
+            : "rgba(0, 240, 255, 0.16)";
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(floorX, floorY);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = baseCol;
+        ctx.lineWidth = node.isSingularityApex ? 1.5 : zVal !== 0 ? 1.0 : 0.7;
+        if (zVal === 0) ctx.setLineDash([2, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.ellipse(floorX, floorY, node.isSingularityApex ? 6 : 3.4, node.isSingularityApex ? 2.8 : 1.6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = baseCol;
+        ctx.fill();
+        ctx.restore();
+      });
     }
 
-    // =====================================================================
-    // 3. HISTORICAL REFERENCE WAVE Ψ_hist(τ(t)) & COUPLED TREND WAVES
-    // =====================================================================
-    const screenAnchors = [];
-    if (ttState.waves.histWave && anchors.length) {
-      const wavePts = [];
-      for (let yr = 2000; yr <= 2034.4; yr += 0.25) {
-        wavePts.push({
-          x: toX(yr),
-          y: toY(evalHistoricalReferenceWave(yr, anchors, model.growthFactor))
-        });
-      }
-      drawSmoothWave(ctx, wavePts, "rgba(252, 211, 77, 0.72)", 2.3, [7, 4], null, null);
-
-      // Draw hollow golden diamond Historical Reference Wave Anchors ◇ + phase-coupling threads
-      anchors.forEach((a) => {
-        const effT = effectiveNodeYear(a, model.growthFactor);
-        const ax = toX(effT);
-        const ay = toY(evalHistoricalReferenceWave(effT, anchors, model.growthFactor));
-        screenAnchors.push({ node: a, x: ax, y: ay, visible: true });
-
+    if (ttState.waves.histWave) {
+      screenAnchors.forEach((aItem) => {
+        const a = aItem.node;
         const isFoc = focusId === a.id;
-        const isLinked = focusId && connectedSet.has(a.id);
-
-        // Phase-resonance coupling threads between 18th/19th-C wave anchor and modern nodes
         (a.resonatesWith || []).forEach((targetId) => {
           const tItem = posMap[targetId];
           if (!tItem || !tItem.visible) return;
           if (focusId && !isFoc && focusId !== targetId) return;
           ctx.save();
           ctx.beginPath();
-          ctx.moveTo(ax, ay);
+          ctx.moveTo(aItem.x, aItem.y);
           ctx.lineTo(tItem.x, tItem.y);
           ctx.setLineDash([2, 4]);
           ctx.strokeStyle = isFoc || focusId === targetId
-            ? "rgba(252, 211, 77, 0.80)"
+            ? "rgba(252, 211, 77, 0.82)"
             : "rgba(252, 211, 77, 0.18)";
           ctx.lineWidth = isFoc || focusId === targetId ? 1.6 : 0.9;
           ctx.stroke();
           ctx.restore();
         });
+      });
+    }
 
-        // Draw ◇ Diamond Marker
+    const sortedEdges = dag.edges
+      .map(([uId, vId]) => {
+        const u = posMap[uId];
+        const v = posMap[vId];
+        if (!u || !v) return null;
+        return { uId, vId, u, v, midZCam: (u.zCam + v.zCam) * 0.5 };
+      })
+      .filter((e) => e && (e.u.visible || e.v.visible))
+      .sort((a, b) => b.midZCam - a.midZCam);
+
+    sortedEdges.forEach(({ uId, vId, u, v }) => {
+      const isDirectFocus = focusId && (uId === focusId || vId === focusId);
+      const isLineage = focusId && connectedSet.has(uId) && connectedSet.has(vId);
+
+      const segs = 14;
+      ctx.save();
+      ctx.beginPath();
+      for (let s = 0; s <= segs; s++) {
+        const t = s / segs;
+        const it = 1 - t;
+        const cp1Yr = u.effYr + (v.effYr - u.effYr) * 0.45;
+        const cp2Yr = u.effYr + (v.effYr - u.effYr) * 0.60;
+        const yr =
+          it * it * it * u.effYr +
+          3 * it * it * t * cp1Yr +
+          3 * it * t * t * cp2Yr +
+          t * t * t * v.effYr;
+        const yv =
+          it * it * it * u.yVal +
+          3 * it * it * t * u.yVal +
+          3 * it * t * t * v.yVal +
+          t * t * t * v.yVal;
+        const zv =
+          it * it * it * u.zVal +
+          3 * it * it * t * (u.zVal + (v.zVal - u.zVal) * 0.25) +
+          3 * it * t * t * (u.zVal + (v.zVal - u.zVal) * 0.85) +
+          t * t * t * v.zVal;
+        const pt = proj.project(yr, yv, zv);
+        if (s === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+
+      const branchCls = v.node.singularityClass || u.node.singularityClass;
+      const baseBranchColor =
+        branchCls === "destruction"
+          ? "rgba(255, 56, 104, 0.56)"
+          : branchCls === "replacement"
+          ? "rgba(255, 168, 38, 0.56)"
+          : branchCls === "reformation"
+          ? "rgba(16, 245, 155, 0.54)"
+          : "rgba(145, 200, 255, 0.34)";
+
+      if (isDirectFocus) {
+        ctx.strokeStyle =
+          branchCls === "destruction"
+            ? "#ff3b6b"
+            : branchCls === "replacement"
+            ? "#ffb020"
+            : branchCls === "reformation"
+            ? "#10f59b"
+            : "#00f0ff";
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = ctx.strokeStyle;
+        ctx.shadowBlur = 9;
+      } else if (isLineage) {
+        ctx.strokeStyle = baseBranchColor.replace(/0\.\d+\)/, "0.88)");
+        ctx.lineWidth = 1.9;
+      } else {
+        ctx.strokeStyle = focusId ? "rgba(110, 145, 215, 0.09)" : baseBranchColor;
+        ctx.lineWidth = branchCls ? 1.45 : 1.2;
+      }
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // =====================================================================
+    // 5. DEPTH-SORTED 3D SHADED SPHERES, HISTORICAL DIAMONDS & SINGULARITY BEACONS
+    // =====================================================================
+    if (ttState.waves.histWave) {
+      screenAnchors.forEach((aItem) => {
+        const isFoc = focusId === aItem.node.id;
+        const isLinked = focusId && connectedSet.has(aItem.node.id);
         ctx.save();
-        const sz = isFoc ? 7 : 5;
-        ctx.translate(ax, ay);
+        ctx.globalAlpha = focusId && !isFoc && !isLinked ? 0.25 : 1.0;
+        const sz = (isFoc ? 8 : 5.6) * Math.max(0.8, Math.min(1.25, aItem.scale));
+        ctx.translate(aItem.x, aItem.y);
         ctx.rotate(Math.PI / 4);
-        ctx.fillStyle = "rgba(20, 14, 4, 0.95)";
+        ctx.fillStyle = "rgba(24, 16, 4, 0.95)";
         ctx.strokeStyle = "#fcd34d";
         ctx.lineWidth = isFoc || isLinked ? 2.2 : 1.5;
         ctx.beginPath();
@@ -742,182 +1103,95 @@
         ctx.restore();
       });
     }
-    ttState.screenAnchors = screenAnchors;
 
-    // Empirical & ML Waves
-    if (ttState.waves.policyLag) {
-      const mlEvals = evaluateAllMlEpochs().filter((e) => e.year >= 2000);
-      const pts = [{ x: toX(2000), y: toY(28) }].concat(
-        mlEvals.map((e) => ({ x: toX(e.year), y: toY(Math.min(148, e.score)) }))
-      );
-      drawSmoothWave(ctx, pts, "rgba(255, 59, 107, 0.46)", 2.0, null, null, null);
-    }
+    const depthSortedNodes = screenNodes.slice().sort((a, b) => b.zCam - a.zCam);
 
-    if (ttState.waves.zeroday) {
-      const pts = D.years.map((yr, i) => ({
-        x: toX(yr),
-        y: toY(D.vulnerabilities.preDiscoveryZeroDayPct[i])
-      }));
-      pts.push({ x: toX(2029), y: toY(84) }, { x: toX(2033), y: toY(93) });
-      drawSmoothWave(ctx, pts, "rgba(255, 110, 145, 0.40)", 1.7, [3, 3], null, null);
-    }
-
-    if (ttState.waves.recursive) {
-      const pts = D.years.map((yr, i) => ({
-        x: toX(yr),
-        y: toY(D.computerReplacement.selfIteratingLlmResearchPct[i])
-      }));
-      pts.push(
-        { x: toX(2028), y: toY(Math.min(98, 57.4 + 22 * model.growthFactor)) },
-        { x: toX(2031), y: toY(96) },
-        { x: toX(2034), y: toY(99) }
-      );
-      drawSmoothWave(ctx, pts, "rgba(16, 245, 155, 0.50)", 1.9, null, null, null);
-    }
-
-    // Primary Fitted AI Wavefunction Ψ_AI(t) + High-Frequency Post-Singularity Phase-Transition Surge (N-Wave!)
-    if (ttState.waves.singularity) {
-      const histPts = D.years.map((yr, i) => ({
-        x: toX(yr),
-        y: toY(D.singularityIndex.historical[i])
-      }));
-      drawSmoothWave(ctx, histPts, "#00f0ff", 3.0, null, yBottom, "rgba(0, 240, 255, 0.14)");
-
-      // High-resolution post-2026 wavefunction with phase-interference surge in upper-right
-      const waveFuturePts = [];
-      const fPts = model.forecastPoints;
-      for (let yr = 2026; yr <= 2034.3; yr += 0.18) {
-        const idx = Math.min(fPts.length - 2, Math.max(0, Math.floor(yr - 2026)));
-        const frac = yr - (2026 + idx);
-        const trendVal = fPts[idx].val + (fPts[idx + 1].val - fPts[idx].val) * Math.min(1, frac);
-        // Bifurcation interference oscillation past 2029.5 (the N-wave phase transition!)
-        const env = yr > 2029.0 ? Math.min(15, (yr - 2029.0) * 4.2) : 2.2 * (yr - 2026);
-        const osc = env * Math.sin((yr - 2026) * 3.4);
-        const yVal = Math.max(66, Math.min(153, trendVal + osc));
-        waveFuturePts.push({ x: toX(yr), y: toY(yVal) });
-      }
-      drawSmoothWave(ctx, waveFuturePts, "#c882ff", 3.1, null, null, null);
-    }
-
-    // =====================================================================
-    // 4. DRAW CAUSAL / CORRELATION EDGES ACROSS GRAPH & WAVE BASINS
-    // =====================================================================
-    dag.edges.forEach(([uId, vId]) => {
-      const u = posMap[uId];
-      const v = posMap[vId];
-      if (!u || !v) return;
-      if (!u.visible && !v.visible) return;
-
-      const isDirectFocus = focusId && (uId === focusId || vId === focusId);
-      const isLineage = focusId && connectedSet.has(uId) && connectedSet.has(vId);
-
-      ctx.save();
-      ctx.beginPath();
-      const cpX1 = u.x + (v.x - u.x) * 0.45;
-      const cpX2 = u.x + (v.x - u.x) * 0.58;
-      ctx.moveTo(u.x, u.y);
-      ctx.bezierCurveTo(cpX1, u.y, cpX2, v.y, v.x, v.y);
-
-      if (isDirectFocus) {
-        ctx.strokeStyle = v.node.crimsonRing ? "#ff3b6b" : vId === focusId ? "#00f0ff" : "#ffb020";
-        ctx.lineWidth = 2.5;
-        ctx.shadowColor = ctx.strokeStyle;
-        ctx.shadowBlur = 9;
-      } else if (isLineage) {
-        ctx.strokeStyle = "rgba(190, 125, 255, 0.80)";
-        ctx.lineWidth = 1.75;
-      } else {
-        ctx.strokeStyle = focusId
-          ? "rgba(120, 155, 225, 0.10)"
-          : "rgba(155, 200, 255, 0.34)";
-        ctx.lineWidth = 1.25;
-      }
-      ctx.stroke();
-      ctx.restore();
-    });
-
-    // =====================================================================
-    // 5. DRAW CIRCULAR NODES + CRIMSON APEX RING + PRIORITY LABELS
-    // =====================================================================
-    screenNodes.forEach((item) => {
-      const { node, x, y, visible } = item;
+    depthSortedNodes.forEach((item) => {
+      const { node, x, y, scale, visible } = item;
       const trackColor = dag.tracks[node.track].color;
       const isFocus = node.id === focusId || node.id === ttState.inspectedId;
       const inLineage = !focusId || connectedSet.has(node.id);
-      const alpha = !visible ? 0.08 : inLineage ? 1.0 : 0.20;
-      const r = (node.r || 7) * (node.id === focusId ? 1.25 : 1.0);
+      const alpha = !visible ? 0.06 : inLineage ? 1.0 : 0.18;
+      const perspFactor = Math.max(0.75, Math.min(1.32, scale * 1.04));
+      const r = (node.r || 7) * perspFactor * (node.id === focusId ? 1.24 : 1.0);
 
       ctx.save();
       ctx.globalAlpha = alpha;
 
-      // Special Crimson-Red Double Target Halo for Claude: Riemann Hypothesis [PENDING]!
-      if (node.crimsonRing && visible) {
-        const haloR = r + 6 + pulse * 10;
+      if (node.isSingularityApex && visible) {
+        const apexCol =
+          node.singularityClass === "destruction"
+            ? "#ff2e63"
+            : node.singularityClass === "replacement"
+            ? "#ff9f1c"
+            : "#10f59b";
+        const ringR = r + 8 + pulse * 8;
+
+        ctx.beginPath();
+        ctx.arc(x, y, ringR, 0, Math.PI * 2);
+        ctx.strokeStyle = apexCol;
+        ctx.globalAlpha = alpha * (0.82 - pulse * 0.42);
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.ellipse(x, y, r + 6.5, (r + 6.5) * 0.48, (ts || 0) * 0.0014, 0, Math.PI * 2);
+        ctx.strokeStyle = apexCol;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      } else if (node.crimsonRing && visible) {
+        const haloR = r + 6 + pulse * 9;
         ctx.beginPath();
         ctx.arc(x, y, haloR, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 48, 95, ${0.88 - pulse * 0.45})`;
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(x, y, r + 3.5, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 90, 130, 0.85)";
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       } else if (node.status === "pending" && visible) {
-        const haloR = r + 4.5 + pulse * 5;
+        const haloR = r + 4 + pulse * 4.5;
         ctx.beginPath();
         ctx.arc(x, y, haloR, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(0, 240, 255, ${0.55 - pulse * 0.35})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(0, 240, 255, ${0.52 - pulse * 0.34})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
-      if (node.status === "post" && visible) {
-        ctx.beginPath();
-        ctx.arc(x, y, r + 4, 0, Math.PI * 2);
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = "rgba(195, 130, 255, 0.78)";
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
+      const sphereColor = node.crimsonRing ? "#ff3b6b" : trackColor;
+      const grad = ctx.createRadialGradient(
+        x - r * 0.34,
+        y - r * 0.34,
+        Math.max(1, r * 0.12),
+        x,
+        y,
+        r
+      );
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.28, sphereColor);
+      grad.addColorStop(1, "rgba(6, 10, 24, 0.96)");
 
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = node.crimsonRing
-        ? "rgba(38, 6, 16, 0.95)"
-        : node.status === "pending"
-        ? "rgba(16, 18, 34, 0.94)"
-        : node.status === "post"
-        ? "rgba(22, 11, 38, 0.94)"
-        : "rgba(6, 12, 26, 0.94)";
-      ctx.shadowColor = node.crimsonRing ? "#ff2e63" : isFocus ? "#ffffff" : trackColor;
-      ctx.shadowBlur = node.crimsonRing ? 18 : isFocus ? 15 : 8;
+      ctx.shadowColor = sphereColor;
+      ctx.shadowBlur = node.isSingularityApex || node.crimsonRing ? 18 : isFocus ? 14 : 7;
+      ctx.fillStyle = grad;
       ctx.fill();
 
-      ctx.lineWidth = node.crimsonRing ? 3.2 : isFocus ? 2.6 : 2.1;
-      ctx.strokeStyle = node.crimsonRing ? "#ff3b6b" : trackColor;
+      ctx.lineWidth = node.isSingularityApex || node.crimsonRing ? 2.4 : isFocus ? 2.1 : 1.3;
+      ctx.strokeStyle = isFocus ? "#ffffff" : sphereColor;
       ctx.stroke();
       ctx.shadowBlur = 0;
-
-      ctx.beginPath();
-      ctx.arc(x, y, Math.max(2.5, r * 0.42), 0, Math.PI * 2);
-      ctx.fillStyle = node.crimsonRing
-        ? "#ff6b8e"
-        : node.status === "pending"
-        ? "#ffb020"
-        : node.status === "rupture"
-        ? "#ff3b6b"
-        : trackColor;
-      ctx.fill();
       ctx.restore();
     });
 
-    // Collision-free labels for graph nodes + key historical wave anchors
+    // =====================================================================
+    // 6. DIAGONALLY STAGGERED SCREEN-SPACE BILLBOARD LABELS + LEADER TICKS
+    // =====================================================================
     const placedBoxes = [];
     screenNodes.forEach((s) => {
-      if (s.visible) placedBoxes.push({ x1: s.x - 7, y1: s.y - 7, x2: s.x + 7, y2: s.y + 7 });
+      if (s.visible) {
+        const pad = (s.node.r || 7) + 2;
+        placedBoxes.push({ x1: s.x - pad, y1: s.y - pad, x2: s.x + pad, y2: s.y + pad });
+      }
     });
 
     const allLabelItems = screenNodes.concat(
@@ -926,10 +1200,12 @@
 
     const labelOrder = allLabelItems.slice().sort((a, b) => {
       const prio = (it) => {
-        if (it.node.id === focusId) return 110;
-        if (it.node.crimsonRing || it.node.flagship) return 105;
-        if (it.node.status === "pending") return 85;
-        if (it.node.status === "post") return 78;
+        if (it.node.id === focusId) return 130;
+        if (it.node.isSingularityApex) return 122;
+        if (it.node.crimsonRing || it.node.flagship) return 115;
+        if (it.node.singularityClass) return 96;
+        if (it.node.status === "pending") return 86;
+        if (it.node.status === "post") return 80;
         if (it.node.status === "hist") return 64;
         return it.node.r || 6;
       };
@@ -940,38 +1216,62 @@
       const { node, x, y, visible } = item;
       if (!visible) return;
       const inLineage = !focusId || connectedSet.has(node.id);
-      if (focusId && !inLineage && !node.flagship) return;
+      if (focusId && !inLineage && !node.isSingularityApex && !node.flagship) return;
 
-      const isCrimson = !!node.crimsonRing;
+      const sCls = node.singularityClass;
+      const isApex = !!node.isSingularityApex;
       const isHist = node.status === "hist";
-      const isHi = isCrimson || node.id === focusId;
+      const isHi = isApex || node.crimsonRing || node.id === focusId;
 
       ctx.save();
       ctx.font = isHi
-        ? '700 10.8px "Inter", sans-serif'
+        ? '700 10.5px "Inter", sans-serif'
         : isHist
-        ? '500 9.4px "JetBrains Mono", monospace'
-        : '500 9.8px "Inter", sans-serif';
+        ? '500 9.2px "JetBrains Mono", monospace'
+        : '500 9.6px "Inter", sans-serif';
+
       const txt = node.short;
       const tw = ctx.measureText(txt).width + 10;
-      const th = isCrimson ? 17 : 15.5;
-      const r = (node.r || 6) * (node.id === focusId ? 1.25 : 1.0);
+      const th = isHi ? 17 : 15.5;
+      const r = (node.r || 6.5) * (node.id === focusId ? 1.24 : 1.0);
 
-      const candidates = [
-        { lx: x - tw / 2, ly: y - r - th - 5 },
-        { lx: x - tw / 2, ly: y + r + 6 },
-        { lx: x + r + 7,  ly: y - th / 2 },
-        { lx: x - r - tw - 7, ly: y - th / 2 },
-        { lx: x - tw / 2, ly: y - r - th - 20 },
-        { lx: x - tw / 2, ly: y + r + 21 },
-        { lx: x + r + 6,  ly: y - r - th - 3 },
-        { lx: x - r - tw - 6, ly: y + r + 4 }
-      ];
+      let candidates;
+      if (sCls === "destruction" || sCls === "replacement") {
+        candidates = [
+          { lx: x + r + 7,       ly: y - r - th - 2 },
+          { lx: x - tw / 2,      ly: y - r - th - 6 },
+          { lx: x + r + 14,      ly: y - r - th - 17 },
+          { lx: x - r - tw - 7,  ly: y - r - th - 2 },
+          { lx: x + r + 8,       ly: y - th / 2 },
+          { lx: x - tw / 2,      ly: y + r + 6 },
+          { lx: x + r + 18,      ly: y + r + 8 }
+        ];
+      } else if (sCls === "reformation") {
+        candidates = [
+          { lx: x + r + 7,       ly: y + r + 3 },
+          { lx: x - tw / 2,      ly: y + r + 6 },
+          { lx: x + r + 14,      ly: y + r + 18 },
+          { lx: x - r - tw - 7,  ly: y + r + 3 },
+          { lx: x + r + 8,       ly: y - th / 2 },
+          { lx: x - tw / 2,      ly: y - r - th - 6 }
+        ];
+      } else {
+        candidates = [
+          { lx: x - tw / 2,      ly: y - r - th - 5 },
+          { lx: x - tw / 2,      ly: y + r + 6 },
+          { lx: x + r + 7,       ly: y - th / 2 },
+          { lx: x - r - tw - 7,  ly: y - th / 2 },
+          { lx: x + r + 8,       ly: y - r - th - 10 },
+          { lx: x - r - tw - 8,  ly: y + r + 10 }
+        ];
+      }
 
       let chosen = null;
+      const minTop = 52;
+      const maxBot = H - 14;
       for (let c of candidates) {
         const box = { x1: c.lx - 1, y1: c.ly - 1, x2: c.lx + tw + 1, y2: c.ly + th + 1 };
-        if (box.x1 < padL - 10 || box.x2 > W - 4 || box.y1 < yTop + 2 || box.y2 > yBottom - 16) continue;
+        if (box.x1 < 8 || box.x2 > W - 8 || box.y1 < minTop || box.y2 > maxBot) continue;
         const hit = placedBoxes.some(
           (b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
         );
@@ -982,47 +1282,79 @@
       }
       if (!chosen && isHi) {
         const c = candidates[0];
-        chosen = {
-          x1: Math.min(W - tw - 6, Math.max(padL, c.lx)),
-          y1: Math.max(yTop + 4, c.ly),
-          x2: Math.min(W - 6, Math.max(padL, c.lx) + tw),
-          y2: Math.max(yTop + 4, c.ly) + th
-        };
+        const cx1 = Math.min(W - tw - 10, Math.max(10, c.lx));
+        const cy1 = Math.min(maxBot - th, Math.max(minTop, c.ly));
+        chosen = { x1: cx1, y1: cy1, x2: cx1 + tw, y2: cy1 + th };
       }
 
       if (chosen) {
         placedBoxes.push(chosen);
-        ctx.fillStyle = isCrimson
-          ? "rgba(48, 8, 20, 0.95)"
-          : isHist
-          ? "rgba(28, 20, 4, 0.86)"
-          : node.id === focusId
-          ? "rgba(8, 24, 46, 0.95)"
-          : "rgba(5, 9, 20, 0.85)";
-        ctx.strokeStyle = isCrimson
-          ? "rgba(255, 59, 107, 0.95)"
-          : isHist
-          ? "rgba(252, 211, 77, 0.48)"
-          : node.id === focusId
-          ? "rgba(0, 240, 255, 0.85)"
-          : node.status === "pending"
-          ? "rgba(0, 240, 255, 0.45)"
-          : "rgba(120, 160, 255, 0.24)";
-        ctx.lineWidth = isHi ? 1.4 : 0.85;
+
+        const boxCx = (chosen.x1 + chosen.x2) * 0.5;
+        const boxCy = (chosen.y1 + chosen.y2) * 0.5;
+        const nearX = Math.max(chosen.x1, Math.min(chosen.x2, x));
+        const nearY = Math.max(chosen.y1, Math.min(chosen.y2, y));
+        if (Math.hypot(nearX - x, nearY - y) > r + 4) {
+          ctx.beginPath();
+          const ang = Math.atan2(boxCy - y, boxCx - x);
+          ctx.moveTo(x + Math.cos(ang) * (r + 1.5), y + Math.sin(ang) * (r + 1.5));
+          ctx.lineTo(nearX, nearY);
+          ctx.strokeStyle =
+            sCls === "destruction"
+              ? "rgba(255, 70, 115, 0.55)"
+              : sCls === "replacement"
+              ? "rgba(255, 176, 48, 0.55)"
+              : sCls === "reformation"
+              ? "rgba(16, 245, 155, 0.55)"
+              : "rgba(140, 195, 255, 0.38)";
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle =
+          sCls === "destruction" || node.crimsonRing
+            ? "rgba(44, 7, 19, 0.93)"
+            : sCls === "replacement"
+            ? "rgba(40, 22, 4, 0.93)"
+            : sCls === "reformation"
+            ? "rgba(5, 32, 24, 0.93)"
+            : isHist
+            ? "rgba(28, 20, 4, 0.88)"
+            : node.id === focusId
+            ? "rgba(8, 24, 46, 0.95)"
+            : "rgba(5, 9, 20, 0.86)";
+
+        ctx.strokeStyle =
+          sCls === "destruction" || node.crimsonRing
+            ? "rgba(255, 59, 107, 0.92)"
+            : sCls === "replacement"
+            ? "rgba(255, 168, 38, 0.90)"
+            : sCls === "reformation"
+            ? "rgba(16, 245, 155, 0.86)"
+            : isHist
+            ? "rgba(252, 211, 77, 0.48)"
+            : node.id === focusId
+            ? "rgba(0, 240, 255, 0.88)"
+            : "rgba(120, 160, 255, 0.25)";
+
+        ctx.lineWidth = isHi ? 1.45 : 0.9;
         ctx.beginPath();
         ctx.roundRect(chosen.x1, chosen.y1, tw, th, 4);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = isCrimson
-          ? "#ffb8ca"
-          : isHist
-          ? "#fde68a"
-          : node.status === "pending"
-          ? "#a5f3fc"
-          : "#e6f0ff";
+        ctx.fillStyle =
+          sCls === "destruction" || node.crimsonRing
+            ? "#ffc0d0"
+            : sCls === "replacement"
+            ? "#ffe09e"
+            : sCls === "reformation"
+            ? "#9efce0"
+            : isHist
+            ? "#fde68a"
+            : "#e6f0ff";
         ctx.textAlign = "left";
-        ctx.fillText(txt, chosen.x1 + 5, chosen.y1 + (isCrimson ? 12 : 11.2));
+        ctx.fillText(txt, chosen.x1 + 5, chosen.y1 + (isHi ? 12 : 11.2));
       }
       ctx.restore();
     });
@@ -1035,6 +1367,22 @@
     drawMasterTechTree(performance.now());
   }
 
+  function setCameraPreset(presetName) {
+    const p = CAM_PRESETS[presetName] || CAM_PRESETS.iso;
+    ttState.camMode = presetName;
+    ttState.targetYaw = p.yaw;
+    ttState.targetPitch = p.pitch;
+    ttState.autoOrbit = false;
+    const spinBtn = document.getElementById("ttAutoSpinBtn");
+    if (spinBtn) {
+      spinBtn.classList.remove("active");
+      spinBtn.textContent = "Auto-Orbit: Off";
+    }
+    document.querySelectorAll("#ttCameraHud .tt-cam-btn[data-cam]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cam === presetName);
+    });
+  }
+
   function initSingularityChart() {
     const stage = document.getElementById("techTreeStage");
     const canvas = document.getElementById("singularityTechTreeCanvas");
@@ -1044,37 +1392,36 @@
     updateTechTreeInspector(ttState.inspectedId);
     drawMasterTechTree(0);
 
-    function animatePulse(ts) {
+    function animateFrame(ts) {
       drawMasterTechTree(ts);
-      requestAnimationFrame(animatePulse);
+      requestAnimationFrame(animateFrame);
     }
-    requestAnimationFrame(animatePulse);
+    requestAnimationFrame(animateFrame);
 
     function findNodeAt(mx, my) {
-      for (let i = ttState.screenNodes.length - 1; i >= 0; i--) {
-        const s = ttState.screenNodes[i];
-        if (!s.visible) continue;
-        const hitR = (s.node.r || 7) + 8;
+      const candidates = ttState.screenNodes
+        .filter((s) => s.visible)
+        .concat(ttState.waves.histWave ? ttState.screenAnchors : [])
+        .sort((a, b) => a.zCam - b.zCam);
+
+      for (let i = 0; i < candidates.length; i++) {
+        const s = candidates[i];
+        const hitR = ((s.node.r || 6.5) * Math.max(0.8, s.scale || 1)) + 8;
         const dx = mx - s.x;
         const dy = my - s.y;
         if (dx * dx + dy * dy <= hitR * hitR) return s;
       }
-      if (ttState.waves.histWave) {
-        for (let i = ttState.screenAnchors.length - 1; i >= 0; i--) {
-          const a = ttState.screenAnchors[i];
-          const dx = mx - a.x;
-          const dy = my - a.y;
-          if (dx * dx + dy * dy <= 120) return a;
-        }
-      }
       return null;
     }
+
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
     canvas.addEventListener("mousedown", (e) => {
       ttState.dragging = true;
       ttState.dragMoved = false;
-      ttState.dragStartX = e.clientX - ttState.panX;
-      ttState.dragStartY = e.clientY - ttState.panY;
+      ttState.dragMode = e.shiftKey || e.button === 2 ? "pan" : "orbit";
+      ttState.dragLastX = e.clientX;
+      ttState.dragLastY = e.clientY;
     });
 
     window.addEventListener("mouseup", () => {
@@ -1087,13 +1434,24 @@
       const my = e.clientY - rect.top;
 
       if (ttState.dragging) {
-        const nx = e.clientX - ttState.dragStartX;
-        const ny = e.clientY - ttState.dragStartY;
-        if (Math.abs(nx - ttState.panX) > 3 || Math.abs(ny - ttState.panY) > 3) {
+        const dx = e.clientX - ttState.dragLastX;
+        const dy = e.clientY - ttState.dragLastY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
           ttState.dragMoved = true;
         }
-        ttState.panX = nx;
-        ttState.panY = ny;
+        ttState.dragLastX = e.clientX;
+        ttState.dragLastY = e.clientY;
+
+        if (ttState.dragMode === "pan") {
+          ttState.panX += dx;
+          ttState.panY += dy;
+        } else {
+          ttState.targetYaw -= dx * 0.0065;
+          ttState.targetPitch = Math.max(-0.22, Math.min(1.52, ttState.targetPitch + dy * 0.0065));
+          document.querySelectorAll("#ttCameraHud .tt-cam-btn[data-cam]").forEach((b) =>
+            b.classList.remove("active")
+          );
+        }
         tooltip.style.display = "none";
         return;
       }
@@ -1105,18 +1463,33 @@
       if (hit) {
         const n = hit.node;
         const diffVal = n.diff !== undefined ? n.diff : Math.round(n.waveAmp);
+        const probTag =
+          n.probPct !== undefined
+            ? ` • |Z|=${Math.abs(n.z || 0)} • PROB: ${n.probPct}%`
+            : "";
+        const headerLabel = n.isSingularityApex
+          ? `NON-HUMAN ${n.singularityClass.toUpperCase()} SINGULARITY`
+          : n.singularityClass
+          ? `${n.singularityClass.toUpperCase()} BRANCH`
+          : n.status === "hist"
+          ? "1764–1950 HISTORICAL MIRROR"
+          : n.status.toUpperCase();
+
         tooltip.style.display = "block";
-        const tx = Math.min(rect.width - 350, Math.max(10, mx + 14));
-        const ty = Math.min(rect.height - 135, Math.max(10, my - 18));
+        const tx = Math.min(rect.width - 395, Math.max(10, mx + 14));
+        const ty = Math.min(rect.height - 170, Math.max(48, my - 18));
         tooltip.style.left = tx + "px";
         tooltip.style.top = ty + "px";
         tooltip.innerHTML = `
-          <div style="font-family:var(--font-mono);font-size:0.67rem;color:${D.techTreeDag.tracks[n.track].color};margin-bottom:2px;">
-            ${n.status === "hist" ? "18th–20th C. REFERENCE WAVE" : n.status.toUpperCase()} • LEVEL ${diffVal}/150
+          <div style="font-family:var(--font-mono);font-size:0.66rem;color:${D.techTreeDag.tracks[n.track].color};margin-bottom:2px;">
+            ${headerLabel} • DIFFICULTY ${diffVal}/155${probTag}
           </div>
           <div style="font-weight:700;color:#fff;margin-bottom:3px;">${n.title}</div>
-          <div style="font-family:var(--font-mono);font-size:0.70rem;color:var(--amber);margin-bottom:4px;">${n.metric}</div>
-          <div style="color:var(--text-secondary);line-height:1.4;">${n.desc}</div>
+          <div style="font-family:var(--font-mono);font-size:0.69rem;color:var(--amber);margin-bottom:4px;">${n.metric}</div>
+          <div style="font-family:var(--font-mono);font-size:0.67rem;color:#fde68a;background:rgba(252,211,77,0.09);border-left:2px solid #fcd34d;padding:3px 6px;margin-bottom:5px;">
+            Law: ${getGoverningLawText(n)}
+          </div>
+          <div style="color:var(--text-secondary);line-height:1.38;">${n.desc}</div>
         `;
       } else {
         tooltip.style.display = "none";
@@ -1142,30 +1515,52 @@
       }
     });
 
+    document.querySelectorAll("#ttCameraHud .tt-cam-btn[data-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setCameraPreset(btn.dataset.cam);
+      });
+    });
+
+    const autoSpinBtn = document.getElementById("ttAutoSpinBtn");
+    if (autoSpinBtn) {
+      autoSpinBtn.addEventListener("click", () => {
+        ttState.autoOrbit = !ttState.autoOrbit;
+        autoSpinBtn.classList.toggle("active", ttState.autoOrbit);
+        autoSpinBtn.textContent = ttState.autoOrbit ? "Auto-Orbit: On" : "Auto-Orbit: Off";
+      });
+    }
+
     document.querySelectorAll("#ttTrackFilters .tt-chip[data-track]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#ttTrackFilters .tt-chip[data-track]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#ttTrackFilters .tt-chip[data-track]").forEach((b) =>
+          b.classList.remove("active")
+        );
         btn.classList.add("active");
         ttState.trackFilter = btn.dataset.track;
         ttState.lockedFocusId = null;
       });
     });
 
+    const spotlightNode = (nodeId) => {
+      ttState.trackFilter = "all";
+      document.querySelectorAll("#ttTrackFilters .tt-chip[data-track]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.track === "all");
+      });
+      ttState.inspectedId = nodeId;
+      ttState.lockedFocusId = ttState.lockedFocusId === nodeId ? null : nodeId;
+      ttState.panX = 0;
+      ttState.panY = 0;
+      updateTechTreeInspector(nodeId);
+    };
+
     const riemannBtn = document.getElementById("btnSpotlightRiemann");
     if (riemannBtn) {
-      riemannBtn.addEventListener("click", () => {
-        ttState.trackFilter = "all";
-        document.querySelectorAll("#ttTrackFilters .tt-chip[data-track]").forEach((b) => {
-          b.classList.toggle("active", b.dataset.track === "all");
-        });
-        ttState.inspectedId = "claude-riemann";
-        ttState.lockedFocusId =
-          ttState.lockedFocusId === "claude-riemann" ? null : "claude-riemann";
-        ttState.zoom = 1.0;
-        ttState.panX = 0;
-        ttState.panY = 0;
-        updateTechTreeInspector("claude-riemann");
-      });
+      riemannBtn.addEventListener("click", () => spotlightNode("claude-riemann"));
+    }
+
+    const botnetBtn = document.getElementById("btnSpotlightBotnet");
+    if (botnetBtn) {
+      botnetBtn.addEventListener("click", () => spotlightNode("latent-botnet-ai"));
     }
 
     document.querySelectorAll("#ttWaveToggles .tt-wave-toggle").forEach((btn) => {
@@ -1177,16 +1572,17 @@
     });
 
     document.getElementById("ttZoomIn").addEventListener("click", () => {
-      ttState.zoom = Math.min(2.6, +(ttState.zoom + 0.3).toFixed(2));
+      ttState.zoom = Math.min(2.4, +(ttState.zoom + 0.25).toFixed(2));
     });
     document.getElementById("ttZoomOut").addEventListener("click", () => {
-      ttState.zoom = Math.max(0.85, +(ttState.zoom - 0.3).toFixed(2));
+      ttState.zoom = Math.max(0.75, +(ttState.zoom - 0.25).toFixed(2));
     });
     document.getElementById("ttZoomReset").addEventListener("click", () => {
       ttState.zoom = 1.0;
       ttState.panX = 0;
       ttState.panY = 0;
       ttState.lockedFocusId = null;
+      setCameraPreset("iso");
     });
   }
 
