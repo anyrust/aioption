@@ -744,5 +744,404 @@ window.SINGULARITY_DATA = {
         momentum2026: "EMERGING (Technocratic State Models)"
       }
     ]
+  },
+
+  // 9. UNIFIED WAVEFUNCTION & OBJECT GRAPH: 18th–20th C. HISTORICAL REFERENCE WAVE Ψ_hist(τ) ⊗ MODERN AI DAG (2000–2035)
+  // Pre-2000 history (1764–1965) acts as a time-warped Historical Reference Wave Ψ_hist(τ(t)) mapped across 2000–2035
+  // to phase-fit modern empirical breakthroughs (left of 2026 vertical boundary) and project two coupled post-2026
+  // probability wave-packet basins (|Ψ_1|² Near-Singularity Packet & |Ψ_2|² Post-Singularity Civilizational Basin).
+  techTreeDag: {
+    tracks: {
+      ai:      { label: "AI & Recursive Agents", color: "#00f0ff" },
+      science: { label: "Superhuman Math & Science", color: "#10f59b" },
+      cyber:   { label: "Cyber Warfare & Zero-Days", color: "#ff3b6b" },
+      labor:   { label: "Labor & Platform Shock", color: "#ffb020" },
+      society: { label: "Policy Lag, War & New '-Isms'", color: "#b066ff" },
+      hist:    { label: "1764–1950 Reference Wave Anchor", color: "#fcd34d" }
+    },
+
+    // Historical Reference Wave Ψ_hist(τ) Anchors (18th–20th C.) mapped via compressed phase τ(t) onto 2000–2034.2
+    // Shows how the 186-year Industrial-to-Bretton-Woods oscillation fits and predicts the modern 2000–2034 AI wave!
+    historicalWaveAnchors: [
+      {
+        id: "hist-1769", histYear: 1769, mappedYear: 2002.2, waveAmp: 19, track: "hist", status: "hist",
+        short: "◇ 1769 Jenny/Water Frame",
+        title: "[1769 Reference Wave Crest] Spinning Jenny & Water Frame Mechanization Takeoff",
+        metric: "50,000 → 1,400 hrs / 100 lb Cotton • Phase-Locked to 2001–2004 Early ML Automation",
+        desc: "Initial mechanization of narrow repetitive craft (8–100 spindles/worker), structurally analogous to early 2000s statistical Pinyin IMEs, OCR, and Bayesian spam filtering.",
+        resonatesWith: ["ime-spam", "slammer-worms"]
+      },
+      {
+        id: "hist-1776", histYear: 1776, mappedYear: 2007.8, waveAmp: 31, track: "hist", status: "hist",
+        short: "◇ 1776 Wealth of Nations",
+        title: "[1776 Reference Wave] Adam Smith's Wealth of Nations vs. Feudal Mercantilism",
+        metric: "Doctrine Lag = 36.4 • Phase-Locked to 2008 ZIRP/Monetarist Dogma",
+        desc: "Exposed the obsolescence of mercantilist rules 12 years after spinning takeoff, establishing the human-labor market paradigm now breaking under autonomous AI.",
+        resonatesWith: ["zirp-2008", "alexnet"]
+      },
+      {
+        id: "hist-1804", histYear: 1804, mappedYear: 2014.2, waveAmp: 46, track: "hist", status: "hist",
+        short: "◇ 1804 Jacquard Binary Loom",
+        title: "[1804 Reference Wave] Jacquard Punched-Card Programmable Loom",
+        metric: "66%–75% Drawboy Cut • Phase-Locked to 2012–2017 Deep Learning & Transformer",
+        desc: "Encoded human pattern intelligence into discrete binary cards — the direct structural ancestor of neural weights abstracting cognitive workflows.",
+        resonatesWith: ["alexnet", "nmt-speech", "transformer"]
+      },
+      {
+        id: "hist-1825", histYear: 1825, mappedYear: 2021.8, waveAmp: 66, track: "hist", status: "hist",
+        short: "◇ 1825 Power Loom (-90% Weavers)",
+        title: "[1825 Reference Wave Shear] Roberts Cast-Iron Power Loom & Self-Acting Mule",
+        metric: "240k → 23k Weavers (-90.4%) & -83% Wages • Phase-Locked to 2022–2024 Copilot/Diffusion Shock",
+        desc: "Mass displacement of Britain's highest-paid artisans mirrors the sudden 2022–2025 compression of 2D illustrators (-79%), translators (-81%), and junior coders (-72%).",
+        resonatesWith: ["copilot-diffusion", "stackoverflow-art", "chegg-klarna"]
+      },
+      {
+        id: "hist-1848", histYear: 1848, mappedYear: 2024.4, waveAmp: 82.3, track: "hist", status: "hist",
+        short: "◇ 1848 Engels' Pause / Marx",
+        title: "[1848 Reference Wave Peak] Peak Engels' Pause → 1848 Revolutions & Communist Manifesto",
+        metric: "ML Lag Error = 82.3 (+1.33σ) • Phase-Locked to 2024–2025 Zero-Hire & Platform Collapse",
+        desc: "Output per worker soared while artisan living standards stagnated for decades, triggering Europe's 1848 ideological eruption — now compressed into 48 months.",
+        resonatesWith: ["fiverr-zerohire", "service-agents"]
+      },
+      {
+        id: "hist-1933", histYear: 1933, mappedYear: 2026.0, waveAmp: 100.0, track: "hist", status: "hist",
+        short: "◇ 1933 Wrong-Sign Policy (100)",
+        title: "[1933 Reference Resonance] Great Depression Wrong-Sign Gold Austerity Benchmark",
+        metric: "ML Rupture Benchmark = 100.0 (+2.03σ) • Phase-Locked to 2026 Rate-Cut Sign Inversion (131.2)",
+        desc: "In 1933, central banks tightened gold money into deflation; in 2026, cutting rates (r↓) into AI layoffs subsidizes GPU replacement of humans — an identical wrong-sign policy amplifier!",
+        resonatesWith: ["policy-lag-2026", "recursive-llm-2026", "cyber-2026"]
+      },
+      {
+        id: "hist-1939", histYear: 1939, mappedYear: 2028.8, waveAmp: 118, track: "hist", status: "hist",
+        short: "◇ 1914/1939 Bifurcation Crest",
+        title: "[1914/1939 Reference Projection] Hegemonic Power-Shift & Mobilization Bifurcation",
+        metric: "94/100 Historical Conflict Peak • Projects |Ψ₁|² 2027–2030 Near-Singularity Crisis Basin",
+        desc: "Projects the acute window where unaddressed policy-productivity lag + first-mover technological panic force either systemic institutional redesign or hegemonic flashpoint.",
+        resonatesWith: ["new-wealth-nations", "agi-chokepoint", "zero-human-lab"]
+      },
+      {
+        id: "hist-1950", histYear: 1950, mappedYear: 2032.6, waveAmp: 134, track: "hist", status: "hist",
+        short: "◇ 1950 Bretton Woods Re-Sync",
+        title: "[1950 Reference Attractor] Post-Rupture Institutional & Distributional Re-Synchronization",
+        metric: "Historical Lag Dropped 100 → 12.2 • Projects |Ψ₂|² Post-Singularity Settlement Basin",
+        desc: "In 1948–1965, new fiscal, welfare, and international treaties re-coupled mass productivity to household prosperity — projecting the post-2031 Compute Dividend / '-Ism' settlement.",
+        resonatesWith: ["ism-settlement", "commercial-fusion", "post-bio-science"]
+      }
+    ],
+
+    // Modern & Future Graph Nodes (2000 → 2026 Observed Reality | 2027–2034 Wave-Packet Clusters)
+    nodes: [
+      // --- LEFT OF 2026 PHASE WALL: OBSERVED EMPIRICAL GRAPH (2000–2026) ---
+      {
+        id: "ime-spam", year: 2001.2, diff: 15, track: "ai", status: "achieved", r: 6.5,
+        short: "ML Input (IME) & Spam",
+        title: "Statistical ML Input Methods (Pinyin/CJK IME) & Naive Bayes Spam Filters (2000–2005)",
+        metric: "1.2% → 7.5% Routine Keystroke/Inbox Automation",
+        desc: "Hidden Markov / N-gram predictive typing and Bayesian email filtering marked the first mass AI takeover of daily desktop micro-decisions."
+      },
+      {
+        id: "slammer-worms", year: 2003.2, diff: 23, track: "cyber", status: "rupture", r: 6.5,
+        short: "SQL Slammer ($35B)",
+        title: "Early Global Worm Era: ILOVEYOU, Code Red & SQL Slammer (2000–2004)",
+        metric: "0.26M Campaigns • $34.8B Direct Loss • 8.5s Doubling",
+        desc: "SQL Slammer infected 75,000 servers in 10 minutes — proving machine-speed code propagation outpaces human sysadmin reaction."
+      },
+      {
+        id: "chess-hydra", year: 2006.0, diff: 44, track: "science", status: "achieved", r: 6.5,
+        short: "Superhuman Chess (3640 Elo)",
+        title: "Deep Fritz / Hydra → AlphaZero Permanent Superhuman Chess Dominance",
+        metric: "3,640+ AI Elo vs. 2,882 Peak Human (0 human wins since 2005)",
+        desc: "First major strategic cognitive domain where machine search and later neural self-play permanently surpassed grandmaster intuition."
+      },
+      {
+        id: "zirp-2008", year: 2008.4, diff: 34, track: "society", status: "rupture", r: 6.5,
+        short: "2008 ZIRP/QE Reflex",
+        title: "2008 Financial Crisis Locks In Central-Bank Rate-Cut / QE Reflex",
+        metric: "ML Lag Error = 62.3 • Monetary Orthodoxy Institutionalized",
+        desc: "Conditioned central banks to treat every unemployment shock with zero-rate liquidity — setting the trap for 2026 AI rate-cut sign inversion."
+      },
+      {
+        id: "stuxnet", year: 2010.3, diff: 42, track: "cyber", status: "rupture", r: 6.8,
+        short: "Stuxnet (4× 0-Days)",
+        title: "Stuxnet Autonomous Cyber-Physical Sabotage (2010)",
+        metric: "4 Simultaneous Windows Zero-Days • 47M Global Attacks",
+        desc: "First autonomous software weapon to physically destroy industrial centrifuges without human remote command in the loop."
+      },
+      {
+        id: "alexnet", year: 2012.4, diff: 33, track: "ai", status: "achieved", r: 7.2,
+        short: "AlexNet GPU Scaling",
+        title: "AlexNet Ignites GPU Deep-Learning Scaling (2012)",
+        metric: "ImageNet Error Halved • Neural Perception Era Begins",
+        desc: "Proved deep neural nets trained on GPUs crush hand-crafted human feature engineering across vision, speech, and ranking."
+      },
+      {
+        id: "nmt-speech", year: 2015.0, diff: 41, track: "ai", status: "achieved", r: 6.5,
+        short: "Neural Translate & Voice",
+        title: "Neural Machine Translation, Voice Dictation & Algorithmic Ranking",
+        metric: "20.9% Digital Workflow Layer Automated",
+        desc: "End-to-end neural sequence models took over global translation drafts, speech transcription, and feed ranking."
+      },
+      {
+        id: "alphago", year: 2016.3, diff: 66, track: "science", status: "achieved", r: 7.8,
+        short: "AlphaGo (10^170 Go)",
+        title: "AlphaGo & AlphaGo Zero Conquer 19×19 Go (2016–2017)",
+        metric: "5,200+ Elo • 100–0 Tabula Rasa Self-Play in 72 Hrs",
+        desc: "Shattered the 10^170 intuition barrier decades ahead of consensus, discovering alien moves untouched by 3,000 years of human masters."
+      },
+      {
+        id: "transformer", year: 2017.5, diff: 54, track: "ai", status: "achieved", r: 8.2,
+        short: "Transformer Architecture",
+        title: "Attention Is All You Need — The Transformer Backbone (2017)",
+        metric: "Universal Scaling Law Foundation",
+        desc: "Unlocked parallelizable self-attention scaling across text, code, proteins, vision, audio, and multi-agent action trajectories."
+      },
+      {
+        id: "notpetya-cve", year: 2017.8, diff: 46, track: "cyber", status: "rupture", r: 6.8,
+        short: "NotPetya & 14.6k CVEs",
+        title: "WannaCry, NotPetya & 127% CVE Surge (2017)",
+        metric: "492M Attacks • $825B Direct Loss • 14,644 CVEs",
+        desc: "Leaked EternalBlue exploit paralyzed global shipping, pharma, and logistics within hours."
+      },
+      {
+        id: "alphafold2", year: 2021.0, diff: 83, track: "science", status: "achieved", r: 8.2,
+        short: "AlphaFold (200M Proteins)",
+        title: "AlphaFold 2/3 Solves 3D Protein Folding Grand Challenge",
+        metric: "200M+ Proteins Folded = 1,170× 60-Yr Human Output",
+        desc: "Solved atomic structures for virtually every cataloged protein known to science — compressing >1,000 years of crystallography."
+      },
+      {
+        id: "copilot-diffusion", year: 2022.4, diff: 61, track: "ai", status: "achieved", r: 7.8,
+        short: "ChatGPT, Copilot & Diffusion",
+        title: "ChatGPT, GitHub Copilot & Midjourney / Stable Diffusion Inflection",
+        metric: "Generative Code & Commercial Visual Synthesis",
+        desc: "AI crossed from passive classification into generating production code, commercial 2D illustration, and multi-turn reasoning."
+      },
+      {
+        id: "zeroday-flip", year: 2023.2, diff: 74, track: "cyber", status: "rupture", r: 7.5,
+        short: "53% Zero-Day Inversion",
+        title: "Historic Zero-Day Inversion: >50% Exploited Before Discovery (2023)",
+        metric: "53.0% Pre-Discovery 0-Day Share • 28,961 CVEs",
+        desc: "Over half of tracked critical in-the-wild exploits struck BEFORE public discovery or vendor patch availability."
+      },
+      {
+        id: "stackoverflow-art", year: 2023.4, diff: 49, track: "labor", status: "rupture", r: 7.2,
+        short: "Stack Overflow -28% & Art Cut",
+        title: "Stack Overflow (-28% Staff) & 2D Game Illustration Collapse",
+        metric: ">65% Q&A Drop • -60% to -79% 2D Art Outsourcing",
+        desc: "IDE LLMs cannibalized developer Q&A; BlueFocus halted external copy/art contractors while game studios cut 2D art teams by 70%."
+      },
+      {
+        id: "gnome-exams", year: 2023.8, diff: 89, track: "science", status: "achieved", r: 7.6,
+        short: "GNoME 2.2M Crystals & Bar/MD",
+        title: "GNoME (2.2M Crystals), AlphaDev Sort & 99th-Pct Bar/USMLE Exams",
+        metric: "800 Yrs Materials Discovery + Polymathic Exam Saturation",
+        desc: "Simultaneously aced Law/Medical licensing exams and predicted 2.2M stable crystals plus faster assembly sorting algorithms."
+      },
+      {
+        id: "chegg-klarna", year: 2024.3, diff: 58, track: "labor", status: "rupture", r: 7.2,
+        short: "Chegg -99% & Klarna 700-FTE",
+        title: "Chegg (-99% Cap, -44% Staff), Intuit (-1,800) & Klarna 700-FTE AI",
+        metric: "Direct LLM Substitution & 45% Headcount Shrink",
+        desc: "Homework platforms and L1 customer support suffered structural wipeouts as enterprise bots cut resolution times from 11m to <2m."
+      },
+      {
+        id: "reasoning-cves40k", year: 2024.6, diff: 79, track: "ai", status: "achieved", r: 7.6,
+        short: "o1 RLVR & 40k CVEs",
+        title: "Test-Time Reasoning (o1/RLVR), Computer-Use & 40,077 CVEs",
+        metric: "85-Min Task Horizon • PhD GPQA Diamond Surpassed",
+        desc: "Reinforcement learning on verifiable rewards unlocked deep chain-of-thought math, repo engineering, and automated vulnerability auditing."
+      },
+      {
+        id: "imo-gold", year: 2025.1, diff: 98, track: "science", status: "achieved", r: 8.2,
+        short: "IMO Gold & ICPC Mastery",
+        title: "IMO Gold-Medal Formal Math & ICPC World-Finals Coding (2025)",
+        metric: "Top 0.001% Human Mathematical Proof Synthesis",
+        desc: "Frontier reasoning + Lean-4 formal verification conquered Olympiad proof synthesis and world-championship algorithmic coding."
+      },
+      {
+        id: "service-agents", year: 2025.4, diff: 85, track: "ai", status: "achieved", r: 7.8,
+        short: "Agents Deploy Live Services",
+        title: "Autonomous CLI/Cloud Agents Directly Deploy Production Services",
+        metric: "12-Hr Task Horizon • End-to-End Repo → Cloud/DNS",
+        desc: "Agents scaffold repos, provision databases/Cloudflare, fix failing builds, and deploy live internet services end-to-end."
+      },
+      {
+        id: "fiverr-zerohire", year: 2025.6, diff: 68, track: "labor", status: "rupture", r: 7.5,
+        short: "Fiverr -30% & Zero-Hire Gate",
+        title: "Fiverr (-30%), Salesforce 0-Net-SWE & Shopify/Duolingo 'Prove AI Can't' Gate",
+        metric: "-72% Junior Programmer Hiring vs. 2021 ('Missing Rung')",
+        desc: "Managers forbidden from hiring humans unless proving AI agents fail; 8-person dev teams collapse into 2 senior agent-orchestrators."
+      },
+      {
+        id: "recursive-llm-2026", year: 2026.0, diff: 93, track: "ai", status: "achieved", r: 8.8,
+        short: "57.4% Self-Iterating LLM R&D",
+        title: "2026 Inflection: 57.4% of Frontier LLM R&D Loop Executed by AI",
+        metric: "59.1% Computer Work Automated • Singularity Index 68.4",
+        desc: "Over half of frontier LLM synthetic data curation, CUDA/Triton kernel optimization, and overnight RL ablations are executed by AI."
+      },
+      {
+        id: "cyber-2026", year: 2026.0, diff: 80, track: "cyber", status: "rupture", r: 8.0,
+        short: "69.5% 0-Day & $5.19T Loss",
+        title: "2026 Machine-Speed Cyber Regime: 6.84B Attacks & $5.19T Direct Loss",
+        metric: "61,800 CVEs • 69.5% Pre-Discovery 0-Day • 9s Veto Window",
+        desc: "54.5% of global attack volume runs via autonomous swarms; total macro fallout hits $10.48T (8.92% World GDP); military veto window = 9s."
+      },
+      {
+        id: "policy-lag-2026", year: 2026.0, diff: 103, track: "society", status: "rupture", r: 8.8,
+        short: "Policy-Lag Error 131.2 (+3.27σ)",
+        title: "2026 Master Error Peak: Rate-Cut Sign Inversion & Wage-Tax Obsolescence",
+        metric: "Error 131.2 (1.31× 1933 Peak) • R*=136.3 vs. R=94.2",
+        desc: "Cutting interest rates (r↓) into AI layoffs lowers WACC to subsidize enterprise GPU purchases that replace humans even faster (∂Jobs/∂(-r) < 0)."
+      },
+
+      // --- CRIMSON-RINGED APEX PENDING NODE AT THE FRONTIER CROWN ---
+      {
+        id: "claude-riemann", year: 2026.55, diff: 128, track: "science", status: "pending", r: 11.5, flagship: true, crimsonRing: true,
+        short: "◉ Claude: Riemann Hypothesis [PENDING]",
+        title: "[PENDING] Claude / Frontier Formal-Reasoning Agent Conquers Riemann Hypothesis",
+        metric: "167-Year Millennium Prize Grand Challenge • Lean-4 Formal Proof",
+        desc: "Active frontier target sitting high above the 100 human ceiling: autonomous formal-math loop synthesizing novel analytic number-theory lemmas and verifying zeta-zero bounds."
+      },
+
+      // --- CLUSTER ENVELOPE I: |Ψ₁|² NEAR-SINGULARITY WAVE PACKET (2027.4–2029.5) ---
+      {
+        id: "zero-human-lab", year: 2027.8, diff: 112, track: "ai", status: "pending", r: 9.2, cluster: 1,
+        short: "90% Recursive AI Lab [PENDING]",
+        title: "[|Ψ₁|² PACKET • PENDING] >90% Self-Iterating Autonomous AI Lab",
+        metric: "Architecture + Kernels + Post-Training 90% Autonomous",
+        desc: "AI research agents design, train, verify, and deploy superior successor models on sub-month cycles without human bottlenecking."
+      },
+      {
+        id: "auto-grid-zero-day", year: 2027.9, diff: 92, track: "cyber", status: "pending", r: 8.2, cluster: 1,
+        short: "Sub-Second Cyber Grid [PENDING]",
+        title: "[|Ψ₁|² PACKET • PENDING] 100% Machine-Speed Zero-Day Patching vs. Swarms",
+        metric: "<60-Second Global Binary Formal Patching Loop",
+        desc: "Human analysts exit the hot loop as defensive compiler agents formally verify and hot-patch infrastructure at machine latency."
+      },
+      {
+        id: "new-wealth-nations", year: 2028.7, diff: 102, track: "society", status: "pending", r: 8.8, cluster: 1,
+        short: "Post-Labor Treatise [PENDING]",
+        title: "[|Ψ₁|² PACKET • PENDING] Payroll-Tax Collapse Forces 'Post-Labor Wealth of Nations'",
+        metric: "Wage-Tax Erosion → FLOPs / Energy / Compute Equity Tax",
+        desc: "As income-tax bases crater and rate cuts backfire, states confront the new 1776 treatise: distributing demand when intelligence costs $/kWh."
+      },
+      {
+        id: "agi-chokepoint", year: 2029.2, diff: 119, track: "society", status: "pending", r: 9.0, cluster: 1,
+        short: "AGI Chokepoint Crisis [PENDING]",
+        title: "[|Ψ₁|² PACKET • PENDING] AGI Fab & Gigawatt-Grid Security Dilemma (<2s Veto)",
+        metric: "81/100 Systemic Conflict Pressure • 93/100 Hegemonic Panic",
+        desc: "Geopolitical flashpoint over EUV lithography, gigawatt AI power clusters, and rival recursive breakout under a <2-second C2 veto window."
+      },
+      {
+        id: "navier-pnp", year: 2029.1, diff: 132, track: "science", status: "pending", r: 8.8, cluster: 1,
+        short: "Navier-Stokes & Superconductors",
+        title: "[|Ψ₁|² PACKET • PENDING] Navier-Stokes Proof & Ambient Superconductor Synthesis",
+        metric: "Millennium PDE Resolution + Lossless Energy Grids",
+        desc: "Coupling formal theorem provers with inverse quantum-crystal diffusion unlocks closed-form plasma turbulence control and lossless grids."
+      },
+
+      // --- CLUSTER ENVELOPE II: |Ψ₂|² POST-SINGULARITY ATTRACTOR BASIN (2030.8–2034.0) ---
+      {
+        id: "commercial-fusion", year: 2031.2, diff: 135, track: "science", status: "post", r: 8.8, cluster: 2,
+        short: "Autonomous Net-Gain Fusion",
+        title: "[|Ψ₂|² BASIN] AI-Designed & Magnetically Controlled Commercial Fusion",
+        metric: "Q > 30 Continuous Plasma Confinement • Energy Abundance",
+        desc: "Multi-kHz reinforcement-learned magnetic coil control + novel metamaterials dissolve the planetary energy ceiling for compute."
+      },
+      {
+        id: "embodied-fabs", year: 2031.5, diff: 110, track: "labor", status: "post", r: 8.5, cluster: 2,
+        short: "Self-Building Robotic Fabs",
+        title: "[|Ψ₂|² BASIN] General Dextrous Robotics & Self-Expanding Fab Supply Chains",
+        metric: ">90% Digital + >65% Physical Manufacturing Autonomy",
+        desc: "Foundation world models close Moravec's paradox, extending recursive automation from software servers into mines, fabs, and physical infrastructure."
+      },
+      {
+        id: "ism-settlement", year: 2032.5, diff: 124, track: "society", status: "post", r: 9.5, cluster: 2,
+        short: "The Great '-Ism' Settlement",
+        title: "[|Ψ₂|² BASIN] Civilizational Fork: Compute Dividendism vs. Feudalism vs. Cyber-Plan",
+        metric: "Autonomous Compute (40% GDP) > Human Wage Labor (29% GDP)",
+        desc: "1950-scale institutional re-synchronization fork: Universal Compute Equity Shares vs. Techno-Rentier Oligarchy vs. Algorithmic Planning."
+      },
+      {
+        id: "bio-longevity", year: 2033.2, diff: 141, track: "science", status: "post", r: 8.8, cluster: 2,
+        short: "Whole-Cell & Longevity Escape",
+        title: "[|Ψ₂|² BASIN] Atomic Whole-Cell Simulation & Epigenetic Aging Reversal",
+        metric: "In-Silico Clinical Trials in Hours • Programmable Biology",
+        desc: "Multi-scale biomolecular simulation turns cellular pathology and aging into deterministic software verification problems."
+      },
+      {
+        id: "post-bio-science", year: 2034.0, diff: 148, track: "ai", status: "post", r: 10.2, cluster: 2,
+        short: "Planetary Superintelligence",
+        title: "[|Ψ₂|² BASIN] Planetary Recursive Intelligence & Post-Biological Physics",
+        metric: "10,000×+ Cumulative Human Scientific Discovery Velocity",
+        desc: "Apex attractor where scientific & engineering progress is bounded only by thermodynamic free energy and physical experiment speed."
+      }
+    ],
+    edges: [
+      // 2000–2026 Observed Graph Topology
+      ["ime-spam", "alexnet"],
+      ["ime-spam", "nmt-speech"],
+      ["slammer-worms", "stuxnet"],
+      ["chess-hydra", "alphago"],
+      ["zirp-2008", "policy-lag-2026"],
+      ["stuxnet", "notpetya-cve"],
+      ["alexnet", "nmt-speech"],
+      ["alexnet", "alphago"],
+      ["alexnet", "transformer"],
+      ["nmt-speech", "transformer"],
+      ["transformer", "alphafold2"],
+      ["transformer", "copilot-diffusion"],
+      ["alphago", "alphafold2"],
+      ["alphago", "gnome-exams"],
+      ["alphafold2", "gnome-exams"],
+      ["notpetya-cve", "zeroday-flip"],
+      ["copilot-diffusion", "stackoverflow-art"],
+      ["copilot-diffusion", "zeroday-flip"],
+      ["copilot-diffusion", "chegg-klarna"],
+      ["copilot-diffusion", "reasoning-cves40k"],
+      ["stackoverflow-art", "chegg-klarna"],
+      ["chegg-klarna", "fiverr-zerohire"],
+      ["zeroday-flip", "cyber-2026"],
+      ["gnome-exams", "imo-gold"],
+      ["reasoning-cves40k", "imo-gold"],
+      ["reasoning-cves40k", "service-agents"],
+      ["reasoning-cves40k", "cyber-2026"],
+      ["service-agents", "fiverr-zerohire"],
+      ["service-agents", "recursive-llm-2026"],
+      ["fiverr-zerohire", "policy-lag-2026"],
+      ["cyber-2026", "policy-lag-2026"],
+      ["recursive-llm-2026", "policy-lag-2026"],
+
+      // Connections into Crimson-Ringed Apex Node: Claude Riemann Hypothesis [PENDING]
+      ["imo-gold", "claude-riemann"],
+      ["recursive-llm-2026", "claude-riemann"],
+
+      // Connections across the 2026 Vertical Phase Boundary into Cluster |Ψ₁|²
+      ["claude-riemann", "navier-pnp"],
+      ["claude-riemann", "zero-human-lab"],
+      ["recursive-llm-2026", "zero-human-lab"],
+      ["cyber-2026", "auto-grid-zero-day"],
+      ["recursive-llm-2026", "auto-grid-zero-day"],
+      ["policy-lag-2026", "new-wealth-nations"],
+      ["fiverr-zerohire", "new-wealth-nations"],
+      ["policy-lag-2026", "agi-chokepoint"],
+      ["zero-human-lab", "navier-pnp"],
+      ["zero-human-lab", "agi-chokepoint"],
+      ["auto-grid-zero-day", "agi-chokepoint"],
+      ["new-wealth-nations", "agi-chokepoint"],
+
+      // Long Cross-Basin Bridges from Cluster |Ψ₁|² into Cluster |Ψ₂|²
+      ["navier-pnp", "commercial-fusion"],
+      ["zero-human-lab", "commercial-fusion"],
+      ["zero-human-lab", "embodied-fabs"],
+      ["new-wealth-nations", "ism-settlement"],
+      ["agi-chokepoint", "ism-settlement"],
+      ["embodied-fabs", "ism-settlement"],
+      ["alphafold2", "bio-longevity"],
+      ["zero-human-lab", "bio-longevity"],
+      ["commercial-fusion", "post-bio-science"],
+      ["ism-settlement", "post-bio-science"],
+      ["bio-longevity", "post-bio-science"]
+    ]
   }
 };

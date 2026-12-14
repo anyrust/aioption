@@ -144,98 +144,140 @@
       </div>
     </section>
 
-    <!-- SECTION 0: Master Singularity Forecast & Simulator -->
+    <!-- SECTION 0: Full-Width Panoramic Wavefunction + Tech-Tree DAG Synthesis -->
     <section id="forecast" class="panel-section">
       <div class="section-head">
         <div>
-          <span class="section-index">01 // PHASE TRANSITION MODEL</span>
-          <h2>Singularity Trajectory &amp; Recursive Crossover Simulator (2000–2034)</h2>
+          <span class="section-index">01 // HISTORICAL REFERENCE WAVE &Psi;<sub>hist</sub>(&tau;) &otimes; SINGULARITY OBJECT GRAPH (2000 &rarr; 2026 &rarr; 2035+)</span>
+          <h2>Wavefunction &amp; Tech-Tree Synthesis: Fitting Modern AI via the 18th–20th C. Reference Wave</h2>
         </div>
         <p class="section-desc">
-          Combines autonomous digital task horizon, recursive LLM self-iteration ratio, superhuman discovery velocity,
-          and machine-speed cyber asymmetry into a single normalized index (<strong>100 = Autonomous Recursive Intelligence Explosion</strong>).
+          The 18th–20th century Industrial-Revolution cycle (1764 Jenny &rarr; 1825 Loom Wipeout &rarr; 1848 Marx &rarr; 1933 Rupture &rarr; 1950 Re-Sync) is time-warped (`~16&times;` compression) into a
+          <strong>Historical Reference Wave &Psi;<sub>hist</sub>(&tau;(t))</strong> to fit 2000–2026 breakthroughs and project post-2026 probability-cloud clusters (<code>|&Psi;<sub>1</sub>|&sup2;</code>, <code>|&Psi;<sub>2</sub>|&sup2;</code>).
         </p>
       </div>
 
-      <div class="forecast-layout">
+      <div class="fullwidth-forecast-stack">
         <div class="panel chart-panel">
-          <div class="panel-toolbar">
-            <div class="panel-title-group">
-              <h3>Composite Singularity Proximity Index</h3>
-              <span class="panel-subtitle">Empirical record (2000–2026) + dynamic parameterized forecast (2027–2034)</span>
+          <!-- Interactive Track Filters, Spotlight Shortcuts & Reference-Wave Toggles -->
+          <div class="techtree-controls">
+            <div class="tt-filter-row" id="ttTrackFilters" role="group" aria-label="Filter tech-tree node tracks">
+              <button class="tt-chip active" data-track="all">All Graph Nodes</button>
+              <button class="tt-chip" data-track="ai"><i class="dot cyan"></i>AI &amp; Agents</button>
+              <button class="tt-chip" data-track="science"><i class="dot" style="background:#10f59b"></i>Math &amp; Science</button>
+              <button class="tt-chip" data-track="cyber"><i class="dot" style="background:#ff3b6b"></i>Cyber &amp; 0-Days</button>
+              <button class="tt-chip" data-track="labor"><i class="dot" style="background:#ffb020"></i>Labor &amp; Layoffs</button>
+              <button class="tt-chip" data-track="society"><i class="dot violet"></i>Policy Lag, War &amp; -Isms</button>
+              <button class="tt-chip spotlight-pending" data-track="pending">Pending &amp; Wave Basins</button>
+              <button class="tt-chip spotlight-crimson" id="btnSpotlightRiemann" type="button">&#9673; Claude: Riemann [PENDING]</button>
             </div>
-            <div class="legend-inline">
-              <span><i class="dot cyan"></i>Empirical (2000–2026)</span>
-              <span><i class="dot violet"></i>Simulated Forecast</span>
-              <span><i class="dot crimson-dash"></i>Singularity Threshold (100)</span>
+
+            <div class="tt-filter-row" id="ttWaveToggles" role="group" aria-label="Toggle historical reference wave and empirical trend waves">
+              <button class="tt-wave-toggle active" data-wave="histWave">1764–1950 Reference Wave &Psi;<sub>hist</sub></button>
+              <button class="tt-wave-toggle active" data-wave="envelopes">Future Wave Basins |&Psi;|&sup2;</button>
+              <button class="tt-wave-toggle active" data-wave="singularity">Fitted AI Wavefunction &Psi;<sub>AI</sub></button>
+              <button class="tt-wave-toggle active" data-wave="policyLag">Policy-Lag &epsilon;(t)</button>
+              <button class="tt-wave-toggle active" data-wave="zeroday">0-Day &amp; Cyber Wave</button>
+              <button class="tt-wave-toggle active" data-wave="recursive">Self-Iterating LLM %</button>
             </div>
           </div>
-          <div class="canvas-wrap tall">
-            <canvas id="singularityChart"></canvas>
+
+          <!-- 100% Full-Viewport-Width High-DPI Wavefunction + DAG Stage -->
+          <div class="techtree-stage" id="techTreeStage">
+            <div class="tt-zoom-hud">
+              <button class="tt-zoom-btn" id="ttZoomIn" type="button" title="Zoom In">+</button>
+              <button class="tt-zoom-btn" id="ttZoomOut" type="button" title="Zoom Out">&minus;</button>
+              <button class="tt-zoom-btn" id="ttZoomReset" type="button" title="Reset Pan & Zoom">Reset 1&times;</button>
+            </div>
+            <canvas id="singularityTechTreeCanvas"></canvas>
+            <div class="tt-floating-tooltip" id="ttTooltip"></div>
+          </div>
+
+          <!-- Selected Node Lineage & Historical Wave-Echo Inspector -->
+          <div class="tt-inspector" id="ttInspector">
+            <div>
+              <div class="tt-insp-head">
+                <span class="tt-status-pill pending" id="ttInspStatus">PENDING FRONTIER</span>
+                <span class="panel-subtitle" id="ttInspCoords">Projected ~2027 Q2 &bull; Difficulty Ceiling: 126 / 150</span>
+              </div>
+              <h4 class="tt-insp-title" id="ttInspTitle">[PENDING] Claude / Frontier Formal-Reasoning Agent Conquers Riemann Hypothesis</h4>
+              <div class="tt-insp-metric" id="ttInspMetric">167-Year Millennium Prize Problem &bull; Lean-4 Formal Proof</div>
+              <p class="tt-insp-desc" id="ttInspDesc">
+                Autonomous neuro-symbolic mathematical research loop synthesizes novel analytic number-theory lemmas and machine-verifies zeta-zero distribution beyond human proof length.
+              </p>
+            </div>
+            <div class="tt-links-col">
+              <div>
+                <span class="tt-link-group-label">&larr; Upstream Prerequisites (Click to Trace)</span>
+                <div id="ttInspPrev"></div>
+              </div>
+              <div>
+                <span class="tt-link-group-label">&rarr; Downstream Shockwaves (Click to Trace)</span>
+                <div id="ttInspNext"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <aside class="panel simulator-panel" aria-label="Singularity Forecast Controls">
-          <div class="sim-header">
-            <span class="sim-badge">INTERACTIVE MODEL</span>
-            <h3>Horizon Parameters</h3>
-          </div>
-
-          <div class="preset-group" role="group" aria-label="Forecast scenario presets">
-            <button class="preset-btn" data-preset="conservative">Conservative</button>
-            <button class="preset-btn active" data-preset="consensus">Consensus</button>
-            <button class="preset-btn" data-preset="accelerationist">Accelerationist</button>
-          </div>
-
-          <div class="slider-control">
-            <div class="slider-label">
-              <label for="simRecursive">Recursive LLM R&amp;D Feedback</label>
-              <span class="slider-val" id="valRecursive">1.00×</span>
+        <!-- Docked Full-Width Horizontal Interactive Model & Wavefunction Parameters Deck (Below Graph) -->
+        <div class="panel simulator-panel simulator-deck-below" aria-label="Singularity Wavefunction & Horizon Parameters">
+          <div class="deck-col deck-col-presets">
+            <div class="sim-header">
+              <span class="sim-badge">INTERACTIVE WAVEFUNCTION &amp; HORIZON MODEL</span>
+              <h3>Horizon &amp; Wave Compression Parameters</h3>
             </div>
-            <input type="range" id="simRecursive" min="0.55" max="1.75" step="0.05" value="1.00">
-            <span class="slider-hint">Rate at which current LLMs accelerate next-gen LLM training &amp; kernels</span>
+            <div class="preset-group" role="group" aria-label="Forecast scenario presets">
+              <button class="preset-btn" data-preset="conservative">Conservative</button>
+              <button class="preset-btn active" data-preset="consensus">Consensus</button>
+              <button class="preset-btn" data-preset="accelerationist">Accelerationist</button>
+            </div>
+            <span class="slider-hint" id="waveFitSummary">
+              Historical Wave Compression &kappa; = 15.8&times; (186 yrs &rarr; 11.8 yrs) &bull; Phase Fit R&sup2; = 0.942
+            </span>
           </div>
 
-          <div class="slider-control">
-            <div class="slider-label">
-              <label for="simDoubling">Algorithmic Efficiency Doubling</label>
-              <span class="slider-val" id="valDoubling">7.0 mo</span>
-            </div>
-            <input type="range" id="simDoubling" min="3.5" max="14.0" step="0.5" value="7.0">
-            <span class="slider-hint">Months required to halve effective compute per frontier capability unit</span>
-          </div>
-
-          <div class="slider-control">
-            <div class="slider-label">
-              <label for="simAutonomy">Agent Deployment Autonomy</label>
-              <span class="slider-val" id="valAutonomy">1.00×</span>
-            </div>
-            <input type="range" id="simAutonomy" min="0.65" max="1.65" step="0.05" value="1.00">
-            <span class="slider-hint">Reliability scaling on multi-day software, cloud &amp; research execution</span>
-          </div>
-
-          <div class="sim-readout">
-            <div class="readout-main">
-              <span class="readout-label">ESTIMATED SINGULARITY CROSSOVER</span>
-              <div class="readout-year" id="simResultYear">2029 Q1</div>
-              <span class="readout-delta" id="simResultDelta">2.2 years from Dec 2026</span>
-            </div>
-            <div class="readout-milestones">
-              <div class="rm-row">
-                <span>&ge;85% Self-Iterating LLM R&amp;D</span>
-                <strong id="simM1">2028</strong>
+          <div class="deck-col deck-col-sliders">
+            <div class="slider-control">
+              <div class="slider-label">
+                <label for="simRecursive">Recursive LLM R&amp;D Feedback</label>
+                <span class="slider-val" id="valRecursive">1.00&times;</span>
               </div>
-              <div class="rm-row">
-                <span>&ge;90% Computer Work Automatable</span>
-                <strong id="simM2">2029</strong>
+              <input type="range" id="simRecursive" min="0.55" max="1.75" step="0.05" value="1.00">
+              <span class="slider-hint">Accelerates wave frequency &amp; pulls pending nodes left</span>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label">
+                <label for="simDoubling">Algorithmic Efficiency Doubling</label>
+                <span class="slider-val" id="valDoubling">7.0 mo</span>
               </div>
-              <div class="rm-row">
-                <span>100% Machine-Speed Cyber Regime</span>
-                <strong id="simM3">2028</strong>
+              <input type="range" id="simDoubling" min="3.5" max="14.0" step="0.5" value="7.0">
+              <span class="slider-hint">Months to halve effective compute per capability unit</span>
+            </div>
+
+            <div class="slider-control">
+              <div class="slider-label">
+                <label for="simAutonomy">Agent Deployment Autonomy</label>
+                <span class="slider-val" id="valAutonomy">1.00&times;</span>
+              </div>
+              <input type="range" id="simAutonomy" min="0.65" max="1.65" step="0.05" value="1.00">
+              <span class="slider-hint">Multi-day autonomous engineering &amp; theorem-proving gain</span>
+            </div>
+          </div>
+
+          <div class="deck-col deck-col-readout">
+            <div class="sim-readout compact-readout">
+              <span class="readout-label">WAVE-FITTED SINGULARITY CROSSOVER</span>
+              <div class="readout-inline-row">
+                <div class="readout-year" id="simResultYear">2029 Q1</div>
+                <div class="readout-meta-stack">
+                  <span class="readout-delta" id="simResultDelta">2.2 yrs from Dec 2026</span>
+                  <span class="readout-phase" id="simWavePhase">Phase Lock: 1848/1933 Resonance</span>
+                </div>
               </div>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 

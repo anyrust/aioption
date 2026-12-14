@@ -75,9 +75,9 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1340px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 10px;
 }
 
 /* Topbar */
@@ -415,7 +415,7 @@ body {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 20px 22px;
+  padding: 16px 18px;
   backdrop-filter: blur(12px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
 }
@@ -441,11 +441,79 @@ body {
   color: var(--text-muted);
 }
 
-/* Forecast Layout */
+/* Full-Width Stack for Section 01 + Horizontal Parameter Deck Below */
+.fullwidth-forecast-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.simulator-deck-below {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 290px;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 18px;
+}
+
+.compact-readout {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.readout-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.readout-meta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.readout-phase {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--amber);
+}
+
+.deck-col-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deck-col-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tt-chip.spotlight-crimson {
+  border-color: rgba(255, 59, 107, 0.72);
+  color: #ffb8ca;
+  background: rgba(255, 59, 107, 0.14);
+}
+
+.tt-chip.spotlight-crimson:hover,
+.tt-chip.spotlight-crimson.active {
+  background: rgba(255, 59, 107, 0.28);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+/* Forecast & ML Side-by-Side Layout (used by Section 08) */
 .forecast-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 350px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 14px;
   align-items: stretch;
 }
 
@@ -756,14 +824,14 @@ input[type="range"]::-moz-range-thumb {
 .two-col-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .superhuman-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 18px;
-  margin-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
 .canvas-wrap {
@@ -1189,12 +1257,256 @@ input[type="range"]::-moz-range-thumb {
   text-shadow: 0 0 18px rgba(255, 176, 32, 0.38);
 }
 
-.rm-meta {
-  margin-top: 4px;
-  padding-top: 6px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.1);
-  font-size: 0.71rem !important;
-  color: var(--text-muted) !important;
+/* Panoramic Unified Singularity Tech-Tree + Multi-Trend Canvas */
+.techtree-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tt-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tt-chip {
+  font-family: var(--font-mono);
+  font-size: 0.70rem;
+  color: var(--text-secondary);
+  background: rgba(5, 8, 17, 0.72);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.tt-chip:hover {
+  color: #fff;
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.tt-chip.active {
+  background: rgba(0, 240, 255, 0.16);
+  color: #fff;
+  border-color: var(--cyan);
+  font-weight: 600;
+}
+
+.tt-chip.spotlight-pending {
+  border-color: rgba(255, 176, 32, 0.5);
+  color: #ffd584;
+  background: rgba(255, 176, 32, 0.09);
+}
+
+.tt-chip.spotlight-pending:hover,
+.tt-chip.spotlight-pending.active {
+  background: rgba(255, 176, 32, 0.22);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+.tt-wave-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(140, 170, 255, 0.25);
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tt-wave-toggle.active {
+  color: #fff;
+  background: rgba(176, 102, 255, 0.15);
+  border-style: solid;
+  border-color: rgba(176, 102, 255, 0.5);
+}
+
+.techtree-stage {
+  position: relative;
+  width: 100%;
+  height: 750px;
+  background:
+    radial-gradient(ellipse 65% 55% at 72% 28%, rgba(176, 102, 255, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 45% 65%, rgba(0, 240, 255, 0.06), transparent 70%),
+    rgba(3, 6, 14, 0.88);
+  border: 1px solid rgba(100, 150, 255, 0.18);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: grab;
+}
+
+.techtree-stage:active {
+  cursor: grabbing;
+}
+
+.techtree-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-zoom-hud {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 4;
+}
+
+.tt-zoom-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  background: rgba(7, 12, 26, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.tt-zoom-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.tt-floating-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  max-width: 340px;
+  background: rgba(5, 9, 20, 0.96);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  font-size: 0.76rem;
+  display: none;
+}
+
+.tt-inspector {
+  margin-top: 10px;
+  background: rgba(4, 8, 18, 0.82);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.tt-insp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.tt-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.tt-status-pill.achieved {
+  background: rgba(16, 245, 155, 0.13);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 245, 155, 0.35);
+}
+
+.tt-status-pill.pending {
+  background: rgba(255, 176, 32, 0.18);
+  color: #ffd066;
+  border: 1px solid var(--amber);
+  box-shadow: 0 0 10px rgba(255, 176, 32, 0.28);
+}
+
+.tt-status-pill.rupture {
+  background: rgba(255, 59, 107, 0.16);
+  color: #ff8ca7;
+  border: 1px solid var(--crimson);
+}
+
+.tt-status-pill.post {
+  background: rgba(176, 102, 255, 0.18);
+  color: #d7b0ff;
+  border: 1px solid var(--violet);
+}
+
+.tt-insp-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.tt-insp-metric {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  margin: 3px 0 5px;
+}
+
+.tt-insp-desc {
+  font-size: 0.80rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.48;
+}
+
+.tt-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.74rem;
+}
+
+.tt-link-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.tt-node-jump {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin: 0 4px 4px 0;
+  cursor: pointer;
+}
+
+.tt-node-jump:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 .insight-box p {
@@ -1412,7 +1724,9 @@ input[type="range"]::-moz-range-thumb {
   .kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .forecast-layout {
+  .forecast-layout,
+  .simulator-deck-below,
+  .deck-col-sliders {
     grid-template-columns: 1fr;
   }
   .stage-grid {
@@ -1432,7 +1746,8 @@ input[type="range"]::-moz-range-thumb {
   .two-col-grid,
   .superhuman-grid,
   .insight-strip,
-  .polarity-strip {
+  .polarity-strip,
+  .tt-inspector {
     grid-template-columns: 1fr;
   }
   .tm-metrics {
@@ -1445,7 +1760,10 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 600px) {
   .container {
-    padding: 0 16px;
+    padding: 0 10px;
+  }
+  .techtree-stage {
+    height: 540px;
   }
   .kpi-grid,
   .tm-metrics,
