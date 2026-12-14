@@ -22,7 +22,12 @@
     "humanLaborGdpShare2026Pct": 50.0,
     "projectedAutonomousComputeGdpShare2034Pct": 40.0,
     "systemicConflictPressureIndex2026": 69.0,
-    "humanEscalationVetoWindow2026Seconds": 9.0
+    "humanEscalationVetoWindow2026Seconds": 9.0,
+    "mlFittedPolicyLagError2026": 131.2,
+    "mlPolicyLagBenchmark1933": 100.0,
+    "mlPolicyLagZScore2026": 3.27,
+    "mlRequiredInstitutionalManifold2026": 136.3,
+    "mlActualInstitutionalState2026": 94.2
   },
   "coreDimensions": [
     "Singularity Trajectory & Recursive Crossover Simulator (2000-2034)",

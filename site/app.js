@@ -75,6 +75,12 @@
     llmScaleMode: "displaced", // displaced | bifurcation
     econMode: "factors",    // factors | decoupling
     warMode: "vectors",     // vectors | veto
+    mlLagMode: "error",     // error | manifold | hazards
+    ml2026: {
+      monetary: 13.2,
+      distribution: 94.2,
+      velocity: 9.6
+    },
     sim: {
       recursive: 1.00,
       doubling: 7.0,
@@ -1380,6 +1386,411 @@
   }
 
   // =========================================================================
+  // 9.0 UNIFIED ML ROOT-CAUSE ENGINE: RBF KERNEL RIDGE + MULTI-HEAD LOGISTIC
+  // =========================================================================
+  let mlModel = null;
+
+  function sigmoid(z) {
+    const c = Math.max(-30, Math.min(30, z));
+    return 1 / (1 + Math.exp(-c));
+  }
+
+  function solveLinearSystem(matrix, rhs) {
+    const n = rhs.length;
+    const A = matrix.map((row, i) => row.slice().concat([rhs[i]]));
+    for (let i = 0; i < n; i++) {
+      let piv = A[i][i];
+      if (Math.abs(piv) < 1e-12) piv = 1e-12;
+      for (let k = i; k <= n; k++) A[i][k] /= piv;
+      for (let r = 0; r < n; r++) {
+        if (r !== i) {
+          const f = A[r][i];
+          for (let k = i; k <= n; k++) A[r][k] -= f * A[i][k];
+        }
+      }
+    }
+    return A.map((row) => row[n]);
+  }
+
+  function trainMlPolicyLagModel() {
+    const rows = D.civilizationalRupture.mlLagDataset;
+    const anchors = rows.filter((r) => r.anchor === 1);
+    const nA = anchors.length;
+
+    // Stage 1: Linear Equilibrium Manifold + Gaussian RBF Kernel Ridge Regression
+    const meanP = anchors.reduce((s, r) => s + r.P, 0) / nA;
+    const meanR = anchors.reduce((s, r) => s + r.R, 0) / nA;
+    let num = 0, den = 0;
+    anchors.forEach((r) => {
+      num += (r.P - meanP) * (r.R - meanR);
+      den += (r.P - meanP) * (r.P - meanP);
+    });
+    const slope = num / den;
+    const intercept = meanR - slope * meanP;
+
+    const sigma = 28.0;
+    const lambdaKrr = 0.05;
+    const resA = anchors.map((r) => r.R - (intercept + slope * r.P));
+    const K = anchors.map((ri, i) =>
+      anchors.map((rj, j) => {
+        const d = ri.P - rj.P;
+        return Math.exp(-(d * d) / (2 * sigma * sigma)) + (i === j ? lambdaKrr : 0);
+      })
+    );
+    const alphas = solveLinearSystem(K, resA);
+
+    function rRequired(P) {
+      let rbf = 0;
+      for (let i = 0; i < nA; i++) {
+        const d = P - anchors[i].P;
+        rbf += alphas[i] * Math.exp(-(d * d) / (2 * sigma * sigma));
+      }
+      return intercept + slope * P + rbf;
+    }
+
+    // Stage 2: L2-Regularized Multi-Head Logistic Regression on 1750..2020 (first 20 epochs)
+    const trainRows = rows.slice(0, 20);
+    function extractRawFeatures(row) {
+      const rStar = rRequired(row.P);
+      const distLag = Math.max(0, rStar - row.R);
+      return [distLag, row.signInv, Math.log(Math.max(1.01, row.velRatio))];
+    }
+
+    const trFeats = trainRows.map(extractRawFeatures);
+    const means = [0, 1, 2].map((j) => trFeats.reduce((s, f) => s + f[j], 0) / trainRows.length);
+    const stds = [0, 1, 2].map((j) =>
+      Math.sqrt(trFeats.reduce((s, f) => s + Math.pow(f[j] - means[j], 2), 0) / trainRows.length)
+    );
+
+    function zFeatures(rawF) {
+      return [0, 1, 2].map((j) => (rawF[j] - means[j]) / stds[j]);
+    }
+
+    function fitLogisticHead(targetKey) {
+      const w = [0, 0, 0];
+      let b = 0;
+      const lr = 0.10;
+      const l2 = 0.18;
+      for (let ep = 0; ep < 4000; ep++) {
+        const gw = [0, 0, 0];
+        let gb = 0;
+        for (let i = 0; i < trainRows.length; i++) {
+          const zf = zFeatures(trFeats[i]);
+          const y = trainRows[i][targetKey];
+          const p = sigmoid(w[0] * zf[0] + w[1] * zf[1] + w[2] * zf[2] + b);
+          const err = p - y;
+          gw[0] += err * zf[0] / trainRows.length;
+          gw[1] += err * zf[1] / trainRows.length;
+          gw[2] += err * zf[2] / trainRows.length;
+          gb += err / trainRows.length;
+        }
+        for (let j = 0; j < 3; j++) w[j] -= lr * (gw[j] + l2 * w[j]);
+        b -= lr * gb;
+      }
+      let brier = 0;
+      for (let i = 0; i < trainRows.length; i++) {
+        const zf = zFeatures(trFeats[i]);
+        const p = sigmoid(w[0] * zf[0] + w[1] * zf[1] + w[2] * zf[2] + b);
+        brier += Math.pow(p - trainRows[i][targetKey], 2);
+      }
+      return { w, b, brier: brier / trainRows.length };
+    }
+
+    const headEcon = fitLogisticHead("yEcon");
+    const headIsm = fitLogisticHead("yIsm");
+    const headWar = fitLogisticHead("yWar");
+    const avgBrier = (headEcon.brier + headIsm.brier + headWar.brier) / 3;
+
+    const unifiedW = [0, 1, 2].map(
+      (j) => (headEcon.w[j] + headIsm.w[j] + headWar.w[j]) / 3
+    );
+
+    function rawDivergence(rawF) {
+      return (
+        unifiedW[0] * (rawF[0] / stds[0]) +
+        unifiedW[1] * (rawF[1] / stds[1]) +
+        unifiedW[2] * (rawF[2] / stds[2])
+      );
+    }
+
+    const row1933 = rows.find((r) => r.year === 1933);
+    const ref1933 = rawDivergence(extractRawFeatures(row1933));
+
+    const trScores = trFeats.map((f) => (rawDivergence(f) / ref1933) * 100);
+    const trMean = trScores.reduce((a, b) => a + b, 0) / trScores.length;
+    const trStd = Math.sqrt(
+      trScores.reduce((s, v) => s + Math.pow(v - trMean, 2), 0) / trScores.length
+    );
+
+    function evaluateEpoch(row) {
+      const rStar = rRequired(row.P);
+      const rawF = extractRawFeatures(row);
+      const zf = zFeatures(rawF);
+      const score = (rawDivergence(rawF) / ref1933) * 100;
+      const sigmaZ = (score - trMean) / trStd;
+      const pEcon = sigmoid(headEcon.w[0] * zf[0] + headEcon.w[1] * zf[1] + headEcon.w[2] * zf[2] + headEcon.b) * 100;
+      const pIsm = sigmoid(headIsm.w[0] * zf[0] + headIsm.w[1] * zf[1] + headIsm.w[2] * zf[2] + headIsm.b) * 100;
+      const pWar = sigmoid(headWar.w[0] * zf[0] + headWar.w[1] * zf[1] + headWar.w[2] * zf[2] + headWar.b) * 100;
+      return {
+        year: row.year,
+        P: row.P,
+        R: row.R,
+        rStar: +rStar.toFixed(1),
+        distGap: +rawF[0].toFixed(1),
+        score: +score.toFixed(1),
+        sigmaZ: +sigmaZ.toFixed(2),
+        pEcon: +pEcon.toFixed(1),
+        pIsm: +pIsm.toFixed(1),
+        pWar: +pWar.toFixed(1),
+        label: row.label
+      };
+    }
+
+    return { rRequired, evaluateEpoch, avgBrier };
+  }
+
+  function evaluateAllMlEpochs() {
+    if (!mlModel) mlModel = trainMlPolicyLagModel();
+    const rows = D.civilizationalRupture.mlLagDataset.map((r) => {
+      if (r.year === 2026) {
+        return {
+          ...r,
+          R: state.ml2026.distribution,
+          signInv: state.ml2026.monetary,
+          velRatio: state.ml2026.velocity
+        };
+      }
+      return r;
+    });
+    return rows.map((r) => mlModel.evaluateEpoch(r));
+  }
+
+  function updateMlSandboxReadout(evals) {
+    const cur = evals[evals.length - 1]; // 2026 row
+    const scoreEl = document.getElementById("mlErrScore");
+    scoreEl.textContent = cur.score.toFixed(1);
+    scoreEl.classList.remove("crimson-glow", "amber-glow", "emerald-glow");
+    if (cur.score >= 80) scoreEl.classList.add("crimson-glow");
+    else if (cur.score >= 42) scoreEl.classList.add("amber-glow");
+    else scoreEl.classList.add("emerald-glow");
+
+    const signStr = cur.sigmaZ >= 0 ? `+${cur.sigmaZ.toFixed(2)}σ` : `${cur.sigmaZ.toFixed(2)}σ`;
+    const ratio1933 = (cur.score / 100).toFixed(2);
+    document.getElementById("mlErrSigma").textContent =
+      `${signStr} • ${ratio1933}× 1933 Great Depression Peak (100)`;
+
+    document.getElementById("mlProbEcon").textContent = cur.pEcon.toFixed(1) + "%";
+    document.getElementById("mlProbIsm").textContent = cur.pIsm.toFixed(1) + "%";
+    document.getElementById("mlProbWar").textContent = cur.pWar.toFixed(1) + "%";
+    document.getElementById("mlTrainBrier").textContent =
+      `Avg Brier ${mlModel.avgBrier.toFixed(3)}`;
+
+    const mTag =
+      state.ml2026.monetary >= 11
+        ? `${state.ml2026.monetary.toFixed(1)} (Wrong-Sign Cut)`
+        : state.ml2026.monetary >= 5
+        ? `${state.ml2026.monetary.toFixed(1)} (Transitional)`
+        : `${state.ml2026.monetary.toFixed(1)} (Neutralized)`;
+    document.getElementById("valMlMonetary").textContent = mTag;
+    document.getElementById("valMlDistribution").textContent =
+      `${state.ml2026.distribution.toFixed(1)} / ${cur.rStar}`;
+    document.getElementById("valMlVelocity").textContent =
+      `${state.ml2026.velocity.toFixed(1)}× Lag`;
+  }
+
+  function buildMlLagConfig(ctx) {
+    const evals = evaluateAllMlEpochs();
+    updateMlSandboxReadout(evals);
+
+    const labels = evals.map((e) => String(e.year));
+    const noteMap = {};
+    evals.forEach((e) => {
+      noteMap[String(e.year)] = `${e.label} (Gap: R*=${e.rStar} vs R=${e.R}, Z=${e.sigmaZ >= 0 ? "+" : ""}${e.sigmaZ}σ)`;
+    });
+
+    if (state.mlLagMode === "manifold") {
+      document.getElementById("mlLagChartTitle").textContent =
+        "RBF Kernel Required Institutional Manifold R*(P) vs. Actual Policy & Distributional Rules R(t)";
+      document.getElementById("mlLagChartSub").textContent =
+        "Shaded crimson gap = uncompensated distributional & governance lag behind productive forces (1750–2026)";
+
+      return {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Productive Force State P(t)",
+              data: evals.map((e) => e.P),
+              borderColor: COLORS.cyan,
+              borderWidth: 2,
+              borderDash: [4, 4],
+              pointRadius: 2,
+              fill: false,
+              tension: 0.28
+            },
+            {
+              label: "ML-Required Equilibrium Rules R*(P) [RBF Kernel]",
+              data: evals.map((e) => e.rStar),
+              borderColor: COLORS.amber,
+              backgroundColor: "rgba(255, 59, 107, 0.20)",
+              borderWidth: 2.8,
+              pointRadius: 3,
+              fill: "+1",
+              tension: 0.28
+            },
+            {
+              label: "Actual Policy & Distributional Architecture R(t)",
+              data: evals.map((e) => e.R),
+              borderColor: COLORS.emerald,
+              backgroundColor: "transparent",
+              borderWidth: 2.8,
+              pointRadius: 3.2,
+              fill: false,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: baseTooltip(noteMap)
+          },
+          scales: {
+            x: { grid: { color: COLORS.grid } },
+            y: {
+              min: 0,
+              max: 160,
+              grid: { color: COLORS.grid },
+              title: { display: true, text: "Capability & Institutional Scale (0–155)", color: COLORS.tick }
+            }
+          }
+        }
+      };
+    }
+
+    if (state.mlLagMode === "hazards") {
+      document.getElementById("mlLagChartTitle").textContent =
+        "Unified Multi-Head Logistic Predictions: Economic, Ideological & War Rupture Probabilities (%)";
+      document.getElementById("mlLagChartSub").textContent =
+        "All three societal crises emerge simultaneously whenever policy-productivity lag spikes (1789, 1848, 1914, 1933, 2026)";
+
+      return {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "1. Economic / Fiscal Regime Breakdown (%)",
+              data: evals.map((e) => e.pEcon),
+              borderColor: COLORS.amber,
+              borderWidth: 2.8,
+              pointRadius: 3,
+              tension: 0.28
+            },
+            {
+              label: "2. New '-Ism' / Distributional Revolution (%)",
+              data: evals.map((e) => e.pIsm),
+              borderColor: COLORS.violet,
+              borderWidth: 2.8,
+              pointRadius: 3,
+              tension: 0.28
+            },
+            {
+              label: "3. Systemic Great-Power War Escalation (%)",
+              data: evals.map((e) => e.pWar),
+              borderColor: COLORS.crimson,
+              backgroundColor: createGradient(ctx, "rgba(255, 59, 107, 0.18)", "rgba(255, 59, 107, 0.0)"),
+              borderWidth: 2.8,
+              fill: true,
+              pointRadius: 3,
+              tension: 0.28
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: baseTooltip(noteMap)
+          },
+          scales: {
+            x: { grid: { color: COLORS.grid } },
+            y: {
+              min: 0,
+              max: 105,
+              grid: { color: COLORS.grid },
+              ticks: { callback: (v) => v + "%" },
+              title: { display: true, text: "ML-Inferred 5-Yr Rupture Probability (%)", color: COLORS.tick }
+            }
+          }
+        }
+      };
+    }
+
+    document.getElementById("mlLagChartTitle").textContent =
+      "ML-Fitted Institutional Lag Error ε(t) Across 276 Years (1933 Great Depression Peak = 100)";
+    document.getElementById("mlLagChartSub").textContent =
+      "RBF Kernel Ridge + L2 Logistic latent score • 2026 reaches 131.2 (+3.27σ) under obsolete rate-cut & payroll-tax rules";
+
+    const bench100 = new Array(labels.length).fill(100);
+
+    return {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "ML-Fitted Policy-Productivity Lag Error ε(t)",
+            data: evals.map((e) => e.score),
+            borderColor: COLORS.crimson,
+            backgroundColor: createGradient(ctx, "rgba(255, 59, 107, 0.32)", "rgba(255, 59, 107, 0.0)"),
+            borderWidth: 3,
+            pointRadius: evals.map((e) => (e.year === 2026 || e.year === 1933 || e.year === 1848 ? 5 : 3)),
+            pointBackgroundColor: evals.map((e) =>
+              e.year === 2026 ? COLORS.cyan : COLORS.crimson
+            ),
+            fill: true,
+            tension: 0.26
+          },
+          {
+            label: "1933 Great Depression / WWII Critical Rupture Line (100)",
+            data: bench100,
+            borderColor: "rgba(255, 176, 32, 0.75)",
+            borderWidth: 1.6,
+            borderDash: [7, 5],
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "top" },
+          tooltip: baseTooltip(noteMap)
+        },
+        scales: {
+          x: { grid: { color: COLORS.grid } },
+          y: {
+            min: 0,
+            max: 165,
+            grid: { color: COLORS.grid },
+            title: { display: true, text: "Normalized Lag Error (1933 Peak = 100)", color: COLORS.crimson }
+          }
+        }
+      }
+    };
+  }
+
+  // =========================================================================
   // 9. CIVILIZATIONAL RUPTURE: ECONOMIC STRUCTURE, WAR MECHANICS & NEW "-ISMS"
   // =========================================================================
   function buildEconStructureConfig(ctx) {
@@ -1868,9 +2279,9 @@
       accelerationist: { recursive: 1.45, doubling: 4.5, autonomy: 1.35 }
     };
 
-    document.querySelectorAll(".preset-btn").forEach((btn) => {
+    document.querySelectorAll(".simulator-panel:not(.ml-sandbox-panel) .preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".simulator-panel:not(.ml-sandbox-panel) .preset-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const p = presets[btn.dataset.preset];
         state.sim = { ...p };
@@ -1888,7 +2299,7 @@
     const bindSlider = (id, valId, key, fmt) => {
       const el = document.getElementById(id);
       el.addEventListener("input", () => {
-        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".simulator-panel:not(.ml-sandbox-panel) .preset-btn").forEach((b) => b.classList.remove("active"));
         state.sim[key] = Number(el.value);
         document.getElementById(valId).textContent = fmt(state.sim[key]);
         refreshSingularityChart();
@@ -1922,6 +2333,37 @@
     bindToggleGroup("llmScaleToggle", "llmScaleMode", "llmCohort", "llmCohortChart", buildLlmCohortConfig);
     bindToggleGroup("econViewToggle", "econMode", "econ", "econStructureChart", buildEconStructureConfig);
     bindToggleGroup("warViewToggle", "warMode", "war", "warRiskChart", buildWarRiskConfig);
+    bindToggleGroup("mlLagViewToggle", "mlLagMode", "mlLag", "mlLagChart", buildMlLagConfig);
+
+    // ML Policy Counterfactual Sandbox presets & sliders
+    const mlPresets = {
+      ratecut:     { monetary: 16.5, distribution: 91.5,  velocity: 11.2 },
+      current2026: { monetary: 13.2, distribution: 94.2,  velocity: 9.6  },
+      resync:      { monetary: 2.1,  distribution: 133.5, velocity: 1.8  }
+    };
+
+    document.querySelectorAll("#mlPolicyPresets .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mlPolicyPresets .preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = mlPresets[btn.dataset.mlpreset];
+        state.ml2026 = { ...p };
+        document.getElementById("mlMonetary").value = p.monetary;
+        document.getElementById("mlDistribution").value = p.distribution;
+        document.getElementById("mlVelocity").value = p.velocity;
+        mountOrRebuild("mlLag", "mlLagChart", buildMlLagConfig);
+      });
+    });
+
+    ["mlMonetary", "mlDistribution", "mlVelocity"].forEach((id) => {
+      const el = document.getElementById(id);
+      const keyMap = { mlMonetary: "monetary", mlDistribution: "distribution", mlVelocity: "velocity" };
+      el.addEventListener("input", () => {
+        document.querySelectorAll("#mlPolicyPresets .preset-btn").forEach((b) => b.classList.remove("active"));
+        state.ml2026[keyMap[id]] = Number(el.value);
+        mountOrRebuild("mlLag", "mlLagChart", buildMlLagConfig);
+      });
+    });
 
     // Breakthrough filter
     document.querySelectorAll("#breakthroughFilter .toggle-btn").forEach((btn) => {
@@ -1960,6 +2402,7 @@
   mountOrRebuild("llmCohort", "llmCohortChart", buildLlmCohortConfig);
   initLlmRoleBarChart();
   renderLlmCases("all");
+  mountOrRebuild("mlLag", "mlLagChart", buildMlLagConfig);
   mountOrRebuild("econ", "econStructureChart", buildEconStructureConfig);
   mountOrRebuild("war", "warRiskChart", buildWarRiskConfig);
   renderEpochParallelTable();

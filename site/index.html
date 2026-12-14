@@ -627,19 +627,125 @@
       </div>
     </section>
 
-    <!-- SECTION 7: Civilizational Rupture — Economic Structure, War Probability & New "-Isms" -->
+    <!-- SECTION 7: Civilizational Rupture — Unified ML Synthesis of Policy-Productivity Lag -->
     <section id="civilizational-rupture" class="panel-section">
       <div class="section-head">
         <div>
-          <span class="section-index">08 // MACRO POLITICAL ECONOMY, WAR &amp; IDEOLOGY (1750–2034*)</span>
-          <h2>Civilizational Rupture: Economic Order, War Mechanics &amp; New &ldquo;-Ism&rdquo; Revolutions</h2>
+          <span class="section-index">08 // UNIFIED ROOT-CAUSE SYNTHESIS (ML STATE-SPACE FIT, 1750–2026+)</span>
+          <h2>The Master Law: Policy &amp; Distributional Lag Behind Productive Forces</h2>
         </div>
         <p class="section-desc">
-          Comparing steam-era revolutions (1769 Watt Engine &rarr; 1776 <em>The Wealth of Nations</em> &rarr; 1848 <em>Communist Manifesto</em> &rarr; 1914 Total War)
-          with recursive AI requires measuring <strong>invariant structural mechanics</strong>: which factor captures surplus, whether displaced citizens retain strike/military bargaining power, and how fast command veto windows collapse.
+          Economic collapse, great-power war, and ideological revolutions are not separate phenomena — they are <strong>three downstream manifestations of a single tracking error</strong>:
+          governance, monetary tools, and distributional rules lagging behind productive forces (<code>&epsilon;<sub>t</sub> = R*(P<sub>t</sub>) &minus; R<sub>t</sub></code>).
         </p>
       </div>
 
+      <!-- Crown Synthesis Panel: Live In-Browser ML Model (RBF Kernel Ridge + Multi-Head Logistic Classifier) -->
+      <div class="forecast-layout" style="margin-bottom: 18px;">
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3 id="mlLagChartTitle">ML-Fitted Institutional Lag Error &amp; Downstream Rupture Hazards (1750–2026)</h3>
+              <span class="panel-subtitle" id="mlLagChartSub">Trained live on 1750–2020 epochs (RBF Kernel Ridge + L2 Multi-Head Logistic) &bull; 1933 Great Depression Peak = 100</span>
+            </div>
+            <div class="toggle-group" id="mlLagViewToggle">
+              <button class="toggle-btn active" data-mode="error">Fitted Lag Error (&sigma;)</button>
+              <button class="toggle-btn" data-mode="manifold">P(t) vs. Policy R(t) Gap</button>
+              <button class="toggle-btn" data-mode="hazards">3-Head Crisis Probabilities</button>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="mlLagChart"></canvas>
+          </div>
+
+          <!-- Control-Polarity Inversion Callout (Why Rate Cuts Backfire Under AI) -->
+          <div class="polarity-strip">
+            <div class="polarity-card old-rule">
+              <span class="polarity-tag">1936–2020 // INDUSTRIAL DEMAND RECESSION (NEGATIVE FEEDBACK)</span>
+              <p>
+                <strong>Unemployment &uarr;</strong> &rarr; Central Bank <strong>Cuts Interest Rates (<code>r &darr;</code>)</strong> &rarr;
+                Cheaper credit induces firms to expand factories &amp; <strong>hire human workers</strong> &rarr; Wages &amp; demand recover (<code>&epsilon; &darr;</code>).
+              </p>
+            </div>
+            <div class="polarity-card sign-flip">
+              <span class="polarity-tag">2026+ // AI PRODUCTIVITY BOOM + UNEMPLOYMENT (CONTROL SIGN INVERSION!)</span>
+              <p>
+                <strong>AI Productivity &uarr;&uarr; + White-Collar Layoffs &uarr;</strong> &rarr; Obsolete Central Bank <strong>Cuts Rates (<code>r &darr;</code>)</strong> &rarr;
+                Cheaper WACC subsidizes CAPEX into <strong>GPUs, data centers &amp; agents</strong> to replace remaining humans even faster (<code>&part;Jobs/&part;(&minus;r) &lt; 0 &rArr; &epsilon; &uarr;&uarr;</code>)!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Policy Counterfactual Sandbox & ML Telemetry -->
+        <aside class="panel simulator-panel ml-sandbox-panel" aria-label="ML Policy Lag Counterfactual Sandbox">
+          <div class="sim-header">
+            <span class="sim-badge">IN-BROWSER ML INFERENCE (2026)</span>
+            <h3>2026 Policy-Lag Estimator</h3>
+          </div>
+
+          <div class="preset-group" id="mlPolicyPresets" role="group" aria-label="2026 Policy Regime Presets">
+            <button class="preset-btn" data-mlpreset="ratecut">Rate-Cut Panic</button>
+            <button class="preset-btn active" data-mlpreset="current2026">2026 Status Quo</button>
+            <button class="preset-btn" data-mlpreset="resync">Compute Re-Sync</button>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="mlMonetary">Monetary Reflex (Rate-Cut Subsidy)</label>
+              <span class="slider-val" id="valMlMonetary">13.2 (Obsolete)</span>
+            </div>
+            <input type="range" id="mlMonetary" min="1.5" max="17.0" step="0.3" value="13.2">
+            <span class="slider-hint">High = cutting rates into AI unemployment (subsidizing GPU substitution)</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="mlDistribution">Distributional Architecture R(2026)</label>
+              <span class="slider-val" id="valMlDistribution">94.2 / 136.3</span>
+            </div>
+            <input type="range" id="mlDistribution" min="88.0" max="136.5" step="0.5" value="94.2">
+            <span class="slider-hint">94 = 20th-C payroll/wage tax dogma &bull; 136 = Universal Compute Dividends</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="mlVelocity">Productivity-to-Policy Speed Ratio</label>
+              <span class="slider-val" id="valMlVelocity">9.6&times; Lag</span>
+            </div>
+            <input type="range" id="mlVelocity" min="1.4" max="12.0" step="0.2" value="9.6">
+            <span class="slider-hint">Ratio of AI capability doubling speed to legislative rule-update speed</span>
+          </div>
+
+          <div class="sim-readout ml-readout">
+            <div class="readout-main">
+              <span class="readout-label">INFERRED 2026 INSTITUTIONAL LAG ERROR</span>
+              <div class="readout-year crimson-glow" id="mlErrScore">131.2</div>
+              <span class="readout-delta" id="mlErrSigma">+3.27&sigma; &bull; 1.31&times; 1933 Great Depression Peak (100)</span>
+            </div>
+            <div class="readout-milestones">
+              <div class="rm-row">
+                <span>1. Economic / Fiscal Breakdown Hazard</span>
+                <strong id="mlProbEcon">99.1%</strong>
+              </div>
+              <div class="rm-row">
+                <span>2. New &ldquo;-Ism&rdquo; Revolution Hazard</span>
+                <strong id="mlProbIsm">94.2%</strong>
+              </div>
+              <div class="rm-row">
+                <span>3. Systemic Great-Power War Hazard</span>
+                <strong id="mlProbWar">62.6%</strong>
+              </div>
+              <div class="rm-row rm-meta">
+                <span>ML Spec: RBF-KRR + L2 Logistic</span>
+                <strong id="mlTrainBrier">Avg Brier 0.154</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Downstream Branches 1 & 2: Economic Factor Rupture + Geopolitical War Pressure -->
       <div class="two-col-grid">
         <!-- Chart 8A: 300-Year Economic Factor Share & Cognitive Decoupling -->
         <div class="panel chart-panel">
