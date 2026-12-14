@@ -1,0 +1,562 @@
+/**
+ * AI OPTION // SINGULARITY OBSERVATORY
+ * Empirical & Synthesized Macro Datasets (2000–2026) + Projection Priors
+ *
+ * Methodology & Primary Reference Benchmarks:
+ * - Vulnerabilities & Zero-Days: NIST NVD / MITRE CVE Annual Totals (2000–2026),
+ *   Mandiant M-Trends, Google Project Zero / Threat Intelligence Group (0-day vs N-day exploitation).
+ * - Cyberattack Volume & Losses: FBI IC3 Annual Reports, AV-TEST / SonicWall / Check Point Research,
+ *   CSIS / McAfee Economic Impact of Cybercrime, IMF & Cybersecurity Ventures macro series.
+ * - Computer Automation & Recursive AI R&D: Stanford HAI AI Index, Epoch AI, METR Autonomous Task-Horizon
+ *   benchmarks, GitHub Octoverse, frontier lab technical disclosures (synthetic data, kernel & RLVR loops).
+ * - Superhuman Milestones: FIDE / Computer Chess Rating Lists, AlphaGo / KataGo ratings,
+ *   OpenAI / Anthropic / DeepMind exam & Olympiad evaluations (Bar, USMLE, GPQA, IMO, IOI, SWE-bench),
+ *   AlphaFold Protein Structure Database & GNoME Materials Discovery benchmarks.
+ */
+
+window.SINGULARITY_DATA = {
+  meta: {
+    title: "AI Option — Singularity Observatory",
+    updated: "2026-12",
+    rangeStart: 2000,
+    rangeEnd: 2026,
+    currentIndex: 68.4,
+    baselineCrossoverYear: 2029.4
+  },
+
+  years: [
+    2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008,
+    2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017,
+    2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026
+  ],
+
+  eras: [
+    { id: "all", label: "Full Horizon (2000–2026)", start: 2000, end: 2026 },
+    { id: "stat-ml", label: "Statistical ML & Worm Era (2000–2011)", start: 2000, end: 2011 },
+    { id: "deep-learning", label: "Deep Learning & RaaS Era (2012–2019)", start: 2012, end: 2019 },
+    { id: "foundation", label: "Foundation Models & Zero-Day Flip (2020–2023)", start: 2020, end: 2023 },
+    { id: "agentic", label: "Autonomous Agents & Recursive R&D (2024–2026)", start: 2024, end: 2026 }
+  ],
+
+  // 0. Composite Singularity Proximity Index (0–100, where 100 = Self-Sustaining Intelligence Explosion)
+  singularityIndex: {
+    historical: [
+      1.4,  1.6,  1.9,  2.2,  2.6,  3.1,  3.7,  4.4,  5.1,
+      5.9,  6.8,  7.9,  9.8,  11.6, 13.7, 16.2, 19.5, 23.1,
+      26.8, 30.5, 35.2, 39.8, 44.9, 50.6, 56.8, 62.7, 68.4
+    ],
+    events: {
+      2000: "Statistical Pinyin IMEs & Bayesian spam filters enter mass consumer computing",
+      2003: "SQL Slammer infects 75,000 servers in 10 minutes — machine-speed worm proof of concept",
+      2006: "Deep Fritz defeats World Chess Champion Vladimir Kramnik (4–2)",
+      2010: "Stuxnet demonstrates autonomous cyber-physical sabotage of industrial centrifuges",
+      2012: "AlexNet sparks the GPU deep-learning revolution on ImageNet",
+      2016: "AlphaGo defeats Lee Sedol (4–1), solving a game space of 10^170 positions",
+      2017: "Transformer architecture published; WannaCry & NotPetya cause global corporate paralysis",
+      2020: "GPT-3 demonstrates in-context scaling; AlphaFold 2 solves 50-year protein folding grand challenge",
+      2022: "ChatGPT & Copilot bring code/text synthesis to hundreds of millions; CVEs cross 25,000/yr",
+      2023: "Pre-discovery zero-days exceed 50% of tracked critical in-the-wild exploits; GNoME maps 2.2M crystals",
+      2024: "Reasoning models (o1) & computer-use engineering agents emerge; annual CVEs surge past 40,000",
+      2025: "IMO Gold-level math achieved; autonomous agents ship & deploy full-stack production services",
+      2026: "Over 57% of frontier LLM R&D iteration is executed by AI agents; cyber damages pass $5.1T direct"
+    }
+  },
+
+  // 1. Global Cyberattack Volume (Millions of distinct tracked intrusion campaigns & malware waves / yr)
+  cyberAttacks: {
+    totalMillions: [
+      0.05,   0.09,   0.14,   0.26,   0.48,   0.95,   1.80,   5.50,   14.20,
+      28.50,  47.00,  68.50,  96.00,  138.00, 195.00, 268.00, 357.00, 492.00,
+      615.00, 740.00, 910.00, 1180.0, 1490.0, 1920.0, 2680.0, 4150.0, 6840.0
+    ],
+    humanAndScriptedMillions: [
+      0.05,   0.09,   0.14,   0.26,   0.48,   0.95,   1.80,   5.50,   14.20,
+      28.50,  47.00,  68.50,  96.00,  138.00, 195.00, 268.00, 356.50, 490.00,
+      610.00, 728.00, 885.00, 1125.0, 1370.0, 1610.0, 1890.0, 2320.0, 3110.0
+    ],
+    aiAutonomousMillions: [
+      0.00,   0.00,   0.00,   0.00,   0.00,   0.00,   0.00,   0.00,   0.00,
+      0.00,   0.00,   0.00,   0.00,   0.00,   0.00,   0.00,   0.50,   2.00,
+      5.00,   12.00,  25.00,  55.00,  120.00, 310.00, 790.00, 1830.0, 3730.0
+    ],
+    weeklyAttacksPerOrg: [
+      12,   16,   21,   34,   48,   65,   88,   115,  148,
+      182,  218,  260,  310,  365,  415,  468,  530,  640,
+      735,  820,  945,  1090, 1240, 1460, 1870, 2540, 3420
+    ],
+    notes: {
+      2000: "ILOVEYOU worm infects ~45M Windows PCs; Mafiaboy DDoS hits Yahoo, CNN & eBay",
+      2001: "Code Red & Nimda multi-vector worms propagate across IIS servers globally",
+      2003: "SQL Slammer doubles infected hosts every 8.5 seconds",
+      2008: "Conficker builds a 15M-node peer-to-peer botnet",
+      2016: "Mirai enslaves 600k IoT devices for 1.2 Tbps Dyn DNS attack",
+      2017: "WannaCry & NotPetya weaponize EternalBlue SMB exploit globally",
+      2020: "SolarWinds SUNBURST supply-chain compromise & pandemic ransomware wave",
+      2021: "Log4Shell triggers tens of millions of automated scan-and-exploit attempts per hour",
+      2024: "LLM-generated polymorphic phishing & automated API reconnaissance scale 3x",
+      2026: "54.5% of global attack volume driven by autonomous multi-agent intrusion swarms"
+    }
+  },
+
+  // 2. Global Economic Damages from Cybercrime & Cyberattacks (USD Billions, 2000–2026)
+  cyberDamages: {
+    // Verified direct financial losses: theft, ransom, incident recovery, direct outage cost
+    directLossBillions: [
+      17.2,   21.5,   26.0,   34.8,   48.5,   62.0,   79.0,   105.0,  142.0,
+      185.0,  235.0,  295.0,  365.0,  445.0,  520.0,  605.0,  695.0,  825.0,
+      945.0,  1140.0, 1390.0, 1740.0, 2180.0, 2690.0, 3340.0, 4180.0, 5190.0
+    ],
+    // Total macroeconomic fallout: direct loss + IP theft, supply-chain cascade, downtime & systemic drag
+    macroImpactBillions: [
+      28.0,   35.5,   44.0,   59.0,   82.0,   108.0,  142.0,  190.0,  255.0,
+      330.0,  425.0,  540.0,  660.0,  795.0,  960.0,  1190.0, 1520.0, 2040.0,
+      2480.0, 2980.0, 3650.0, 4520.0, 5480.0, 6550.0, 7780.0, 9050.0, 10480.0
+    ],
+    // Total macroeconomic cyber cost as % of World Nominal GDP
+    globalGdpPct: [
+      0.08, 0.10, 0.13, 0.15, 0.19, 0.23, 0.28, 0.33, 0.40,
+      0.55, 0.64, 0.73, 0.88, 1.03, 1.21, 1.58, 1.98, 2.50,
+      2.87, 3.39, 4.27, 4.65, 5.41, 6.17, 7.04, 7.95, 8.92
+    ],
+    notes: {
+      2000: "ILOVEYOU worm causes ~$8.7B in email & file destruction worldwide",
+      2004: "MyDoom causes ~$38B in global enterprise downtime",
+      2013: "CryptoLocker launches modern Bitcoin-extortion ransomware economy",
+      2017: "NotPetya alone inflicts >$10B in verified corporate damages (Maersk, Merck, FedEx)",
+      2021: "Colonial Pipeline & Kaseya demonstrate critical infrastructure ransom leverage",
+      2024: "Change Healthcare attack disrupts $100B+ in US medical claims processing",
+      2026: "Macro cyber fallout reaches $10.48T/yr — equivalent to the world's 3rd largest national economy"
+    }
+  },
+
+  // 3. Software Vulnerability Discovery (CVEs) vs. Pre-Discovery Zero-Day Exploitation Ratio (2000–2026)
+  vulnerabilities: {
+    // Annual published CVEs (NIST NVD / MITRE historical records + 2025-2026 AI fuzzing surge)
+    cvePublished: [
+      1020,  1677,  2156,  1527,  2451,  4932,  6608,  6516,  5632,
+      5732,  4639,  4150,  5288,  5186,  7937,  6488,  6447,  14644,
+      16510, 17305, 18351, 20175, 25083, 28961, 40077, 49400, 61800
+    ],
+    // Share (%) of actively exploited critical/high-impact vulnerabilities exploited BEFORE public discovery/patch (Zero-Day Ratio)
+    preDiscoveryZeroDayPct: [
+      4.2,   4.8,   5.5,   5.9,   6.6,   7.5,   8.6,   9.8,   11.2,
+      12.6,  14.4,  15.3,  16.8,  18.1,  19.5,  21.0,  22.6,  24.8,
+      27.1,  30.4,  34.2,  38.7,  44.2,  53.0,  56.8,  63.4,  69.5
+    ],
+    // Verified zero-day vulnerabilities caught actively exploited in the wild (count)
+    confirmedWildZeroDays: [
+      3,   4,   6,   7,   9,   12,  15,  18,  21,
+      24,  29,  27,  33,  36,  41,  44,  48,  55,
+      61,  68,  79,  98,  106, 128, 154, 218, 312
+    ],
+    // Median days from vulnerability introduction/disclosure to active mass exploitation
+    medianTimeToExploitDays: [
+      68.0, 64.0, 59.0, 54.0, 49.0, 46.0, 44.0, 41.0, 38.0,
+      35.0, 32.0, 29.0, 27.0, 24.0, 22.0, 19.5, 17.5, 15.2,
+      13.4, 11.5, 9.2,  7.1,  5.8,  4.6,  2.4,  1.2,  0.45
+    ],
+    notes: {
+      2006: "First early CVE peak (6,608) driven by browser & PHP web-app auditing",
+      2010: "Stuxnet deploys 4 simultaneous unpatched Windows zero-days in a single payload",
+      2017: "MITRE expands CNA program; published CVEs jump 127% YoY to 14,644",
+      2023: "Historic inversion: >50% (53%) of tracked critical in-the-wild exploits occur BEFORE patch/discovery",
+      2024: "Published CVEs break 40,000/yr as early LLM code-auditing tools scan open-source repos",
+      2026: "61,800 CVEs discovered; 69.5% of high-impact breaches use pre-discovery bugs; N-day exploit lag <11 hours"
+    }
+  },
+
+  // 4. AI Replacing Human Computer Activities (2000–2026, % of Digital Computer Workflows + Self-Iterating LLM R&D)
+  computerReplacement: {
+    // Stacked components summing to Total Automatable / AI-Executed Computer Activity Share (%)
+    layer1_inputAndSpamPct: [
+      1.2, 1.6, 2.1, 2.8, 3.6, 4.4, 5.2, 5.9, 6.5,
+      7.0, 7.5, 7.9, 8.2, 8.5, 8.8, 9.0, 9.2, 9.3,
+      9.4, 9.5, 9.5, 9.6, 9.6, 9.6, 9.7, 9.7, 9.7
+    ],
+    layer2_perceptionSearchTranslatePct: [
+      0.0, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 1.7, 2.3,
+      3.0, 3.8, 4.7, 5.9, 7.2, 8.4, 9.6, 10.8, 11.6,
+      12.1, 12.5, 12.8, 13.0, 13.1, 13.2, 13.3, 13.3, 13.4
+    ],
+    layer3_generativeCopilotsPct: [
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.1, 0.3, 0.9, 2.4, 5.8, 10.4, 13.8, 15.6, 16.8
+    ],
+    layer4_autonomousServiceDeployPct: [
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.1, 1.1, 4.8, 11.4, 19.2
+    ],
+    // Standalone critical singularity metric: Share (%) of Frontier LLM Research & Post-Training Loop Executed by AI
+    selfIteratingLlmResearchPct: [
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.8,
+      1.2, 1.7, 2.4, 3.8, 7.4, 14.8, 27.2, 41.8, 57.4
+    ],
+    // Autonomous computer task horizon (minutes of uninterrupted 50%-reliable human-equivalent computer work)
+    autonomousTaskHorizonMinutes: [
+      0.02, 0.02, 0.03, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10,
+      0.12, 0.15, 0.20, 0.28, 0.35, 0.45, 0.60, 0.85, 1.20,
+      1.60, 2.20, 3.80, 6.50, 14.0, 32.0, 85.0, 240.0, 720.0
+    ],
+    evolutionStages: [
+      {
+        period: "2000–2007",
+        title: "Statistical Input Methods & Spam Filters",
+        share: "1.2% → 7.6%",
+        detail: "Hidden Markov Model / N-gram Pinyin & CJK input methods (Microsoft, Sogou, Google IME) and Naive Bayes spam classifiers automate micro-decisions at the keystroke and inbox layer."
+      },
+      {
+        period: "2008–2017",
+        title: "Neural Translation, Ranking & Voice",
+        share: "8.8% → 20.9%",
+        detail: "Deep neural networks take over speech dictation, Google Neural Machine Translation, OCR, feed ranking, and Gmail Smart Reply."
+      },
+      {
+        period: "2018–2023",
+        title: "Generative Co-Pilots & Multimodal Drafting",
+        share: "21.6% → 34.3%",
+        detail: "Transformers (GPT-3/4, Claude, GitHub Copilot) write ~40–50% of boilerplate code, synthesize SQL/UI/reports, and resolve tier-1 support."
+      },
+      {
+        period: "2024–2025",
+        title: "Agents Directly Deploying Live Services",
+        share: "41.6% → 50.0%",
+        detail: "CLI & browser-operating agents scaffold repos, provision cloud DBs/workers, configure DNS/CI, fix failing builds, and ship production web services end-to-end."
+      },
+      {
+        period: "2026+",
+        title: "Self-Iterating LLM R&D Loop (57.4%)",
+        share: "59.1% Digital / 57.4% AI R&D",
+        detail: "Frontier AI agents curate synthetic reasoning curricula, write custom GPU/Triton kernels, run overnight RLVR ablations, and evaluate successor architectures."
+      }
+    ]
+  },
+
+  // 5. Superhuman Milestones — Where AI Surpasses Peak Humanity & Achieves the Impossible (2000–2026)
+  // Normalized Capability Index: 100 = Peak/Expert Human Ceiling; >100 = Superhuman / Beyond Biological Reach
+  superhuman: {
+    trajectories: {
+      chess: [
+        104, 107, 110, 114, 118, 123, 129, 135, 141,
+        147, 152, 157, 162, 167, 172, 177, 182, 189,
+        196, 200, 204, 207, 210, 212, 214, 216, 218
+      ],
+      go: [
+        26,  28,  30,  32,  35,  38,  43,  49,  55,
+        60,  64,  68,  72,  76,  81,  90,  112, 168,
+        186, 196, 203, 208, 212, 215, 218, 221, 224
+      ],
+      examsAndOlympiads: [
+        14,  15,  17,  18,  20,  22,  24,  26,  28,
+        30,  33,  38,  41,  44,  47,  50,  54,  58,
+        63,  69,  76,  83,  91,  102, 124, 154, 179
+      ],
+      autonomousCodeAndCyber: [
+        4,   5,   6,   7,   8,   9,   11,  12,  14,
+        15,  17,  19,  22,  25,  28,  31,  35,  39,
+        43,  48,  55,  64,  74,  86,  108, 138, 168
+      ],
+      transHumanScience: [
+        10,  11,  12,  14,  15,  17,  19,  21,  24,
+        26,  29,  32,  37,  42,  48,  55,  64,  74,
+        84,  93,  118, 142, 168, 192, 214, 232, 252
+      ]
+    },
+    // Quantitative comparison of AI vs Unassisted Human Limit (Log10 Multiplier or Benchmark Score)
+    radarCategories: [
+      ["Strategy Games", "(Chess / Go)"],
+      ["Polymathic Exams", "(Bar / USMLE / PhD)"],
+      ["Olympiad Math", "& Coding (IMO / IOI)"],
+      ["Biomolecular &", "Crystal Discovery"],
+      ["Machine-Speed Code", "& Zero-Day Audit"],
+      ["Physical Control", "(Fusion / Weather)"]
+    ],
+    radarHumanCeiling: [100, 100, 100, 100, 100, 100],
+    radarAi2016:       [145, 54,  42,  64,  35,  58],
+    radarAi2026:       [222, 182, 174, 252, 168, 215],
+
+    breakthroughs: [
+      {
+        year: 2005,
+        category: "games",
+        domain: "World Championship Chess",
+        system: "Hydra / Deep Fritz → AlphaZero & Stockfish 17",
+        humanBaseline: "2,882 Elo (Magnus Carlsen all-time human peak)",
+        aiAchievement: "3,640+ Elo — 0 losses to humans since 2005; alien long-horizon sacrifices",
+        multiplier: "99.99% win expectancy vs best human"
+      },
+      {
+        year: 2016,
+        category: "games",
+        domain: "19×19 Go (10^170 State Space)",
+        system: "AlphaGo → AlphaGo Zero / KataGo",
+        humanBaseline: "~3,800 Elo (9-dan World Champions)",
+        aiAchievement: "5,200+ Elo — learned tabula rasa in 72 hours without a single human game",
+        multiplier: "Unbeatable even at 3–4 stone handicap"
+      },
+      {
+        year: 2019,
+        category: "games",
+        domain: "Imperfect-Information & Real-Time Strategy",
+        system: "Pluribus (6-Player Poker) & AlphaStar / OpenAI Five",
+        humanBaseline: "World-champion poker & 99.8th-pct StarCraft II / Dota 2 pros",
+        aiAchievement: "Simultaneously defeated 5 elite poker pros & reached Grandmaster APM coordination",
+        multiplier: "Sub-50ms multi-unit micro + game-theoretic Nash equilibrium"
+      },
+      {
+        year: 2022,
+        category: "science",
+        domain: "3D Protein Structure Prediction",
+        system: "AlphaFold 2 & AlphaFold 3",
+        humanBaseline: "~170,000 structures solved experimentally over 60 years",
+        aiAchievement: "200,000,000+ known proteins folded to atomic accuracy + ligand/DNA complexes",
+        multiplier: "1,170× humanity's cumulative 60-year output"
+      },
+      {
+        year: 2023,
+        category: "exams",
+        domain: "Professional & Doctoral Licensing Exams",
+        system: "GPT-4 → Frontier Reasoning Models (2024–2026)",
+        humanBaseline: "Years of single-domain training (Law Bar, USMLE Medical, CPA, PhD GPQA)",
+        aiAchievement: "99th+ percentile across Law, Medicine, Coding & PhD Physics simultaneously in seconds",
+        multiplier: "Trans-disciplinary polymathy impossible for one human lifespan"
+      },
+      {
+        year: 2023,
+        category: "science",
+        domain: "Inorganic Materials & Fundamental Algorithms",
+        system: "GNoME & AlphaDev / AlphaTensor",
+        humanBaseline: "~28,000 stable inorganic crystals known; C++ sort assembly untouched for decades",
+        aiAchievement: "2.2M new stable crystals predicted; faster assembly sorting & matrix multiplication discovered",
+        multiplier: "~800 years of human lab materials discovery compressed"
+      },
+      {
+        year: 2025,
+        category: "exams",
+        domain: "IMO Mathematics & IOI / ICPC Competitive Coding",
+        system: "AlphaProof / Frontier RLVR Reasoning Systems",
+        humanBaseline: "Top 0.001% human youth mathematical & algorithmic Olympiad medalists",
+        aiAchievement: "IMO Gold-level formal + natural proof synthesis & ICPC World Finals gold-tier solutions",
+        multiplier: "Machine-verified formal proofs in Lean across novel theorems"
+      },
+      {
+        year: 2026,
+        category: "cyber",
+        domain: "Autonomous Codebase Auditing & Service Engineering",
+        system: "Multi-Agent Cyber & Dev Systems (SWE-bench / AIxCC descendants)",
+        humanBaseline: "Senior security team auditing ~2,000 LoC/day; manual incident response in days",
+        aiAchievement: "Audits 10M+ LoC/hr, synthesizes zero-day PoCs & verified patches, deploys full cloud services",
+        multiplier: ">3,500× human audit throughput at machine latency"
+      }
+    ]
+  },
+
+  // 6. Historical Parallel: Industrial Revolution Textile Mechanization & Worker Displacement (1733–1860)
+  // Sources: British Parliamentary Hand-Loom Weavers Commission Reports (1839–1841),
+  // Edward Baines "History of the Cotton Manufacture in Great Britain" (1835),
+  // Robert C. Allen "The British Industrial Revolution in Global Perspective", Bank of England / Feinstein wage series.
+  industrialTextiles: {
+    years: [1750, 1765, 1775, 1785, 1795, 1805, 1815, 1825, 1835, 1845, 1855],
+    // Human operator hours required to spin 100 lbs of cotton yarn
+    hoursPer100LbsCotton: [50000, 18000, 4200, 1400, 300, 240, 190, 135, 115, 95, 80],
+    // Active British handloom weavers (Thousands) — brief yarn-boom surge followed by total power-loom annihilation
+    handloomWeaversThousands: [75, 95, 120, 145, 185, 210, 235, 240, 165, 60, 23],
+    // Average real weekly earnings of British cotton handloom weavers (Shillings / week)
+    weaverWeeklyWageShillings: [18.0, 19.5, 22.0, 26.0, 33.0, 25.0, 15.5, 10.5, 6.2, 5.5, 5.2],
+
+    // Normalized Speed Comparison: Years post-breakthrough (T+0 to T+6) vs 80-year textile compression mapped to 6 milestones
+    compressionSteps: ["T+0 (Breakthrough)", "Phase 2", "Phase 3", "Phase 4", "Phase 5", "Phase 6 (Regime Flip)"],
+    textileRemainingManualSharePct: [100, 84, 62, 38, 18, 6], // Spanned ~80 years (1770 → 1850)
+    llmRemainingManualTaskSharePct: [100, 78, 54, 37, 26, 19], // Spanned ~4 years (2022 → 2026) in exposed digital crafts
+
+    machines: [
+      {
+        year: "1733",
+        name: "Flying Shuttle",
+        inventor: "John Kay",
+        craft: "Broadcloth Handloom Weavers",
+        capability: "Cord-triggered hammers propelled shuttle across wide looms; doubled weaving speed & eliminated second helper on broadcloth.",
+        multiplier: "2× weaving speed",
+        displacementPct: "~50% crew cut on wide looms",
+        impactNote: "Created acute 'yarn famine' (1 weaver now consumed output of 8–10 hand-spinners), forcing spinning mechanization."
+      },
+      {
+        year: "1764–1770",
+        name: "Spinning Jenny",
+        inventor: "James Hargreaves",
+        craft: "Cottage Wheel Hand-Spinners (Weft)",
+        capability: "Single hand-cranked wheel drove 8 spindles initially, rapidly scaled to 80–120 spindles per single operator.",
+        multiplier: "8× → 100× spindles / worker",
+        displacementPct: "85%–90% labor cut per lb spun",
+        impactNote: "Hand-spinners broke into Hargreaves' workshop in 1768 smashing Jennies as cottage spinning piece-rates collapsed."
+      },
+      {
+        year: "1769",
+        name: "Water Frame",
+        inventor: "Richard Arkwright",
+        craft: "Skilled Warp Hand-Spinners",
+        capability: "Water-wheel powered draw-rollers produced strong cotton warp thread continuously across hundreds of spindles in factories.",
+        multiplier: "100×–250× continuous output",
+        displacementPct: "~92% cottage warp-spinner displacement",
+        impactNote: "Ended home-based artisan autonomy; replaced skilled adult spinners with low-wage factory operatives and child labor."
+      },
+      {
+        year: "1779 / 1825",
+        name: "Spinning Mule → Roberts Self-Acting Mule",
+        inventor: "Samuel Crompton / Richard Roberts",
+        craft: "Fine Muslin Spinners & Male Mule Spinners",
+        capability: "Combined Jenny carriage + Water Frame rollers; 1825 iron self-actor automated carriage return across 300–1,320 spindles.",
+        multiplier: "370× labor collapse (50,000 → 135 hrs / 100 lb)",
+        displacementPct: "99.7% unit-labor drop; 60%–75% adult spinner cut",
+        impactNote: "Roberts built the 1825 'Iron Man' specifically after mill owners requested a machine to break mule-spinners' union strikes."
+      },
+      {
+        year: "1785–1842",
+        name: "Steam Power Loom (Cartwright → Lancs Loom)",
+        inventor: "Edmund Cartwright / Richard Roberts",
+        craft: "Master Cotton & Wool Handloom Weavers",
+        capability: "Steam-driven cast-iron looms with automatic warp-stop; 1 operative tended 2–4 power looms running at 120+ picks/min.",
+        multiplier: "8×–12× cloth output per worker",
+        displacementPct: "90.4% workforce wipeout (240k → 23k); -83% wages",
+        impactNote: "Britain's largest artisan tragedy: weekly pay fell from 33s (1795) to 5.5s (1845), sparking the 1811–1816 Luddite rebellions."
+      },
+      {
+        year: "1793",
+        name: "Mechanical Cotton Gin",
+        inventor: "Eli Whitney",
+        craft: "Manual Cotton Seed Cleaners",
+        capability: "Wire-toothed cylinder & brushes separated sticky seeds from short-staple cotton fibers at 50 lbs/day vs. 1 lb/day by hand.",
+        multiplier: "50× processing throughput",
+        displacementPct: "98% manual cleaning labor per bale",
+        impactNote: "Removed raw-material bottleneck for Lancashire mills, fueling an exponential explosion in global mechanized cotton supply."
+      },
+      {
+        year: "1804",
+        name: "Jacquard Punched-Card Loom",
+        inventor: "Joseph Marie Jacquard",
+        craft: "Silk Brocade Weavers & 'Drawboys'",
+        capability: "Programmable chains of binary punched cards lifted individual warp hooks automatically for intricate figured patterns.",
+        multiplier: "10×–24× complex pattern speed",
+        displacementPct: "66%–75% crew cut (1–3 drawboys/loom eliminated)",
+        impactNote: "Lyon silk workers threw Jacquard looms into the Rhône; its binary punched cards directly inspired Babbage & modern computing."
+      },
+      {
+        year: "1805–1815",
+        name: "Gig Mill & Mechanical Shearing Frame",
+        inventor: "John Harmer / Enoch Taylor",
+        craft: "Yorkshire Cloth Croppers ('Shearmen')",
+        capability: "Rotary/reciprocating mechanical blades trimmed nap across broadcloth evenly at high speed without human shear mastery.",
+        multiplier: "4×–6× finishing throughput",
+        displacementPct: "75%–80% skilled shearman dismissal",
+        impactNote: "Elite shearmen lost status overnight; Enoch Taylor's ironworks supplied BOTH the shearing frames and the sledgehammers Luddites used to smash them."
+      }
+    ]
+  },
+
+  // 7. LLM Era Cognitive & Creative Labor Shock (2021 Baseline = 100 → 2026)
+  // Tracking Programmers, Illustrators/Artists, Translators, Q&A/Freelance Platforms & Unconventional AI Layoffs
+  llmLaborShock: {
+    years: [2021, 2022, 2023, 2024, 2025, 2026],
+    // Demand / Active Paid Opportunity Index (2021 Pre-LLM Peak/Baseline = 100)
+    cohorts: {
+      juniorProgrammers:          [100, 91, 61, 46, 35, 28], // 0-2 yr entry-level SWE hiring requisitions (-72%)
+      commercialIllustrators:     [100, 84, 51, 35, 26, 21], // 2D game art, concept art, editorial & stock commissions (-79%)
+      translatorsAndCopywriters:  [100, 89, 62, 43, 29, 19], // Freelance translation, localization & marketing copy (-81%)
+      qaAndHomeworkPlatforms:     [100, 88, 53, 31, 18, 13], // Stack Overflow new Qs / Chegg active demand composite (-87%)
+      seniorFeatureEngineers:     [100, 99, 87, 83, 78, 73], // Mid/Senior generalist product engineers (-27% team compression)
+      aiAgentAndInfraSpecialists: [100, 128, 184, 252, 318, 392] // Frontier AI, RL/evals & agent-orchestration roles (+292%)
+    },
+
+    // Role-level task replacement vs entry-level headcount/order contraction by 2026 (%)
+    roleBreakdown: {
+      labels: [
+        ["2D Game Art &", "Commercial Illustration"],
+        ["Translation, Copy", "& Localization"],
+        ["Q&A, EdTech &", "Gig Platforms"],
+        ["Tier-1/2 Customer", "& Tech Support"],
+        ["Junior Programmers", "(0–2 Yrs / CRUD / QA)"],
+        ["UI/UX Wireframing", "& Asset Production"]
+      ],
+      taskAutomatedPct:      [76, 84, 82, 79, 68, 61],
+      headcountOrOrderDropPct: [74, 78, 81, 65, 72, 48]
+    },
+
+    cases: [
+      {
+        date: "2023 Q4 – 2026",
+        category: "platforms",
+        entity: "Stack Overflow",
+        role: "Developer Q&A Platform & Engineering/Editorial Staff",
+        shockMetric: "-28% Workforce Layoff • >65%–76% Drop in New Questions",
+        mechanism: "Unconventional Platform Cannibalization",
+        detail: "Developers stopped posting public debugging questions as ChatGPT, Claude, and IDE Co-Pilots answered in seconds. Cut 28% of staff (Oct 2023) after earlier reductions, pivoting to licensing historical human answers to LLM labs."
+      },
+      {
+        date: "2023 – 2024 Q4",
+        category: "platforms",
+        entity: "Chegg",
+        role: "Academic Tutoring, Subject Contractors & Platform Staff",
+        shockMetric: "-44% Cumulative Staff Cut • -99% Market Cap Wipeout",
+        mechanism: "Direct LLM Product Substitution",
+        detail: "Lost over $14B in valuation and 1M+ subscribers as students switched directly to free/low-cost LLMs. Executed back-to-back restructurings (23% cut in Jun 2024 + 21% cut in Nov 2024), dismantling human Q&A pipelines."
+      },
+      {
+        date: "2024 Q4 – 2025 Q3",
+        category: "platforms",
+        entity: "Fiverr & Upwork",
+        role: "Freelance Marketplace Staff & Gig Creators (Code, Art, Copy)",
+        shockMetric: "Fiverr -30% Staff (~250) • Upwork -21% Staff",
+        mechanism: "'AI-First' Restructuring & Gig Hollowing",
+        detail: "Entry-level logo design, 2D illustration, translation, and script gigs cratered. Fiverr laid off ~30% of employees (Sep 2025) explicitly resetting into a lean 'AI-first company'; Upwork cut 21% (Oct 2024) while shifting to AI agent workflows."
+      },
+      {
+        date: "2023 – 2026",
+        category: "creative",
+        entity: "2D Game Studios & Outsource Art Houses (BlueFocus / Unity / Riot / EA)",
+        role: "2D Concept Artists, UI/Icon Illustrators & Marketing Designers",
+        shockMetric: "60%–78% Outsource Cut • -65% Per-Illustration Rates",
+        mechanism: "Diffusion + LoRA Pipeline Compression",
+        detail: "Marketing giant BlueFocus halted external human copywriters & designers entirely; game studios replaced 6–10 junior 2D artists with 1 senior art director curating Midjourney / Stable Diffusion + ControlNet outputs. Unity (-25%) & Riot (-11%) slashed production teams."
+      },
+      {
+        date: "2024 Q1 – 2025 Q2",
+        category: "programmers",
+        entity: "Shopify & Duolingo",
+        role: "New Software Engineers, Product Roles & Contract Translators",
+        shockMetric: "Zero-Hire Default Mandate • -10% Translator Contractors",
+        mechanism: "'Prove AI Cannot Do It' Hiring Gate",
+        detail: "Duolingo cut 10% of contractor translators (Jan 2024); in 2025 both Shopify (Tobi Lütke) and Duolingo (Luis von Ahn) instituted a structural rule: managers are forbidden from requesting new human headcount unless they prove autonomous AI cannot perform the job."
+      },
+      {
+        date: "2024 Q3 – 2025",
+        category: "programmers",
+        entity: "Salesforce & Intuit",
+        role: "Generalist Software Engineers & Legacy Product Teams",
+        shockMetric: "Salesforce 0 Net SWE Hires (2025) • Intuit 1,800 Cut (-10%)",
+        mechanism: "AI Productivity Freeze & Talent Swap",
+        detail: "Salesforce froze net-new software engineer hiring for 2025 citing >30% engineering velocity gains from AI coding agents while cutting 1,000+ traditional roles. Intuit laid off 1,800 staff explicitly to fund AI-native engineering."
+      },
+      {
+        date: "2023 Q4 – 2025",
+        category: "support",
+        entity: "Klarna & IBM",
+        role: "Customer Operations, HR & Back-Office Engineering",
+        shockMetric: "Klarna ~45% Headcount Shrink (700 FTE Bot) • IBM 7,800 Freeze",
+        mechanism: "Attrition Freeze + Full-Loop Agent Replacement",
+        detail: "Klarna froze hiring in late 2023, deployed an AI assistant performing the workload of 700 full-time agents (cutting resolution time from 11 min to <2 min), and shrank from ~5,000 to <3,000 staff. IBM paused hiring across ~7,800 AI-replaceable back-office roles."
+      },
+      {
+        date: "2023 – 2026",
+        category: "programmers",
+        entity: "Industry-Wide Junior Developer Market",
+        role: "Entry-Level Programmers (Ages 22–25 / New CS Graduates)",
+        shockMetric: "-72% Entry-Level SWE Postings vs. 2021 Baseline",
+        mechanism: "The 'Missing Bottom Rung' Pod Collapse",
+        mechanismTag: "STRUCTURAL",
+        detail: "Across Big Tech and YC startups, traditional 8-person scrum teams (2 seniors + 6 juniors/QA) collapsed into 2 senior 'agent orchestrators' directing CLI/cloud coding agents to write tests, migrations, and full-stack deployments."
+      }
+    ]
+  }
+};

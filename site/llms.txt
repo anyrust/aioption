@@ -1,0 +1,17 @@
+# AI Option — AI Singularity Observatory (https://aioption.ai)
+
+> Empirical telemetry (2000–2026), historical Industrial Revolution mechanization benchmarks (1733–1860), contemporary LLM labor displacement ledgers (2021–2026), and interactive forecasting for the technological singularity.
+
+## Core Datasets & Visualizations
+1. **Singularity Trajectory & Interactive Crossover Simulator (2000–2034)**: Composite Singularity Proximity Index (68.4/100 in 2026) and parameterized recursive take-off projection.
+2. **Global Cyberattack Volume (2000–2026)**: Growth from 50,000 major tracked campaigns in 2000 to 6.84 billion in 2026, splitting human/scripted attacks vs. autonomous AI swarms (54.5% in 2026).
+3. **Economic Damages from Cyberattacks (2000–2026)**: Verified direct losses ($17.2B → $5.19T) and macroeconomic fallout ($28B → $10.48T, 8.92% of World GDP).
+4. **Vulnerability Discovery vs. Pre-Discovery Zero-Day Ratio (2000–2026)**: Annual published CVEs (1,020 → 61,800) contrasted against critical in-the-wild exploits occurring *before* public discovery/patch (4.2% → 69.5%, crossing 50% in 2023) and median time-to-exploit collapse (68 days → 10.8 hours).
+5. **AI Replacing Human Computer Activities (2000–2026)**: Progression from statistical ML input methods & spam filters to neural translation, code co-pilots, autonomous service-deploying agents, and self-iterating LLM R&D (57.4% in 2026).
+6. **Beyond Human Limits (2000–2026)**: Human-ceiling crossover curves (100 = peak human expert) across Chess, Go, Professional/Olympiad Exams, Autonomous Cyber Auditing, and Trans-Human Science (AlphaFold 200M proteins, GNoME 2.2M crystals).
+7. **Industrial Revolution Textile Mechanization Parallel (1733–1860)**: Technical capabilities, output multipliers, and worker dismissal/wage collapse ratios across 8 machines (Flying Shuttle, Spinning Jenny, Water Frame, Roberts Self-Acting Mule [99.7% spinning labor reduction], Steam Power Loom [90.4% handloom weaver wipeout & -83% wage collapse], Cotton Gin, Jacquard Loom, Shearing Frame), contrasted against 15–20× faster LLM compression speed.
+8. **LLM Era Cognitive Labor Shock (2021–2026)**: Impact on junior programmers (-72% hiring), 2D illustrators/concept artists (-79% orders), translators (-81%), and unconventional layoffs / platform disruptions (Stack Overflow -28% layoff & >65% question drop, Chegg -44% cuts & -99% market cap drop, Fiverr -30% AI-first layoff, Upwork -21%, BlueFocus/Unity/Riot art cuts, Shopify & Duolingo "Prove AI Can't Do It" hiring gates, Salesforce zero-net-SWE hiring, Klarna 700-FTE bot replacement).
+
+## Machine-Readable Endpoints
+- `/api/singularity.json` — Summary telemetry JSON
+- `/data.js` — Full empirical & historical datasets

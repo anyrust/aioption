@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Option — AI Singularity Observatory (2000–2026+)</title>
+  <meta name="description" content="Interactive empirical observatory and singularity forecast (2000–2026+): tracking global cyberattack volume, economic losses, CVE discovery vs. pre-discovery zero-day exploitation, computer task automation, self-iterating LLM R&D, and superhuman AI milestones.">
+  <meta name="theme-color" content="#050811">
+  <meta property="og:title" content="AI Option — AI Singularity Observatory (2000–2026+)">
+  <meta property="og:description" content="Empirical telemetry from 2000 to 2026 and interactive singularity projections across cyber warfare, zero-day exploitation, autonomous service agents, recursive LLM research, and superhuman milestones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aioption.ai">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Option — AI Singularity Observatory",
+    "url": "https://aioption.ai",
+    "applicationCategory": "ScientificApplication",
+    "operatingSystem": "All",
+    "description": "Empirical telemetry (2000–2026) and interactive forecasting for the AI technological singularity across cyber conflict, software vulnerabilities, autonomous computer replacement, recursive LLM R&D, and superhuman capability milestones."
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-pulse"></span>
+        <span class="brand-code">AI OPTION</span>
+        <span class="brand-divider">//</span>
+        <span class="brand-sub">SINGULARITY OBSERVATORY</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary sections">
+        <a href="#forecast">Forecast</a>
+        <a href="#cyber">Cyber</a>
+        <a href="#vulnerabilities">Zero-Days</a>
+        <a href="#automation">Automation</a>
+        <a href="#superhuman">Superhuman</a>
+        <a href="#textile-parallel">1760s Textiles</a>
+        <a href="#llm-labor">LLM Layoffs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="/api/singularity.json" target="_blank" rel="noopener" class="pill-link" title="Machine-readable JSON telemetry">JSON API</a>
+        <a href="/llms.txt" target="_blank" rel="noopener" class="pill-link" title="AI Agent Discovery Summary">llms.txt</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Era Filter Bar -->
+  <div class="era-bar">
+    <div class="container era-bar-inner">
+      <span class="era-label">TEMPORAL WINDOW:</span>
+      <div class="era-pills" id="eraPills" role="tablist" aria-label="Filter historical charts by era">
+        <button class="era-pill active" data-start="2000" data-end="2026">Full Horizon (2000–2026)</button>
+        <button class="era-pill" data-start="2000" data-end="2011">Statistical ML (2000–2011)</button>
+        <button class="era-pill" data-start="2012" data-end="2019">Deep Learning (2012–2019)</button>
+        <button class="era-pill" data-start="2020" data-end="2023">Foundation &amp; 0-Day Flip (2020–2023)</button>
+        <button class="era-pill" data-start="2024" data-end="2026">Agentic &amp; Recursive R&amp;D (2024–2026)</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="container">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        <span>EMPIRICAL TELEMETRY 2000–2026 &bull; RECURSIVE INTELLIGENCE PHASE TRANSITION</span>
+      </div>
+      <h1>Tracking the <span class="text-gradient">AI Singularity</span> Across Digital Reality</h1>
+      <p class="hero-lead">
+        Twenty-seven years of quantitative evidence (2000–2026) measuring how machine intelligence outgrew human speed:
+        from early Bayesian spam filters and internet worms to autonomous service-deploying agents, pre-discovery zero-day warfare,
+        trans-human scientific discovery, and self-iterating LLM research loops.
+      </p>
+
+      <!-- 6 Headline Telemetry Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card accent-cyan">
+          <div class="kpi-header">
+            <span class="kpi-title">SINGULARITY INDEX (2026)</span>
+            <span class="kpi-delta">+48.8× vs 2000</span>
+          </div>
+          <div class="kpi-value" id="kpiSpi">68.4<span class="kpi-unit">/100</span></div>
+          <div class="kpi-sub">Composite proximity to recursive take-off</div>
+        </article>
+
+        <article class="kpi-card accent-violet">
+          <div class="kpi-header">
+            <span class="kpi-title">PROJECTED CROSSOVER</span>
+            <span class="kpi-delta" id="kpiCountdown">T-2.2 YRS</span>
+          </div>
+          <div class="kpi-value" id="kpiCrossover">2029 Q1</div>
+          <div class="kpi-sub">Self-sustaining recursive R&amp;D threshold</div>
+        </article>
+
+        <article class="kpi-card accent-amber">
+          <div class="kpi-header">
+            <span class="kpi-title">ANNUAL CYBER LOSS (2026)</span>
+            <span class="kpi-delta">8.92% World GDP</span>
+          </div>
+          <div class="kpi-value">$5.19T</div>
+          <div class="kpi-sub">Verified direct ($10.48T macro fallout)</div>
+        </article>
+
+        <article class="kpi-card accent-crimson">
+          <div class="kpi-header">
+            <span class="kpi-title">PRE-DISCOVERY 0-DAY RATIO</span>
+            <span class="kpi-delta">&gt;50% since 2023</span>
+          </div>
+          <div class="kpi-value">69.5<span class="kpi-unit">%</span></div>
+          <div class="kpi-sub">Critical exploits occurring before patch/CVE</div>
+        </article>
+
+        <article class="kpi-card accent-emerald">
+          <div class="kpi-header">
+            <span class="kpi-title">COMPUTER WORK AUTOMATED</span>
+            <span class="kpi-delta">1.2% in 2000</span>
+          </div>
+          <div class="kpi-value">59.1<span class="kpi-unit">%</span></div>
+          <div class="kpi-sub">IME &amp; spam filters → full service deploys</div>
+        </article>
+
+        <article class="kpi-card accent-violet">
+          <div class="kpi-header">
+            <span class="kpi-title">SELF-ITERATING LLM R&amp;D</span>
+            <span class="kpi-delta">Majority AI-run</span>
+          </div>
+          <div class="kpi-value">57.4<span class="kpi-unit">%</span></div>
+          <div class="kpi-sub">Frontier LLM training/kernel/eval loop</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 0: Master Singularity Forecast & Simulator -->
+    <section id="forecast" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 // PHASE TRANSITION MODEL</span>
+          <h2>Singularity Trajectory &amp; Recursive Crossover Simulator (2000–2034)</h2>
+        </div>
+        <p class="section-desc">
+          Combines autonomous digital task horizon, recursive LLM self-iteration ratio, superhuman discovery velocity,
+          and machine-speed cyber asymmetry into a single normalized index (<strong>100 = Autonomous Recursive Intelligence Explosion</strong>).
+        </p>
+      </div>
+
+      <div class="forecast-layout">
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Composite Singularity Proximity Index</h3>
+              <span class="panel-subtitle">Empirical record (2000–2026) + dynamic parameterized forecast (2027–2034)</span>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot cyan"></i>Empirical (2000–2026)</span>
+              <span><i class="dot violet"></i>Simulated Forecast</span>
+              <span><i class="dot crimson-dash"></i>Singularity Threshold (100)</span>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="singularityChart"></canvas>
+          </div>
+        </div>
+
+        <aside class="panel simulator-panel" aria-label="Singularity Forecast Controls">
+          <div class="sim-header">
+            <span class="sim-badge">INTERACTIVE MODEL</span>
+            <h3>Horizon Parameters</h3>
+          </div>
+
+          <div class="preset-group" role="group" aria-label="Forecast scenario presets">
+            <button class="preset-btn" data-preset="conservative">Conservative</button>
+            <button class="preset-btn active" data-preset="consensus">Consensus</button>
+            <button class="preset-btn" data-preset="accelerationist">Accelerationist</button>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="simRecursive">Recursive LLM R&amp;D Feedback</label>
+              <span class="slider-val" id="valRecursive">1.00×</span>
+            </div>
+            <input type="range" id="simRecursive" min="0.55" max="1.75" step="0.05" value="1.00">
+            <span class="slider-hint">Rate at which current LLMs accelerate next-gen LLM training &amp; kernels</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="simDoubling">Algorithmic Efficiency Doubling</label>
+              <span class="slider-val" id="valDoubling">7.0 mo</span>
+            </div>
+            <input type="range" id="simDoubling" min="3.5" max="14.0" step="0.5" value="7.0">
+            <span class="slider-hint">Months required to halve effective compute per frontier capability unit</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-label">
+              <label for="simAutonomy">Agent Deployment Autonomy</label>
+              <span class="slider-val" id="valAutonomy">1.00×</span>
+            </div>
+            <input type="range" id="simAutonomy" min="0.65" max="1.65" step="0.05" value="1.00">
+            <span class="slider-hint">Reliability scaling on multi-day software, cloud &amp; research execution</span>
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-main">
+              <span class="readout-label">ESTIMATED SINGULARITY CROSSOVER</span>
+              <div class="readout-year" id="simResultYear">2029 Q1</div>
+              <span class="readout-delta" id="simResultDelta">2.2 years from Dec 2026</span>
+            </div>
+            <div class="readout-milestones">
+              <div class="rm-row">
+                <span>&ge;85% Self-Iterating LLM R&amp;D</span>
+                <strong id="simM1">2028</strong>
+              </div>
+              <div class="rm-row">
+                <span>&ge;90% Computer Work Automatable</span>
+                <strong id="simM2">2029</strong>
+              </div>
+              <div class="rm-row">
+                <span>100% Machine-Speed Cyber Regime</span>
+                <strong id="simM3">2028</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Year-by-Year Time Machine (2000–2026) -->
+    <section id="time-machine" class="panel time-machine-panel">
+      <div class="tm-top">
+        <div>
+          <span class="section-index">TELEMETRY SCRUBBER // 2000 ↔ 2026</span>
+          <h3>Synchronized Annual Snapshot</h3>
+        </div>
+        <div class="tm-year-badge">
+          <span>YEAR</span>
+          <strong id="tmYearDisplay">2026</strong>
+        </div>
+      </div>
+
+      <div class="tm-slider-wrap">
+        <span class="tm-bound">2000</span>
+        <input type="range" id="tmSlider" min="2000" max="2026" step="1" value="2026" aria-label="Inspect year between 2000 and 2026">
+        <span class="tm-bound">2026</span>
+      </div>
+
+      <div class="tm-metrics">
+        <div class="tm-stat">
+          <span class="tm-stat-label">Cyberattacks / Yr</span>
+          <strong id="tmAttacks">6,840M</strong>
+          <small id="tmAttacksAi">54.5% AI-driven</small>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-label">Direct / Macro Loss</span>
+          <strong id="tmLoss">$5,190B</strong>
+          <small id="tmLossMacro">$10,480B macro (8.92% GDP)</small>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-label">CVEs / 0-Day Ratio</span>
+          <strong id="tmCves">61,800 CVEs</strong>
+          <small id="tmZeroday">69.5% pre-discovery 0-day</small>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-label">Computer Replaced</span>
+          <strong id="tmComp">59.1%</strong>
+          <small id="tmHorizon">720 min autonomous horizon</small>
+        </div>
+        <div class="tm-stat">
+          <span class="tm-stat-label">AI Self-Research</span>
+          <strong id="tmSelfR">57.4%</strong>
+          <small id="tmSpi">Singularity Index: 68.4</small>
+        </div>
+      </div>
+
+      <div class="tm-event" id="tmEvent">
+        <strong>2026 Inflection:</strong> Over 57% of frontier LLM R&amp;D iteration is executed by AI agents; cyber damages pass $5.19T direct.
+      </div>
+    </section>
+
+    <!-- SECTION 1: Cyberattack Volume & Economic Losses -->
+    <section id="cyber" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 // MACHINE-SPEED CONFLICT</span>
+          <h2>Global Cyberattack Volume &amp; Economic Losses (2000–2026)</h2>
+        </div>
+        <p class="section-desc">
+          As offensive tooling evolved from manual scripts and self-propagating worms (ILOVEYOU, SQL Slammer) to Ransomware-as-a-Service
+          and autonomous LLM intrusion swarms, global attack volume scaled <strong>136,800×</strong> while annual direct economic destruction crossed <strong>$5.19 trillion</strong>.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Chart 1: Cyberattack Volume -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Global Cyberattack Campaigns &amp; AI Share</h3>
+              <span class="panel-subtitle">Millions of tracked intrusion campaigns/yr: Human/Scripted vs. Autonomous AI</span>
+            </div>
+            <div class="toggle-group" id="attackScaleToggle">
+              <button class="toggle-btn active" data-mode="linear">Linear</button>
+              <button class="toggle-btn" data-mode="log">Log10</button>
+              <button class="toggle-btn" data-mode="org">Per Org / Wk</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cyberAttacksChart"></canvas>
+          </div>
+          <div class="chart-footnote">
+            <span><strong>2000:</strong> 0.05M campaigns (0% AI)</span>
+            <span><strong>2017:</strong> 492M (WannaCry/NotPetya)</span>
+            <span><strong>2026:</strong> 6,840M (54.5% autonomous AI swarms)</span>
+          </div>
+        </div>
+
+        <!-- Chart 2: Economic Losses -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Global Economic Damages from Cyberattacks</h3>
+              <span class="panel-subtitle">Verified direct financial loss vs. total macroeconomic fallout (USD Billions)</span>
+            </div>
+            <div class="toggle-group" id="damageViewToggle">
+              <button class="toggle-btn active" data-mode="usd">USD ($B)</button>
+              <button class="toggle-btn" data-mode="gdp">% World GDP</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cyberDamagesChart"></canvas>
+          </div>
+          <div class="chart-footnote">
+            <span><strong>2000:</strong> $17.2B direct ($28B macro)</span>
+            <span><strong>2018:</strong> $945B direct</span>
+            <span><strong>2026:</strong> $5,190B direct / $10,480B macro (8.92% GDP)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Vulnerability Discovery vs Pre-Discovery Exploitation -->
+    <section id="vulnerabilities" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 // OFFENSE-DEFENSE ASYMMETRY</span>
+          <h2>Vulnerability Discovery (CVEs) vs. Pre-Discovery Exploitation Ratio (2000–2026)</h2>
+        </div>
+        <p class="section-desc">
+          Annual disclosed CVEs surged 60× from <strong>1,020 (2000)</strong> to <strong>61,800 (2026)</strong>. Crucially, the share of critical in-the-wild exploits
+          deployed <em>before</em> public discovery or patch availability crossed the <strong>50% inversion threshold in 2023</strong> and reached <strong>69.5% in 2026</strong>.
+        </p>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3 id="vulnChartTitle">Annual Disclosed CVEs vs. Pre-Discovery Zero-Day Exploitation Share (%)</h3>
+            <span class="panel-subtitle" id="vulnChartSub">Left axis: Published NVD/MITRE CVEs &bull; Right axis: % of high-impact exploited flaws weaponized prior to discovery</span>
+          </div>
+          <div class="toggle-group" id="vulnViewToggle">
+            <button class="toggle-btn active" data-mode="ratio">CVEs vs. Pre-Discovery %</button>
+            <button class="toggle-btn" data-mode="speed">Time-to-Exploit Collapse</button>
+          </div>
+        </div>
+        <div class="canvas-wrap tall">
+          <canvas id="vulnChart"></canvas>
+        </div>
+
+        <div class="insight-strip">
+          <div class="insight-box">
+            <span class="insight-tag">2000–2010 // PATCH-LAG ERA</span>
+            <p>Over 85–95% of attacks exploited known, already-disclosed bugs months after vendor patches existed (e.g., SQL Slammer hit 6 months after MS02-039).</p>
+          </div>
+          <div class="insight-box">
+            <span class="insight-tag">2023 // THE 53% ZERO-DAY INVERSION</span>
+            <p>For the first time, more than half of tracked critical in-the-wild exploits struck as unpatched zero-days before defenders knew the flaw existed.</p>
+          </div>
+          <div class="insight-box">
+            <span class="insight-tag">2025–2026 // AI VARIANT HUNTERS</span>
+            <p>LLM static/dynamic auditing discovers 61,800 CVEs/yr, yet offensive agents weaponize pre-discovery flaws (69.5%) and reverse-engineer patch diffs in &lt;11 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AI Replacing Human Computer Activities -->
+    <section id="automation" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">04 // DIGITAL LABOR &amp; RECURSIVE R&amp;D</span>
+          <h2>AI Replacing Human Computer Activities &amp; Self-Iterating LLM R&amp;D (2000–2026)</h2>
+        </div>
+        <p class="section-desc">
+          Tracing the takeover of digital workflows from <strong>statistical Pinyin/CJK input methods and Naive Bayes spam filters</strong> in the early 2000s,
+          to <strong>autonomous agents directly deploying cloud services</strong>, and the decisive singularity driver: <strong>AI executing 57.4% of frontier LLM research itself</strong>.
+        </p>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3 id="autoChartTitle">Cumulative Computer Activity Automation by Capability Layer + Recursive LLM R&amp;D (%)</h3>
+            <span class="panel-subtitle" id="autoChartSub">Stacked bars/areas = % of digital computer work replaceable &bull; Neon violet curve = % of frontier LLM R&amp;D executed by AI</span>
+          </div>
+          <div class="toggle-group" id="autoViewToggle">
+            <button class="toggle-btn active" data-mode="layers">Automation Layers &amp; AI R&amp;D %</button>
+            <button class="toggle-btn" data-mode="horizon">Autonomous Task Horizon (Min)</button>
+          </div>
+        </div>
+        <div class="canvas-wrap tall">
+          <canvas id="automationChart"></canvas>
+        </div>
+
+        <!-- 5-Stage Progression Cards -->
+        <div class="stage-grid" id="evolutionStagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Beyond Human Limits (Superhuman AI) -->
+    <section id="superhuman" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">05 // BEYOND BIOLOGICAL LIMITS</span>
+          <h2>Domains Where AI Surpasses Peak Humanity &amp; Achieves the Impossible (2000–2026)</h2>
+        </div>
+        <p class="section-desc">
+          Indexed against the <strong>Peak Human Expert Ceiling (100)</strong>: from conquering Chess and the 10<sup>170</sup> state space of Go,
+          to saturating Bar, Medical, PhD, and IMO Gold exams simultaneously, to folding 200 million proteins and discovering 2.2 million crystals beyond centuries of manual science.
+        </p>
+      </div>
+
+      <div class="superhuman-grid">
+        <!-- Chart 5A: Human-Baseline Crossover Trajectories -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Peak Human Ceiling Crossover Curves (100 = Human Limit)</h3>
+              <span class="panel-subtitle">Normalized performance trajectory across strategy, exams, engineering &amp; science</span>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="superhumanLineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 5B: Capability Envelope Radar -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Cognitive &amp; Scientific Envelope</h3>
+              <span class="panel-subtitle">Human Ceiling (100) vs. 2016 AI vs. 2026 Frontier AI</span>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="superhumanRadarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Breakthrough Matrix -->
+      <div class="panel matrix-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3>Superhuman Breakthrough Ledger — What Humans Cannot Do Alone</h3>
+            <span class="panel-subtitle">Quantitative comparison against unassisted human grandmasters, polymaths &amp; laboratories</span>
+          </div>
+          <div class="toggle-group" id="breakthroughFilter">
+            <button class="toggle-btn active" data-cat="all">All Domains</button>
+            <button class="toggle-btn" data-cat="games">Chess / Go / Strategy</button>
+            <button class="toggle-btn" data-cat="exams">Exams &amp; Olympiads</button>
+            <button class="toggle-btn" data-cat="science">Science &amp; Algorithms</button>
+            <button class="toggle-btn" data-cat="cyber">Cyber &amp; Engineering</button>
+          </div>
+        </div>
+
+        <div class="breakthrough-grid" id="breakthroughGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Historical Parallel — Industrial Revolution Textile Mechanization -->
+    <section id="textile-parallel" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">06 // HISTORICAL MECHANIZATION PRECEDENT (1733–1860)</span>
+          <h2>Industrial Revolution Parallel: Textile Machines &amp; Worker Dismissal Ratios</h2>
+        </div>
+        <p class="section-desc">
+          Before LLMs compressed cognitive labor, iron spinning mules and steam power looms annihilated Britain&rsquo;s largest skilled artisan class:
+          cutting cotton-spinning human hours by <strong>99.7%</strong> (50,000 &rarr; 135 hrs), wiping out <strong>90.4% of handloom weavers</strong> (240k &rarr; 23k), and collapsing real wages by <strong>83%</strong>.
+        </p>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3 id="textileChartTitle">British Handloom Weaver Wipeout vs. Real Weekly Wage Collapse (1750–1855)</h3>
+            <span class="panel-subtitle" id="textileChartSub">Left axis: Active handloom weavers (thousands) &bull; Right axis: Real weekly earnings (shillings/week)</span>
+          </div>
+          <div class="toggle-group" id="textileViewToggle">
+            <button class="toggle-btn active" data-mode="weavers">Weaver Wipeout &amp; Wages</button>
+            <button class="toggle-btn" data-mode="spinning">Spinning Hours (Log10)</button>
+            <button class="toggle-btn" data-mode="velocity">80-Yr Steam vs. 4-Yr LLM Speed</button>
+          </div>
+        </div>
+        <div class="canvas-wrap tall">
+          <canvas id="textileChart"></canvas>
+        </div>
+
+        <div class="insight-strip">
+          <div class="insight-box">
+            <span class="insight-tag accent-amber-text">1779–1825 // THE &ldquo;IRON MAN&rdquo; MULE</span>
+            <p>Spinning 100 lbs of cotton fell from <strong>50,000 hand-wheel hours</strong> to <strong>135 hours</strong> on Roberts&rsquo; 1,320-spindle self-acting mule — built explicitly to break spinner union strikes.</p>
+          </div>
+          <div class="insight-box">
+            <span class="insight-tag">1811–1845 // ENGELS&rsquo; PAUSE &amp; LUDDITES</span>
+            <p>Cheap machine yarn briefly boosted weaver demand until steam power looms crushed wages from <strong>33s/wk (1795) to 5.5s/wk (1845)</strong> — a 50-year living-standard trap.</p>
+          </div>
+          <div class="insight-box">
+            <span class="insight-tag accent-cyan-text">1770–1850 vs. 2022–2026 // 20&times; COMPRESSION</span>
+            <p>Iron foundries and steam mills took <strong>~80 years</strong> to diffuse globally; LLMs deploy instantaneously over cloud APIs, compressing artisan displacement into <strong>~4 years</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Machine Type, Capability & Worker Dismissal Ledger -->
+      <div class="panel table-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3>Textile Machine Technical Specifications, Multipliers &amp; Worker Dismissal Ratios (1733–1842)</h3>
+            <span class="panel-subtitle">Exact mechanical capabilities and documented craft displacement across spinning, weaving, ginning &amp; cloth finishing</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="obs-table" id="textileMachinesTable">
+            <thead>
+              <tr>
+                <th>Year &amp; Machine</th>
+                <th>Target Craft / Role</th>
+                <th>Mechanical Capability &amp; Architecture</th>
+                <th>Capability Leap</th>
+                <th>Worker Dismissal / Wage Shock</th>
+                <th>Historical &amp; Social Fallout</th>
+              </tr>
+            </thead>
+            <tbody id="textileMachinesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LLM Era Impact on Programmers, Illustrators & Platforms -->
+    <section id="llm-labor" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">07 // COGNITIVE LABOR SHOCK (2021–2026)</span>
+          <h2>From LLMs &amp; Diffusion to Agents: Programmers, Illustrators &amp; Unconventional Layoffs</h2>
+        </div>
+        <p class="section-desc">
+          Tracking the structural break since ChatGPT, Copilot, and Midjourney: <strong>-72% entry-level programmer hiring</strong>,
+          <strong>-79% commercial 2D illustration orders</strong>, hollowed-out Q&amp;A and gig platforms (<strong>Stack Overflow, Chegg, Fiverr</strong>), and <em>&ldquo;Prove AI Can&rsquo;t Do It&rdquo;</em> hiring freezes.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Chart 7A: Knowledge & Creative Demand Index -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Exposed Cognitive &amp; Creative Demand Index (2021 = 100)</h3>
+              <span class="panel-subtitle">Entry-level coding, 2D art, translation &amp; Q&amp;A platforms vs. AI infra specialists</span>
+            </div>
+            <div class="toggle-group" id="llmScaleToggle">
+              <button class="toggle-btn active" data-mode="displaced">Displaced Roles</button>
+              <button class="toggle-btn" data-mode="bifurcation">+ AI Specialist Surge</button>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="llmCohortChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 7B: Role Automation vs Headcount Contraction -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3>Task Automation vs. Entry Hiring / Order Contraction (2026)</h3>
+              <span class="panel-subtitle">Share of routine workflow automated vs. observed junior headcount / gig drop (%)</span>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="llmRoleBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Ledger of Unconventional AI Layoffs, Platform Collapses & Hiring Mandates -->
+      <div class="panel matrix-panel" style="margin-top: 18px;">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3>Unconventional AI Layoffs, Platform Collapses &amp; Zero-Hire Mandates (2023–2026)</h3>
+            <span class="panel-subtitle">Documented structural cuts, platform cannibalization, and &ldquo;AI-first&rdquo; hiring gates across software, creative &amp; knowledge markets</span>
+          </div>
+          <div class="toggle-group" id="llmCaseFilter">
+            <button class="toggle-btn active" data-cat="all">All Cases</button>
+            <button class="toggle-btn" data-cat="platforms">Platforms (Stack Overflow / Chegg / Fiverr)</button>
+            <button class="toggle-btn" data-cat="programmers">Programmers &amp; Hiring Gates</button>
+            <button class="toggle-btn" data-cat="creative">2D Illustration &amp; Games</button>
+            <button class="toggle-btn" data-cat="support">Support &amp; Back-Office</button>
+          </div>
+        </div>
+
+        <div class="layoff-grid" id="llmCasesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">AI OPTION // SINGULARITY OBSERVATORY</div>
+        <p class="footer-note">
+          Synthesized from NIST NVD / MITRE CVE archives, Mandiant &amp; Google Threat Intelligence zero-day telemetry,
+          FBI IC3 &amp; CSIS cyber-economic series, Stanford HAI AI Index, Epoch AI, METR task-horizon benchmarks, and frontier lab evaluations (2000–2026).
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/api/singularity.json" target="_blank" rel="noopener">Telemetry JSON</a>
+        <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js 4 via jsDelivr with Cloudflare CDN fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+          onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'"></script>
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

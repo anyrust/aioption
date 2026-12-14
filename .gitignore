@@ -1,11 +1,11 @@
 # Environment
 .env
 
-# Foundry
-contracts/out/
-contracts/cache/
-contracts/lib/
-contracts/broadcast/
+# Archived Foundry artifacts
+archive/**/contracts/out/
+archive/**/contracts/cache/
+archive/**/contracts/lib/
+archive/**/contracts/broadcast/
 
 # Python
 __pycache__/
@@ -16,9 +16,11 @@ venv/
 # Docker
 *.tar
 
-# IDE
+# IDE, Wrangler & Local Agent Worktrees
 .vscode/
 .idea/
+.claude/
+.wrangler/
 
 # OS
 .DS_Store

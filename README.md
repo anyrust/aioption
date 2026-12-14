@@ -1,166 +1,52 @@
-# AI Option
+# AI Option — AI Singularity Observatory (2000–2026+)
 
-**The Unstoppable Prediction Market — Trustless AI Judgment, On-Chain Settlement.**
+Interactive empirical observatory and forecasting dashboard tracking the phase transition toward recursive machine intelligence from **2000 to 2026** and beyond.
 
-AI Option is a fully decentralized prediction market where outcomes are resolved by AI models running inside Trusted Execution Environments (TEEs), with all order book matching and settlement executed on-chain on Ethereum. No admin keys. No human appeals. No single point of failure.
+## Core Telemetry & Visualizations
 
----
+1. **Singularity Trajectory & Recursive Crossover Simulator (2000–2034)**
+   - Composite Singularity Proximity Index (`0–100`, where `100` represents self-sustaining recursive intelligence takeoff).
+   - Interactive parameters for *Recursive LLM R&D Feedback*, *Algorithmic Efficiency Doubling*, and *Agent Deployment Autonomy*.
+2. **Global Cyberattack Volume (2000–2026)**
+   - Tracks the scaling of global intrusion campaigns (`0.05M` → `6,840M/yr`), separating traditional human/scripted botnets from AI-orchestrated & autonomous multi-agent swarms (`54.5%` in 2026), with Linear, Log10, and Per-Organization Weekly views.
+3. **Global Economic Damages from Cyberattacks (2000–2026)**
+   - Harmonized series measuring verified direct financial losses (`$17.2B` → `$5.19T/yr`), total macroeconomic fallout (`$28B` → `$10.48T/yr`), and share of World Nominal GDP (`0.08%` → `8.92%`).
+4. **Software Vulnerability Discovery (CVEs) vs. Pre-Discovery Zero-Day Ratio (2000–2026)**
+   - Contrasts annual published NVD/MITRE CVEs (`1,020` → `61,800`) against the percentage of critical in-the-wild exploits weaponized *before* public discovery or patch availability (`4.2%` → `69.5%`, crossing the `50%` inversion threshold in 2023), plus median time-to-exploit collapse (`68 days` → `<11 hours`).
+5. **AI Replacing Human Computer Activities & Self-Iterating LLM R&D (2000–2026)**
+   - Models the five-stage progression from statistical ML input methods (Pinyin/CJK IMEs) & Naive Bayes spam filters, to neural search/translation, generative code co-pilots, autonomous agents directly deploying live cloud services, and the recursive share of frontier LLM R&D executed by AI itself (`57.4%` in 2026).
+6. **Beyond Biological Limits — Superhuman AI Milestones (2000–2026)**
+   - Human-ceiling crossover curves (`100 = Peak Human Expert`), capability radar, and filterable breakthrough ledger spanning Chess, Go, Bar/USMLE/PhD/IMO Gold exams, 200M folded proteins (AlphaFold), 2.2M inorganic crystals (GNoME), faster sorting assembly (AlphaDev), and machine-speed codebase auditing.
+7. **Historical Mechanization Precedent — Industrial Revolution Textile Workers (1733–1860)**
+   - Dual-axis British handloom weaver wipeout (`240,000` → `23,000`, `-90.4%`) & real weekly wage collapse (`33s/wk` → `5.2s/wk`, `-84%`), cotton-spinning unit-labor collapse (`50,000 hrs` → `135 hrs` on Roberts' Self-Acting Mule, `-99.7%`), 80-year steam vs. 4-year LLM compression velocity comparison (`~20×` speedup), and a full 8-machine technical specification & worker dismissal ledger (Flying Shuttle, Spinning Jenny, Water Frame, Spinning Mule / Self-Acting Mule, Steam Power Loom, Cotton Gin, Jacquard Punched-Card Loom, Mechanical Shearing Frame).
+8. **LLM Era Cognitive & Creative Labor Shock (2021–2026)**
+   - Exposed demand trajectories (`2021 = 100`) and role automation breakdowns across junior programmers (`-72%` entry-level hiring), commercial 2D illustrators & game artists (`-79%`), translators/copywriters (`-81%`), and Q&A/homework platforms (`-87%`), plus a filterable ledger of unconventional AI layoffs, platform cannibalization, and hiring freezes (**Stack Overflow** `-28%` cut & `>65%` question collapse, **Chegg** `-44%` cuts & `-99%` valuation wipeout, **Fiverr** `-30%` AI-first reset & **Upwork** `-21%`, **BlueFocus / Unity / Riot** art pipeline cuts, **Shopify & Duolingo** *"Prove AI Can't Do It"* hiring gates, **Salesforce** zero-net-SWE hiring & **Intuit** `1,800` AI swap, **Klarna** `700-FTE` bot replacement & **IBM** `7,800` back-office freeze).
 
-## Why AI Option?
+## Ultra-Low-Cost Cloudflare Pages Architecture
 
-Traditional prediction markets rely on centralized oracles or human dispute resolution. AI Option replaces both with **cryptographically attested AI inference**, delivering a market that is:
+The site in [`site/`](./site) is a **zero-build, pure static asset bundle** (zero Worker runtime invocations, unlimited free CDN requests & bandwidth on Cloudflare Pages):
 
-- **Unstoppable** — Contracts renounce ownership after deployment. No admin can pause, upgrade, or censor the protocol.
-- **Permissionless** — Anyone can become a provider, developer, or user. No whitelists, no gatekeepers.
-- **Verifiable** — Every AI judgment is backed by a TEE attestation, verifiable on-chain against a registered Docker image fingerprint.
-- **Economically Secured** — Providers stake ETH as collateral and face slashing for invalid or unresponsive judgments, aligning incentives with market integrity.
-- **Gas-Optimized** — Batch settlement allows multiple positions to be resolved in a single transaction.
-
----
-
-## Architecture
-
+```text
+site/
+├── index.html             # Observatory UI, SEO & JSON-LD metadata
+├── styles.css             # Dark-observatory responsive design system
+├── data.js                # 2000–2026 annual empirical datasets & annotations
+├── app.js                 # Chart.js 4 controllers, era filters & singularity simulator
+├── _headers               # Cloudflare Pages native caching & CORS headers
+├── llms.txt               # AI agent readable summary
+└── api/
+    └── singularity.json   # Static edge-cached JSON telemetry endpoint
 ```
-PrefixRegistry (Namespace Registry)
-    ↓
-ProviderRegistry (Docker Fingerprint Verification + Provider Staking)
-    ↓
-BetFactory (Contract Factory)
-    ↓
-BetContract (Individual Market: Yes/No, Open/Close Positions, AI Resolution)
-    ↑
-TEE Judge (Docker → TEE Attestation → OpenRouter AI → Signed Verdict)
-```
 
-### How It Works
+### Cloudflare Pages Settings
+- **Build command**: *(None / empty)*
+- **Build output directory**: `site`
 
-1. **Developers** register a namespace prefix on-chain and deploy a Docker image containing their AI judge logic.
-2. The **Docker image fingerprint** is registered on `ProviderRegistry`, establishing the canonical reference for TEE attestation.
-3. **Providers** run the Docker image inside a TEE (e.g., dstack), stake ETH, and listen for resolution requests.
-4. **Users** create or trade positions in prediction markets via `BetFactory` → `BetContract`, using an on-chain order book model.
-5. When a market reaches its resolution condition, a **TEE-attested judge** calls OpenRouter (Claude, GPT, or any supported model), evaluates the outcome, and signs the result with a key derived from dstack KMS.
-6. The signed verdict is submitted on-chain, verified against the registered image fingerprint, and triggers settlement — distributing funds to winners.
-
----
-
-## Quick Start
-
-### 1. Install Dependencies
-
+### Local Preview
 ```bash
-# Solidity contracts
-cd contracts
-forge install OpenZeppelin/openzeppelin-contracts
-forge build
-
-# Docker judge
-cd ../docker-judge
-pip install -r requirements.txt
-```
-
-### 2. Deploy Contracts (Sepolia Testnet)
-
-```bash
-cd contracts
-cp ../.env.example .env
-# Edit .env with your DEPLOYER_PRIVATE_KEY
-
-forge script script/DeployAgentBet.sol:DeployAgentBet \
-  --rpc-url sepolia \
-  --broadcast \
-  --verify \
-  -vvvv
-```
-
-### 3. Register a Namespace Prefix
-
-```bash
-cast send <PREFIX_REGISTRY_ADDRESS> \
-  "register(string)" "v_t" \
-  --value 0.01ether \
-  --private-key $DEPLOYER_PRIVATE_KEY \
-  --rpc-url $SEPOLIA_RPC_URL
-```
-
-### 4. Register a Docker Image Fingerprint
-
-```bash
-# Build the Docker image
-cd docker-judge
-docker build -t agent-bet-judge:v1 .
-FINGERPRINT=$(docker inspect agent-bet-judge:v1 | jq -r '.[0].Id' | cut -d: -f2)
-
-# Register the fingerprint on-chain
-cast send <PROVIDER_REGISTRY_ADDRESS> \
-  "registerImage(string,bytes32)" "v_tjudge" "$FINGERPRINT" \
-  --private-key $DEPLOYER_PRIVATE_KEY \
-  --rpc-url $SEPOLIA_RPC_URL
-```
-
-### 5. Become a Provider (Stake ETH)
-
-```bash
-cast send <PROVIDER_REGISTRY_ADDRESS> \
-  "registerProvider(string,uint256,uint256)" \
-  "v_tjudge" 1 10000000000000000 \
-  --value 0.1ether \
-  --private-key $PROVIDER_PRIVATE_KEY \
-  --rpc-url $SEPOLIA_RPC_URL
-```
-
-### 6. Create a Market
-
-```bash
-# Use cast to call BetFactory.createBet()
-# Or deploy through the frontend interface
-```
-
-### 7. Run the TEE Judge
-
-```bash
-cd docker-judge
-OPENROUTER_API_KEY=sk-or-v1-... \
-ETH_PRIVATE_KEY=... \
-BET_CONTRACT_ADDRESS=0x... \
-PROVIDER_REGISTRY_ADDRESS=0x... \
-python judge.py
+python3 -m http.server 8788 --directory site
 ```
 
 ---
 
-## Contract Addresses (Sepolia)
-
-| Contract         | Address |
-| ---------------- | ------- |
-| PrefixRegistry   | TBD     |
-| ProviderRegistry | TBD     |
-| BetFactory       | TBD     |
-
----
-
-## Project Structure
-
-```
-aioption/
-├── contracts/           # Solidity Smart Contracts (Foundry)
-│   ├── src/
-│   │   ├── PrefixRegistry.sol      # Namespace prefix registration
-│   │   ├── ProviderRegistry.sol    # Image fingerprint & provider staking/slashing
-│   │   ├── BetFactory.sol          # Market contract factory
-│   │   └── BetContract.sol         # Individual market: yes/no, positions, AI resolution
-│   ├── script/
-│   │   └── DeployAgentBet.sol      # Deployment script
-│   └── test/
-├── docker-judge/        # TEE Judge — Docker image + AI resolution logic
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   ├── judge.py
-│   └── requirements.txt
-└── .env.example
-```
-
----
-
-## License
-
-MIT
+*Note: Legacy archived prototype files are preserved passively under [`archive/legacy-web3/`](./archive/legacy-web3) and are completely excluded from `site/` deployment.*
