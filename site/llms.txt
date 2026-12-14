@@ -1,6 +1,6 @@
 # AI Option — AI Singularity Observatory (https://aioption.ai)
 
-> Empirical telemetry (2000–2026), historical Industrial Revolution mechanization benchmarks (1733–1860), contemporary LLM labor displacement ledgers (2021–2026), and interactive forecasting for the technological singularity.
+> Empirical telemetry (2000–2026), Industrial Revolution mechanization benchmarks (1733–1860), post-LLM labor displacement ledgers (2021–2026), macro political-economy / war-risk / ideological rupture models (1750–2034), and interactive forecasting for the technological singularity.
 
 ## Core Datasets & Visualizations
 1. **Singularity Trajectory & Interactive Crossover Simulator (2000–2034)**: Composite Singularity Proximity Index (68.4/100 in 2026) and parameterized recursive take-off projection.
@@ -9,9 +9,13 @@
 4. **Vulnerability Discovery vs. Pre-Discovery Zero-Day Ratio (2000–2026)**: Annual published CVEs (1,020 → 61,800) contrasted against critical in-the-wild exploits occurring *before* public discovery/patch (4.2% → 69.5%, crossing 50% in 2023) and median time-to-exploit collapse (68 days → 10.8 hours).
 5. **AI Replacing Human Computer Activities (2000–2026)**: Progression from statistical ML input methods & spam filters to neural translation, code co-pilots, autonomous service-deploying agents, and self-iterating LLM R&D (57.4% in 2026).
 6. **Beyond Human Limits (2000–2026)**: Human-ceiling crossover curves (100 = peak human expert) across Chess, Go, Professional/Olympiad Exams, Autonomous Cyber Auditing, and Trans-Human Science (AlphaFold 200M proteins, GNoME 2.2M crystals).
-7. **Industrial Revolution Textile Mechanization Parallel (1733–1860)**: Technical capabilities, output multipliers, and worker dismissal/wage collapse ratios across 8 machines (Flying Shuttle, Spinning Jenny, Water Frame, Roberts Self-Acting Mule [99.7% spinning labor reduction], Steam Power Loom [90.4% handloom weaver wipeout & -83% wage collapse], Cotton Gin, Jacquard Loom, Shearing Frame), contrasted against 15–20× faster LLM compression speed.
-8. **LLM Era Cognitive Labor Shock (2021–2026)**: Impact on junior programmers (-72% hiring), 2D illustrators/concept artists (-79% orders), translators (-81%), and unconventional layoffs / platform disruptions (Stack Overflow -28% layoff & >65% question drop, Chegg -44% cuts & -99% market cap drop, Fiverr -30% AI-first layoff, Upwork -21%, BlueFocus/Unity/Riot art cuts, Shopify & Duolingo "Prove AI Can't Do It" hiring gates, Salesforce zero-net-SWE hiring, Klarna 700-FTE bot replacement).
+7. **Industrial Revolution Textile Mechanization Parallel (1733–1860)**: Technical capabilities, output multipliers, and worker dismissal/wage collapse ratios across 8 machines (Flying Shuttle, Spinning Jenny, Water Frame, Roberts Self-Acting Mule, Steam Power Loom, Cotton Gin, Jacquard Loom, Shearing Frame).
+8. **LLM Era Cognitive Labor Shock (2021–2026)**: Impact on junior programmers (-72% hiring), 2D illustrators (-79% orders), translators (-81%), and unconventional layoffs / platform collapses (Stack Overflow, Chegg, Fiverr, Upwork, BlueFocus, Shopify/Duolingo zero-hire mandates, Salesforce, Klarna).
+9. **Civilizational Rupture — Economics, War Probability & New "-Isms" (1750–2034)**:
+   - *Economic Factor Substitution*: GDP capture shifting from Land (1750: 62%) → Industrial Capital (1848: 42%) → Wage Labor (1965: 64%) → Autonomous Compute Capital (2034*: 40%), plus collapse of human strike bargaining leverage.
+   - *War & Escalation Mechanics*: 4-vector systemic conflict pressure benchmarked against 1914 (88), 1938 (94), and 1962 (82) vs. 2026 (69) & 2030 AGI Chokepoint Security Dilemma (81), alongside collapse of the human command veto window from 30 days (1805) to 12 minutes (1983) to <2 seconds (2030).
+   - *Ideological & "-Ism" Revolutions*: Structural bridge mapping Steam → *The Wealth of Nations* (1776) → Luddites (1811) → *Communist Manifesto* & 1848 Revolutions → Keynesianism onto 5 contending post-singularity doctrines (*Compute Feudalism*, *Universal Compute Dividendism*, *Thermodynamic Accelerationism / e/acc*, *Humanist Sanctuaryism / Neo-Butlerianism*, and *Algorithmic Cyber-Planning*).
 
 ## Machine-Readable Endpoints
 - `/api/singularity.json` — Summary telemetry JSON
-- `/data.js` — Full empirical & historical datasets
+- `/data.js` — Full empirical & macro-historical datasets

@@ -2,7 +2,7 @@
   "observatory": "AI Option — Singularity Observatory",
   "url": "https://aioption.ai",
   "updated": "2026-12",
-  "coverage": "1733-1860 Industrial Revolution textile mechanization parallel + 2000-2026 empirical AI/cyber trajectories + 2027-2034 singularity projections",
+  "coverage": "1733-1860 Industrial Revolution parallel + 1750-2034 macro political-economy & war-risk framework + 2000-2026 empirical AI/cyber telemetry",
   "headlineMetrics2026": {
     "singularityProximityIndex": 68.4,
     "projectedSingularityCrossover": "2029-Q1 (Base Consensus)",
@@ -18,7 +18,11 @@
     "industrialTextileSpinningLaborDropPct": 99.7,
     "britishHandloomWeaverDisplacementPct": 90.4,
     "juniorProgrammerHiringDropSince2021Pct": 72.0,
-    "commercialIllustrationOrderDropSince2021Pct": 79.0
+    "commercialIllustrationOrderDropSince2021Pct": 79.0,
+    "humanLaborGdpShare2026Pct": 50.0,
+    "projectedAutonomousComputeGdpShare2034Pct": 40.0,
+    "systemicConflictPressureIndex2026": 69.0,
+    "humanEscalationVetoWindow2026Seconds": 9.0
   },
   "coreDimensions": [
     "Singularity Trajectory & Recursive Crossover Simulator (2000-2034)",
@@ -28,6 +32,7 @@
     "AI Replacing Human Computer Activities & Self-Iterating LLM R&D (2000-2026)",
     "Beyond Human Limits: Chess, Go, Exams, Olympiads, 200M Proteins, 2.2M Crystals & Machine-Speed Cyber Reasoning (2000-2026)",
     "Historical Parallel — Industrial Revolution Textile Mechanization: Machine Capabilities & Worker Dismissal Ratios (1733-1860)",
-    "LLM Era Cognitive Labor Shock: Programmers, Illustrators, Platform Collapses (Stack Overflow, Chegg, Fiverr) & AI-First Hiring Freezes (2021-2026)"
+    "LLM Era Cognitive Labor Shock: Programmers, Illustrators, Platform Collapses (Stack Overflow, Chegg, Fiverr) & AI-First Hiring Freezes (2021-2026)",
+    "Civilizational Rupture: Economic Factor Substitution (1750-2034), Geopolitical War-Risk Mechanics (1914/1962 vs 2026-2030) & Contending Post-Singularity '-Isms' (Wealth of Nations / 1848 Parallel)"
   ]
 }

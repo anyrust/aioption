@@ -73,6 +73,8 @@
     autoMode: "layers",     // layers | horizon
     textileMode: "weavers", // weavers | spinning | velocity
     llmScaleMode: "displaced", // displaced | bifurcation
+    econMode: "factors",    // factors | decoupling
+    warMode: "vectors",     // vectors | veto
     sim: {
       recursive: 1.00,
       doubling: 7.0,
@@ -1370,6 +1372,333 @@
   }
 
   // =========================================================================
+  // 9. CIVILIZATIONAL RUPTURE: ECONOMIC STRUCTURE, WAR MECHANICS & NEW "-ISMS"
+  // =========================================================================
+  function buildEconStructureConfig(ctx) {
+    const E = D.civilizationalRupture.economicStructure;
+
+    if (state.econMode === "decoupling") {
+      document.getElementById("econChartTitle").textContent =
+        "The Cognitive Decoupling Scissors: Output vs. Wages & Strike Bargaining Power (1950–2034*)";
+      document.getElementById("econChartSub").textContent =
+        "Indexed (1950 = 100): Output explodes while human strike leverage collapses toward zero as servers don't strike";
+
+      return {
+        type: "line",
+        data: {
+          labels: E.decouplingYears,
+          datasets: [
+            {
+              label: "Real Output per Capita (1950 = 100)",
+              data: E.realOutputPerCapitaIdx,
+              borderColor: COLORS.emerald,
+              backgroundColor: createGradient(ctx, "rgba(16, 245, 155, 0.20)", "rgba(16, 245, 155, 0.0)"),
+              borderWidth: 2.8,
+              fill: true,
+              tension: 0.3,
+              pointRadius: 3.2
+            },
+            {
+              label: "Median Real Human Wage Index",
+              data: E.medianRealHumanWageIdx,
+              borderColor: COLORS.cyan,
+              borderWidth: 2.6,
+              tension: 0.3,
+              pointRadius: 3
+            },
+            {
+              label: "Human Strike & Production-Veto Leverage",
+              data: E.humanStrikeLeverageIdx,
+              borderColor: COLORS.crimson,
+              borderWidth: 2.8,
+              borderDash: [5, 3],
+              tension: 0.3,
+              pointRadius: 3.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: baseTooltip(E.notes)
+          },
+          scales: {
+            x: { grid: { color: COLORS.grid } },
+            y: {
+              min: 0,
+              max: 980,
+              grid: { color: COLORS.grid },
+              title: { display: true, text: "Index (1950 = 100)", color: COLORS.tick }
+            }
+          }
+        }
+      };
+    }
+
+    document.getElementById("econChartTitle").textContent =
+      "300-Year Factor Share of Global GDP (1750–2034*)";
+    document.getElementById("econChartSub").textContent =
+      "Land Rent → Physical Capital → Human Wage Labor → Autonomous Compute Capital (%)";
+
+    return {
+      type: "bar",
+      data: {
+        labels: E.epochs,
+        datasets: [
+          {
+            label: "Land & Natural Resource Rent (%)",
+            data: E.landAndResourceRentPct,
+            backgroundColor: "rgba(148, 163, 184, 0.42)",
+            borderColor: "#94a3b8",
+            borderWidth: 1,
+            stack: "gdp"
+          },
+          {
+            label: "Traditional Physical & Financial Capital (%)",
+            data: E.traditionalPhysicalCapitalPct,
+            backgroundColor: "rgba(255, 176, 32, 0.58)",
+            borderColor: COLORS.amber,
+            borderWidth: 1,
+            stack: "gdp"
+          },
+          {
+            label: "Human Physical & Cognitive Wage Labor (%)",
+            data: E.humanLaborWageSharePct,
+            backgroundColor: "rgba(0, 240, 255, 0.54)",
+            borderColor: COLORS.cyan,
+            borderWidth: 1,
+            stack: "gdp"
+          },
+          {
+            label: "Autonomous Compute, Weights & Agent Capital (%)",
+            data: E.autonomousComputeCapitalPct,
+            backgroundColor: "rgba(176, 102, 255, 0.88)",
+            borderColor: COLORS.violet,
+            borderWidth: 1,
+            stack: "gdp"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "top" },
+          tooltip: baseTooltip(E.notes)
+        },
+        scales: {
+          x: { stacked: true, grid: { color: COLORS.grid } },
+          y: {
+            stacked: true,
+            min: 0,
+            max: 100,
+            grid: { color: COLORS.grid },
+            ticks: { callback: (v) => v + "%" },
+            title: { display: true, text: "Share of Global Surplus / GDP (%)", color: COLORS.tick }
+          }
+        }
+      }
+    };
+  }
+
+  function buildWarRiskConfig(ctx) {
+    const W = D.civilizationalRupture.warMechanics;
+
+    if (state.warMode === "veto") {
+      document.getElementById("warChartTitle").textContent =
+        "Collapse of the Human Military Veto & Escalation Window (1805–2030*, Log10)";
+      document.getElementById("warChartSub").textContent =
+        "Deliberation time available before irreversible strategic strike: from 30 days (1805) to 12 min (1983) to 1.2 sec (2030*)";
+
+      return {
+        type: "line",
+        data: {
+          labels: W.vetoEpochs,
+          datasets: [
+            {
+              label: "Human Deliberation / Veto Window (Minutes, Log10)",
+              data: W.humanVetoWindowMinutes,
+              borderColor: COLORS.crimson,
+              backgroundColor: createGradient(ctx, "rgba(255, 59, 107, 0.28)", "rgba(255, 59, 107, 0.0)"),
+              borderWidth: 3,
+              fill: true,
+              tension: 0.25,
+              pointRadius: 3.8
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top" },
+            tooltip: baseTooltip({
+              "1914 (Mobilization)": "48-hour railway mobilization schedules trapped European monarchs into automatic escalation",
+              "1983 (Petrov Radar)": "Stanislav Petrov had ~12 minutes to judge a Soviet satellite nuclear launch warning as a false alarm",
+              "2026 (Drone/AI Swarm)": "9-second automated electronic/cyber/swarm counter-battery loop leaves humans as passive monitors",
+              "2030* (Autonomous C2)": "1.2-second machine-vs-machine zero-day grid & satellite kill-chain: waiting for human cabinet review = instant defeat"
+            })
+          },
+          scales: {
+            x: {
+              grid: { color: COLORS.grid },
+              ticks: { maxRotation: 25, minRotation: 15 }
+            },
+            y: {
+              type: "logarithmic",
+              grid: { color: COLORS.grid },
+              ticks: {
+                callback(val) {
+                  if (val === 0.01) return "0.6 sec";
+                  if (val === 0.1) return "6 sec";
+                  if (val === 1) return "1 min";
+                  if (val === 10) return "10 min";
+                  if (val === 100) return "1.7 hr";
+                  if (val === 1000) return "17 hr";
+                  if (val === 10000) return "7 days";
+                  return null;
+                }
+              },
+              title: { display: true, text: "Human Veto Window (Log Scale)", color: COLORS.crimson }
+            }
+          }
+        }
+      };
+    }
+
+    document.getElementById("warChartTitle").textContent =
+      "Systemic Great-Power War Pressure & Drivers (1914–2030*)";
+    document.getElementById("warChartSub").textContent =
+      "Benchmarked against 1914, 1938 & 1962 peaks: AGI first-strike panic vs. deterrence brake (0–100)";
+
+    return {
+      type: "bar",
+      data: {
+        labels: W.checkpoints,
+        datasets: [
+          {
+            type: "bar",
+            label: "Composite Systemic Conflict Pressure (0–100)",
+            data: W.compositeConflictRiskIdx,
+            backgroundColor: "rgba(255, 59, 107, 0.36)",
+            borderColor: COLORS.crimson,
+            borderWidth: 1,
+            borderRadius: 3,
+            order: 4
+          },
+          {
+            type: "line",
+            label: "First-Mover Hegemonic Panic (AGI / Chokepoint Fear)",
+            data: W.firstMoverHegemonicPanic,
+            borderColor: COLORS.amber,
+            borderWidth: 2.6,
+            pointRadius: 3.2,
+            tension: 0.28,
+            order: 1
+          },
+          {
+            type: "line",
+            label: "Machine-Speed Escalation (Loss of Human Veto)",
+            data: W.machineEscalationLossOfVeto,
+            borderColor: COLORS.violet,
+            borderWidth: 2.6,
+            pointRadius: 3.2,
+            tension: 0.28,
+            order: 2
+          },
+          {
+            type: "line",
+            label: "Nuclear Deterrence Brake (Stabilizer)",
+            data: W.nuclearDeterrenceBrake,
+            borderColor: COLORS.emerald,
+            borderWidth: 2.2,
+            borderDash: [5, 4],
+            pointRadius: 2.8,
+            tension: 0.28,
+            order: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "top" },
+          tooltip: baseTooltip(W.notes)
+        },
+        scales: {
+          x: {
+            grid: { color: COLORS.grid },
+            ticks: { maxRotation: 24, minRotation: 12 }
+          },
+          y: {
+            min: 0,
+            max: 105,
+            grid: { color: COLORS.grid },
+            title: { display: true, text: "Structural Pressure / Deterrence Index (0–100)", color: COLORS.tick }
+          }
+        }
+      }
+    };
+  }
+
+  function renderEpochParallelTable() {
+    const tbody = document.getElementById("epochParallelBody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    D.civilizationalRupture.epochParallel.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="td-craft" style="white-space:nowrap;">${row.dimension}</td>
+        <td>${row.industrialEra}</td>
+        <td>${row.aiSingularityEra}</td>
+        <td class="td-twist">${row.structuralTwist}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderNewIsms(category) {
+    const container = document.getElementById("newIsmsGrid");
+    if (!container) return;
+    container.innerHTML = "";
+    const items =
+      category === "all"
+        ? D.civilizationalRupture.newIsms
+        : D.civilizationalRupture.newIsms.filter((i) => i.type === category);
+
+    items.forEach((ism) => {
+      const card = document.createElement("article");
+      card.className = "ism-card";
+      card.innerHTML = `
+        <div>
+          <span class="ism-ancestor">ANCESTOR: ${ism.ancestor}</span>
+          <h4 class="ism-name">${ism.name}</h4>
+          <p class="ism-thesis">${ism.coreThesis}</p>
+        </div>
+        <div class="ism-meta-block">
+          <div class="ism-meta-row">
+            <span>Who Captures Surplus</span>
+            <div class="ism-owner">${ism.surplusOwner}</div>
+          </div>
+          <div class="ism-meta-row">
+            <span>Primary Rupture / Danger</span>
+            <div class="ism-risk">${ism.riskTrigger}</div>
+          </div>
+          <div class="ism-momentum">${ism.momentum2026}</div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // =========================================================================
   // RENDER STATIC CARDS & TIME MACHINE
   // =========================================================================
   function renderEvolutionStages() {
@@ -1581,6 +1910,8 @@
     bindToggleGroup("autoViewToggle", "autoMode", "automation", "automationChart", buildAutomationConfig);
     bindToggleGroup("textileViewToggle", "textileMode", "textile", "textileChart", buildTextileConfig);
     bindToggleGroup("llmScaleToggle", "llmScaleMode", "llmCohort", "llmCohortChart", buildLlmCohortConfig);
+    bindToggleGroup("econViewToggle", "econMode", "econ", "econStructureChart", buildEconStructureConfig);
+    bindToggleGroup("warViewToggle", "warMode", "war", "warRiskChart", buildWarRiskConfig);
 
     // Breakthrough filter
     document.querySelectorAll("#breakthroughFilter .toggle-btn").forEach((btn) => {
@@ -1599,6 +1930,15 @@
         renderLlmCases(btn.dataset.cat);
       });
     });
+
+    // Post-Singularity "-Isms" filter
+    document.querySelectorAll("#ismFilter .toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ismFilter .toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNewIsms(btn.dataset.cat);
+      });
+    });
   }
 
   // Initialize everything
@@ -1610,6 +1950,10 @@
   mountOrRebuild("llmCohort", "llmCohortChart", buildLlmCohortConfig);
   initLlmRoleBarChart();
   renderLlmCases("all");
+  mountOrRebuild("econ", "econStructureChart", buildEconStructureConfig);
+  mountOrRebuild("war", "warRiskChart", buildWarRiskConfig);
+  renderEpochParallelTable();
+  renderNewIsms("all");
   renderEvolutionStages();
   renderBreakthroughs("all");
   updateTimeMachine(2026);

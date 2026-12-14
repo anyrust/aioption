@@ -141,13 +141,13 @@ body {
 .topnav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 13px;
 }
 
 .topnav a {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.80rem;
   font-weight: 500;
   transition: color 0.18s ease;
   white-space: nowrap;
@@ -1034,6 +1034,96 @@ input[type="range"]::-moz-range-thumb {
   line-height: 1.5;
 }
 
+/* Civilizational Rupture & Post-Singularity "-Isms" */
+.td-twist {
+  color: #ffd7a8 !important;
+  background: rgba(255, 176, 32, 0.05);
+  border-left: 2px solid rgba(255, 176, 32, 0.4);
+}
+
+.ism-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ism-card {
+  background: rgba(5, 8, 17, 0.68);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ism-card:hover {
+  border-color: rgba(176, 102, 255, 0.52);
+  transform: translateY(-2px);
+}
+
+.ism-ancestor {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ism-name {
+  font-family: var(--font-display);
+  font-size: 1.0rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.ism-thesis {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ism-meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.75rem;
+}
+
+.ism-meta-row span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ism-owner {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.ism-risk {
+  color: #ffb4c6;
+}
+
+.ism-momentum {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--emerald);
+  background: rgba(16, 245, 155, 0.08);
+  border: 1px solid rgba(16, 245, 155, 0.25);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
 .insight-box p {
   margin: 0;
   font-size: 0.82rem;
@@ -1256,12 +1346,13 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .breakthrough-grid,
-  .layoff-grid {
+  .layoff-grid,
+  .ism-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .topnav {
     display: none;
   }
@@ -1286,7 +1377,8 @@ input[type="range"]::-moz-range-thumb {
   .tm-metrics,
   .stage-grid,
   .breakthrough-grid,
-  .layoff-grid {
+  .layoff-grid,
+  .ism-grid {
     grid-template-columns: 1fr;
   }
   .canvas-wrap,

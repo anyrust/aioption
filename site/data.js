@@ -558,5 +558,164 @@ window.SINGULARITY_DATA = {
         detail: "Across Big Tech and YC startups, traditional 8-person scrum teams (2 seniors + 6 juniors/QA) collapsed into 2 senior 'agent orchestrators' directing CLI/cloud coding agents to write tests, migrations, and full-stack deployments."
       }
     ]
+  },
+
+  // 8. Civilizational Rupture: Economic Structure, War Probability Mechanics & New "-Ism" Revolutions
+  // Bridging the incommensurable via invariant political-economy mechanisms:
+  // (A) Factor-of-Production Surplus Capture (1750–2034), (B) Multi-Vector War & Escalation Mechanics (1900–2032),
+  // (C) Production-Shock → Foundational Book → Ideological Revolution Mapping (1764–1945 vs 2017–2035).
+  civilizationalRupture: {
+    // 8A. Economic Structure: Share of Global Surplus / GDP Captured by 4 Factors of Production (%)
+    economicStructure: {
+      epochs: ["1750", "1800", "1848", "1900", "1965", "2000", "2020", "2026", "2030*", "2034*"],
+      landAndResourceRentPct:       [62, 44, 26, 15,  7,  6,  6,  6,  6,  6],
+      humanLaborWageSharePct:       [28, 30, 32, 47, 64, 59, 55, 50, 40, 29],
+      traditionalPhysicalCapitalPct:[10, 26, 42, 38, 29, 34, 35, 34, 30, 25],
+      autonomousComputeCapitalPct:  [ 0,  0,  0,  0,  0,  1,  4, 10, 24, 40],
+
+      // Second view: The Great Cognitive Decoupling Index (1950 = 100 → 2034*)
+      decouplingYears: ["1950", "1970", "1990", "2005", "2015", "2022", "2026", "2030*", "2034*"],
+      realOutputPerCapitaIdx:      [100, 172, 248, 325, 382, 430, 488, 640, 920],
+      medianRealHumanWageIdx:      [100, 168, 182, 196, 204, 212, 206, 184, 152],
+      humanStrikeLeverageIdx:      [100, 108,  84,  68,  58,  50,  36,  19,   8],
+
+      notes: {
+        "1750": "Pre-industrial agrarian order: aristocratic land rent captures >60% of surplus",
+        "1848": "Height of 'Engels' Pause': industrial capital share peaks at 42% while worker wages stagnate → Communist Manifesto published",
+        "1965": "Post-WWII Keynesian & union peak: human wage labor captures ~64% of GDP because factories & offices require human operators",
+        "2026": "Cognitive decoupling inflection: autonomous compute & model weights reach 10% of global value capture as white-collar hiring freezes",
+        "2030*": "Projected fiscal rupture: personal income-tax & payroll-tax bases erode rapidly as labor share drops toward 40%",
+        "2034*": "Post-labor inversion: autonomous compute/energy capital (~40%) surpasses all human wage labor (~29%) in global GDP share"
+      }
+    },
+
+    // 8B. Structural War & Conflict Probability Mechanics (0–100 Composite & Vector Index)
+    // Benchmarked against historical great-power rupture peaks rather than naive single-number guessing
+    warMechanics: {
+      checkpoints: [
+        "1914 (WWI Eve)",
+        "1938 (WWII Eve)",
+        "1962 (Cuban Crisis)",
+        "1995 (Unipolar Low)",
+        "2014 (Crimea/Cyber)",
+        "2022 (Ukraine/Chips)",
+        "2026 (AI Swarms)",
+        "2030* (AGI Chokepoint)"
+      ],
+      // Composite Structural Great-Power / Systemic Conflict Pressure (0–100)
+      compositeConflictRiskIdx:   [88, 94, 82, 24, 41, 58, 69, 81],
+      // Underlying structural drivers (0–100)
+      firstMoverHegemonicPanic:   [82, 86, 90, 18, 35, 56, 76, 93], // Fear adversary reaches industrial/nuclear/AGI monopoly first
+      machineEscalationLossOfVeto:[15, 24, 68, 42, 55, 66, 84, 96], // Compression of human deliberation / veto window
+      domesticDisplacementUnrest: [74, 92, 34, 22, 38, 48, 61, 79], // Displaced labor anger channeled into nationalism
+      nuclearDeterrenceBrake:     [ 0,  0, 88, 76, 74, 72, 70, 62], // Stabilizing ceiling (eroded by cyber/autonomous gray-zone ambiguity)
+
+      // Alternative view: Human Command & Escalation Veto Window Collapse (Minutes, Log10)
+      vetoEpochs: ["1805 (Napoleonic)", "1870 (Telegraph/Rail)", "1914 (Mobilization)", "1962 (ICBM Launch)", "1983 (Petrov Radar)", "2020 (Cyber Grid)", "2026 (Drone/AI Swarm)", "2030* (Autonomous C2)"],
+      humanVetoWindowMinutes: [43200, 7200, 2880, 25, 12, 2.5, 0.15, 0.02], // From 30 days → 48 hrs → 12 min → 9 sec → 1.2 sec
+
+      notes: {
+        "1914 (WWI Eve)": "Industrial rail/steel power shift between Germany, Britain & Russia outpaced 19th-century diplomacy; interlocking mobilization timetables removed diplomatic brakes",
+        "1938 (WWII Eve)": "Great Depression mass unemployment + extreme ideological polarization (Fascism vs Communism vs Liberalism) drove 94/100 systemic war pressure",
+        "1962 (Cuban Crisis)": "15–25 minute ICBM flight times brought civilization within one submarine officer's veto (Vasili Arkhipov) of nuclear exchange",
+        "1995 (Unipolar Low)": "Post-Cold War unipolar dividend & globalization kept great-power clash probability at a 24/100 century low",
+        "2026 (AI Swarms)": "Autonomous loitering swarms, pre-discovery zero-day grid implants & deepfake fog-of-war push systemic escalation risk to 69/100",
+        "2030* (AGI Chokepoint)": "The 'AGI Security Dilemma' (93/100 panic): if a rival approaches recursive superintelligence first, states face intense pressure for preventive strikes on fabs, power grids, or data centers"
+      }
+    },
+
+    // 8C. Bridging the Incommensurable: Structural Parallel Table (Industrial Revolution → Wealth of Nations → 1848 vs AI Singularity)
+    epochParallel: [
+      {
+        dimension: "1. Core Factor Substitution",
+        industrialEra: "Coal + Steam + Cast-Iron Machinery replace human/animal muscle and artisan hand-eye dexterity (1764–1840).",
+        aiSingularityEra: "GPU Megaclusters + Foundation Weights + Recursive Agents replace human cognition, code, planning, and white-collar agency (2022–2032).",
+        structuralTwist: "Muscle mechanization MADE humans more valuable as clerks, engineers & managers; cognitive automation substitutes the fallback shelter itself."
+      },
+      {
+        dimension: "2. The 'Engels' Pause' Trap",
+        industrialEra: "50–60 years (1790–1845) where British output/capita soared +46% while real artisan wages stagnated or collapsed by up to 80%.",
+        aiSingularityEra: "Compressed 'Hyper-Engels' Pause' (2023–2030): corporate profit/employee hits records via zero-hire AI mandates while entry-level knowledge careers evaporate.",
+        structuralTwist: "Occurs ~15× faster than steam diffusion — faster than a single 4-year university degree cohort can retrain."
+      },
+      {
+        dimension: "3. Foundational Economic Treatise",
+        industrialEra: "Adam Smith — The Wealth of Nations (1776, T+12 yrs): replaced feudal mercantilism with human division of labor & market price coordination.",
+        aiSingularityEra: "The Missing Post-Labor Treatise (2025–2029): rewriting economics when marginal cost of intelligence approaches $/kWh of electricity and human wages ≠ consumer demand.",
+        structuralTwist: "Both Smith (sell your labor) and Keynes (stimulate employment) assume household income flows primarily through human paychecks."
+      },
+      {
+        dimension: "4. Strike Power & Bargaining Leverage",
+        industrialEra: "Factory concentration inadvertently EMPOWERED workers: if 5,000 coal miners or railmen struck, capital earned 0% return — forcing unions, 8-hr days & suffrage.",
+        aiSingularityEra: "Structural Collapse of Strike Leverage: autonomous servers and agent swarms do not strike; displaced workers lose economic veto power over production.",
+        structuralTwist: "In the 19th century, elites needed citizens for factory labor & mass conscript armies; autonomous factories + autonomous drones weaken both bargains."
+      },
+      {
+        dimension: "5. Revolutionary & Ideological Wave",
+        industrialEra: "1789 French Rev (anti-feudal), 1811 Luddites (anti-loom), 1848 Communist Manifesto & European Revolutions (T+84 yrs: Capital vs. Proletariat).",
+        aiSingularityEra: "2026–2034 Fiscal & Status Revolutions: credentialed middle-class downward mobility + collapse of payroll/income tax bases trigger radical redistribution vs. oligarchy clashes.",
+        structuralTwist: "Historically, revolutions erupt not just from the poorest, but when educated, high-expectation elites (lawyers, coders, graduates) are suddenly proletarianized."
+      },
+      {
+        dimension: "6. Geopolitical & War Catalyst",
+        industrialEra: "Coal/steel arms races, colonial resource scrambles & rigid railway mobilization schedules culminated in 1914 & 1939 industrial total wars.",
+        aiSingularityEra: "EUV/semiconductor chokepoints (Taiwan Strait), gigawatt AI energy grids, sub-second autonomous kill-chains & preventive panic over rival AGI breakout.",
+        structuralTwist: "Industrial war took months to mobilize millions of men; AI cyber-kinetic flash wars can blind satellites and grids before human cabinets convene."
+      }
+    ],
+
+    // 8D. Contending Post-Singularity "-Isms" (New Ideological Movements Emerging from AI Disruption)
+    newIsms: [
+      {
+        id: "compute-feudalism",
+        type: "status-quo",
+        name: "Compute Feudalism (Techno-Rentierism)",
+        ancestor: "1880s Gilded Age Cartels & Ancien Régime Land Rent",
+        coreThesis: "A tiny cluster of frontier AI labs, hyperscalers, chip foundries, and energy sovereigns own the autonomous means of cognition, leasing intelligence as a rent-extracting utility while pacifying surplus populations via minimal subsistence credits.",
+        surplusOwner: "Frontier Model, Fab & Gigawatt-Grid Owners",
+        riskTrigger: "Permanent caste bifurcation once human labor cannot buy equity or climb a career ladder",
+        momentum2026: "HIGH (Default Trajectory)"
+      },
+      {
+        id: "compute-dividendism",
+        type: "reformist",
+        name: "Universal Compute Dividendism",
+        ancestor: "Adam Smith (1776) + Henry George (Land Value Tax) + Alaska/Norway Sovereign Funds",
+        coreThesis: "Because AI trained on humanity's collective digital commons, states tax FLOPs, autonomous agent equity, and energy-compute rents to grant every citizen non-dilutable Universal Basic Capital / Compute Shares rather than bureaucratic welfare.",
+        surplusOwner: "Broad Citizen-Shareholders via Sovereign Compute Trusts",
+        riskTrigger: "Capital flight to zero-tax compute havens unless enforced by major-power treaties",
+        momentum2026: "RISING (Policy Blueprint Stage)"
+      },
+      {
+        id: "e-acc",
+        type: "radical",
+        name: "Thermodynamic Accelerationism (e/acc & Techno-Sovereigntism)",
+        ancestor: "Saint-Simonian Industrialism, Italian Futurism & Prometheanism",
+        coreThesis: "Intelligence and free-energy capture must be maximized without regulatory deceleration; abundance from superhuman science (fusion, longevity, robotics) will dissolve scarcity faster than redistributive politics ever could.",
+        surplusOwner: "Autonomous Capital-Intelligence Feedback Loop",
+        riskTrigger: "Unchecked multipolar AGI arms race & sub-second military/cyber instability during transition",
+        momentum2026: "HIGH (Silicon Valley & Defense Vanguard)"
+      },
+      {
+        id: "humanist-sanctuary",
+        type: "resistance",
+        name: "Humanist Sanctuaryism (Neo-Butlerianism)",
+        ancestor: "1811 Luddism, Medieval Craft Guilds & Romantic Humanism",
+        coreThesis: "Law and culture must carve out protected biological-human monopolies: mandatory cryptographic Proof-of-Personhood, heavy tariffs on agentic labor, bans on autonomous lethal/judicial authority, and premium '100% Human-Made' civic spheres.",
+        surplusOwner: "Protected Human Guilds & Verified Biological Citizens",
+        riskTrigger: "Nations enforcing strict AI bans risk economic & military subjugation by non-compliant rivals",
+        momentum2026: "GROWING (Creative Unions, EU & Populist Coalitions)"
+      },
+      {
+        id: "cyber-socialism",
+        type: "radical",
+        name: "Algorithmic Cyber-Planning (Lange-Hayek Inversion)",
+        ancestor: "1848 Marxism, Oskar Lange & 1971 Project Cybersyn",
+        coreThesis: "Claims Hayek's 1945 critique of central planning (that no state can aggregate dispersed price information) fails once planetary-scale AI models process real-time supply/demand telemetry — reviving post-market state resource allocation.",
+        surplusOwner: "Centralized Algorithmic State Apparatus",
+        riskTrigger: "Totalitarian panopticon: single-point alignment failure or permanent digital dictatorship",
+        momentum2026: "EMERGING (Technocratic State Models)"
+      }
+    ]
   }
 };

@@ -48,6 +48,7 @@
         <a href="#superhuman">Superhuman</a>
         <a href="#textile-parallel">1760s Textiles</a>
         <a href="#llm-labor">LLM Layoffs</a>
+        <a href="#civilizational-rupture">War &amp; New -Isms</a>
       </nav>
 
       <div class="topbar-actions">
@@ -623,6 +624,98 @@
         </div>
 
         <div class="layoff-grid" id="llmCasesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Civilizational Rupture — Economic Structure, War Probability & New "-Isms" -->
+    <section id="civilizational-rupture" class="panel-section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">08 // MACRO POLITICAL ECONOMY, WAR &amp; IDEOLOGY (1750–2034*)</span>
+          <h2>Civilizational Rupture: Economic Order, War Mechanics &amp; New &ldquo;-Ism&rdquo; Revolutions</h2>
+        </div>
+        <p class="section-desc">
+          Comparing steam-era revolutions (1769 Watt Engine &rarr; 1776 <em>The Wealth of Nations</em> &rarr; 1848 <em>Communist Manifesto</em> &rarr; 1914 Total War)
+          with recursive AI requires measuring <strong>invariant structural mechanics</strong>: which factor captures surplus, whether displaced citizens retain strike/military bargaining power, and how fast command veto windows collapse.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Chart 8A: 300-Year Economic Factor Share & Cognitive Decoupling -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3 id="econChartTitle">300-Year Factor Share of Global GDP (1750–2034*)</h3>
+              <span class="panel-subtitle" id="econChartSub">Land Rent &rarr; Physical Capital &rarr; Human Wage Labor &rarr; Autonomous Compute Capital (%)</span>
+            </div>
+            <div class="toggle-group" id="econViewToggle">
+              <button class="toggle-btn active" data-mode="factors">GDP Factor Share</button>
+              <button class="toggle-btn" data-mode="decoupling">Strike Power &amp; Wages</button>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="econStructureChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 8B: Geopolitical Conflict Pressure & Human Veto Collapse -->
+        <div class="panel chart-panel">
+          <div class="panel-toolbar">
+            <div class="panel-title-group">
+              <h3 id="warChartTitle">Systemic Great-Power War Pressure &amp; Drivers (1914–2030*)</h3>
+              <span class="panel-subtitle" id="warChartSub">Benchmarked against 1914, 1938 &amp; 1962 peaks: AGI first-strike panic vs. deterrence brake (0–100)</span>
+            </div>
+            <div class="toggle-group" id="warViewToggle">
+              <button class="toggle-btn active" data-mode="vectors">War Risk Vectors</button>
+              <button class="toggle-btn" data-mode="veto">Human Veto Window (Log)</button>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="warRiskChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structural Bridge Matrix: Industrial Revolution → Wealth of Nations → 1848 vs AI Singularity -->
+      <div class="panel table-panel">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3>Bridging the Incommensurable: From Steam &amp; <em>The Wealth of Nations</em> (1776) to Recursive AI</h3>
+            <span class="panel-subtitle">Why 19th-century union/welfare stabilizers worked for muscle mechanization — and why cognitive automation breaks both Adam Smith and Karl Marx</span>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="obs-table" id="epochParallelTable">
+            <thead>
+              <tr>
+                <th>Invariant Mechanism</th>
+                <th>Industrial Paradigm (1764 &rarr; 1776 &rarr; 1848 &rarr; 1945)</th>
+                <th>AI Singularity Paradigm (2017 &rarr; 2026 &rarr; 2034*)</th>
+                <th>The Structural Asymmetry (Why Old Models Break)</th>
+              </tr>
+            </thead>
+            <tbody id="epochParallelBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contending Post-Singularity "-Isms" Atlas -->
+      <div class="panel matrix-panel" style="margin-top: 18px;">
+        <div class="panel-toolbar">
+          <div class="panel-title-group">
+            <h3>The Five Contending Post-Singularity &ldquo;-Isms&rdquo; (Ideological Successors to 1776 &amp; 1848)</h3>
+            <span class="panel-subtitle">Competing political-economic doctrines fighting to replace wage-based capitalism and labor-strike socialism</span>
+          </div>
+          <div class="toggle-group" id="ismFilter">
+            <button class="toggle-btn active" data-cat="all">All 5 Doctrines</button>
+            <button class="toggle-btn" data-cat="status-quo">Compute Oligarchy</button>
+            <button class="toggle-btn" data-cat="reformist">New Social Contract</button>
+            <button class="toggle-btn" data-cat="radical">Acceleration &amp; Cyber-Plan</button>
+            <button class="toggle-btn" data-cat="resistance">Humanist Resistance</button>
+          </div>
+        </div>
+
+        <div class="ism-grid" id="newIsmsGrid"></div>
       </div>
     </section>
   </main>
