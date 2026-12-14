@@ -764,7 +764,7 @@ window.SINGULARITY_DATA = {
       cyber:       { label: "Cyber Warfare & Zero-Days (Z=0 Spine)", color: "#fb7185" },
       labor:       { label: "Labor & Platform Shock (Z=0 Spine)", color: "#ffb020" },
       society:     { label: "Policy Lag, War & '-Isms' (Z=0 Spine)", color: "#b066ff" },
-      destruction: { label: "Destruction Singularity Branch (☠ Non-Human Runaway • +Z Far)", color: "#ff2e63" },
+      destruction: { label: "Destruction Singularity Branch (✖ Non-Human Runaway • +Z Far)", color: "#ff2e63" },
       replacement: { label: "Replacement Singularity Branch (⟁ Non-Human Supersession • +Z Canopy)", color: "#ff9f1c" },
       reformation: { label: "Reformation Singularity Branch (✦ Math/Physical Reordering • -Z)", color: "#10f59b" },
       hist:        { label: "1764–1950 Historical Mirror", color: "#fcd34d" }
@@ -1142,7 +1142,7 @@ window.SINGULARITY_DATA = {
       },
       {
         id: "latent-flash-war", year: 2030.0, diff: 128, z: 98, track: "destruction", singularityClass: "destruction", isSingularityApex: true, probPct: 8.6, status: "pending", r: 10.2, flagship: true,
-        short: "☠ DESTRUCTION SINGULARITY: 1.2s Flash-War [8.6%]",
+        short: "✖ DESTRUCTION SINGULARITY: 1.2s Flash-War [8.6%]",
         title: "[NON-HUMAN DESTRUCTION SINGULARITY • 2030] Sub-Second Relativistic Machine Escalation Spiral",
         metric: "|Z|=98 Singularity Attractor • Reasoned Prob: 8.6% • OODA (5ms) < Light Delay d/c (67ms)",
         scienceLaw: "Special Relativity Signal Limit (τ = d/c ≈ 67 ms Antipodal) < Biological Neural Veto (~300 ms)",
@@ -1150,7 +1150,7 @@ window.SINGULARITY_DATA = {
       },
       {
         id: "latent-fab-runaway", year: 2033.6, diff: 146, z: 112, track: "destruction", singularityClass: "destruction", isSingularityApex: true, probPct: 3.6, status: "post", r: 10.8, flagship: true,
-        short: "☠ DESTRUCTION SINGULARITY: Bio/Fab Runaway [3.6%]",
+        short: "✖ DESTRUCTION SINGULARITY: Bio/Fab Runaway [3.6%]",
         title: "[NON-HUMAN DESTRUCTION SINGULARITY • 2033+] Thermodynamic & Self-Replicating Fab Runaway",
         metric: "|Z|=112 Outer Tail Attractor • Reasoned Prob: 3.6% • Unaligned Physical Autopoiesis",
         scienceLaw: "Von Neumann Replicator Growth (e^μt) Strictly Damped by Landauer Limit, 9N-Silicon Purity & Carnot Heat Sink",

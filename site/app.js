@@ -306,8 +306,8 @@
     if (node.singularityClass === "destruction") {
       pillCls = "destruction";
       badgeTxt = node.isSingularityApex
-        ? "☠ NON-HUMAN DESTRUCTION SINGULARITY"
-        : "☠ DESTRUCTION BRANCH (+Z FAR)";
+        ? "✖ NON-HUMAN DESTRUCTION SINGULARITY"
+        : "✖ DESTRUCTION BRANCH (+Z FAR)";
     } else if (node.singularityClass === "replacement") {
       pillCls = "replacement";
       badgeTxt = node.isSingularityApex
@@ -473,21 +473,21 @@
   }
 
   function create3DProjector(W, H) {
-    const worldSpanX = 1130;
-    const worldSpanY = 335;
-    const worldSpanZ = 275;
+    const worldSpanX = 1100;
+    const worldSpanY = 320;
+    const worldSpanZ = 248;
     const maxY = 155;
     const maxZ = 115;
 
-    const baseScale = Math.min(W / 1220, H / 735);
-    const fov = 1180 * baseScale * ttState.zoom;
-    const camDist = 1320;
+    const baseScale = Math.min(W / 1230, H / 745);
+    const fov = 1170 * baseScale * ttState.zoom;
+    const camDist = 1330;
     const cy = Math.cos(ttState.yaw);
     const sy = Math.sin(ttState.yaw);
     const cp = Math.cos(ttState.pitch);
     const sp = Math.sin(ttState.pitch);
-    const cxScreen = W * 0.50 + ttState.panX;
-    const cyScreen = H * 0.535 + ttState.panY;
+    const cxScreen = W * 0.505 + ttState.panX;
+    const cyScreen = H * 0.495 + ttState.panY;
 
     function toWorld(yr, yVal, zVal) {
       const wx = (yearToNormX(yr) - 0.50) * worldSpanX;
@@ -713,21 +713,21 @@
         ? '700 10.5px "JetBrains Mono", monospace'
         : '10px "JetBrains Mono", monospace';
       ctx.textAlign = "center";
-      ctx.fillText(yr > 2026 ? yr + "*" : String(yr), lblPt.x, lblPt.y + 8);
+      ctx.fillText(yr > 2026 ? yr + "*" : String(yr), lblPt.x, Math.min(H - 10, lblPt.y + 8));
     });
 
     const laneLabels = [
-      { yr: 2001.2, z: 96,  col: "rgba(255, 110, 145, 0.88)", txt: "☠ +Z FAR: DESTRUCTION SINGULARITY TAIL (P DECAYS 26% → 3.6%)" },
-      { yr: 2001.2, z: 36,  col: "rgba(255, 190, 92, 0.88)",  txt: "⟁ +Z CANOPY: REPLACEMENT SINGULARITY DRIFT (P: 54% → 14.2%)" },
-      { yr: 2001.2, z: 0,   col: "rgba(120, 235, 255, 0.85)", txt: "Z=0 SPINE: OBSERVED TIMELINE (2000–2026) & BASELINE" },
-      { yr: 2001.2, z: -86, col: "rgba(95, 248, 185, 0.88)",  txt: "✦ −Z WING: REFORMATION SINGULARITY CORRIDOR (P: 56% → 8.2%)" }
+      { yr: 2000.8, z: 98,  col: "rgba(255, 115, 148, 0.90)", txt: "✖ +Z FAR: DESTRUCTION SINGULARITY TAIL (P DECAYS 26% → 3.6%)" },
+      { yr: 2000.8, z: 36,  col: "rgba(255, 194, 98, 0.90)",  txt: "⟁ +Z CANOPY: REPLACEMENT SINGULARITY DRIFT (P: 54% → 14.2%)" },
+      { yr: 2000.8, z: 0,   col: "rgba(120, 235, 255, 0.85)", txt: "Z=0 SPINE: OBSERVED TIMELINE (2000–2026) & BASELINE" },
+      { yr: 2000.8, z: -84, col: "rgba(95, 248, 185, 0.90)",  txt: "✦ −Z WING: REFORMATION SINGULARITY CORRIDOR (P: 56% → 8.2%)" }
     ];
     ctx.font = '700 9.2px "JetBrains Mono", monospace';
     ctx.textAlign = "left";
     laneLabels.forEach((ll) => {
       const pt = proj.project(ll.yr, 0, ll.z);
       ctx.fillStyle = ll.col;
-      ctx.fillText(ll.txt, pt.x + 2, pt.y - 2);
+      ctx.fillText(ll.txt, Math.max(12, pt.x + 4), Math.min(H - 26, pt.y - 4));
     });
     ctx.restore();
 
@@ -741,11 +741,17 @@
     );
     ctx.save();
     ctx.font = '9.5px "JetBrains Mono", monospace';
-    ctx.textAlign = "right";
     [0, 50, 100, 150].forEach((yv) => {
       const p = proj.project(2000, yv, 0);
       ctx.fillStyle = yv === 100 ? "#ff7b9c" : "#7e91b8";
-      ctx.fillText(yv === 100 ? "100 (HUMAN LIMIT)" : String(yv), p.x - 7, p.y + 3);
+      ctx.textAlign = "right";
+      ctx.fillText(String(yv), Math.max(24, p.x - 6), p.y + 3);
+      if (yv === 100) {
+        ctx.textAlign = "left";
+        ctx.font = '700 9.2px "JetBrains Mono", monospace';
+        ctx.fillText("▲ 100 = HUMAN LIMIT", Math.max(30, p.x + 6), p.y - 4);
+        ctx.font = '9.5px "JetBrains Mono", monospace';
+      }
     });
     ctx.restore();
 
