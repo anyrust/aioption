@@ -38,9 +38,12 @@ site/
     └── singularity.json   # Static edge-cached JSON telemetry endpoint
 ```
 
-### Cloudflare Pages Settings
-- **Build command**: *(None / empty)*
-- **Build output directory**: `site`
+### Cloudflare Deployment (`aioption.ai`)
+- **Zero-cost Static Assets CDN**: Configured in [`wrangler.jsonc`](./wrangler.jsonc) (`assets.directory = "./site"`, routed to `aioption.ai/*` with zero JS Worker runtime invocations and unlimited free static asset requests).
+- **Deploy update**:
+  ```bash
+  wrangler deploy
+  ```
 
 ### Local Preview
 ```bash

@@ -1,0 +1,13 @@
+{
+  "name": "aioption-site",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./site"
+  },
+  "routes": [
+    {
+      "pattern": "aioption.ai/*",
+      "zone_name": "aioption.ai"
+    }
+  ]
+}
