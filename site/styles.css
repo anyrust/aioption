@@ -1362,8 +1362,8 @@ input[type="range"]::-moz-range-thumb {
 
 .tt-zoom-hud {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  bottom: 38px;
+  right: 14px;
   display: flex;
   gap: 5px;
   z-index: 4;
