@@ -279,6 +279,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { display: false },
@@ -434,6 +435,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -526,6 +528,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -666,6 +669,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -809,6 +813,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -895,6 +900,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -1127,6 +1133,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -1263,6 +1270,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -1485,6 +1493,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -1627,6 +1636,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        layout: { padding: { left: 12, right: 6 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { position: "top" },
@@ -1655,10 +1665,10 @@
     D.civilizationalRupture.epochParallel.forEach((row) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="td-craft" style="white-space:nowrap;">${row.dimension}</td>
-        <td>${row.industrialEra}</td>
-        <td>${row.aiSingularityEra}</td>
-        <td class="td-twist">${row.structuralTwist}</td>
+        <td class="td-craft" style="width:17%;">${row.dimension}</td>
+        <td style="width:28%;">${row.industrialEra}</td>
+        <td style="width:28%;">${row.aiSingularityEra}</td>
+        <td class="td-twist" style="width:27%;">${row.structuralTwist}</td>
       `;
       tbody.appendChild(tr);
     });

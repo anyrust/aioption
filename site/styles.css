@@ -889,7 +889,6 @@ input[type="range"]::-moz-range-thumb {
   padding: 11px 12px;
   background: rgba(5, 8, 17, 0.72);
   border-bottom: 1px solid rgba(0, 240, 255, 0.25);
-  white-space: nowrap;
 }
 
 .obs-table td {
