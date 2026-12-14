@@ -449,10 +449,10 @@ body {
   width: 100%;
 }
 
-.simulator-deck-below {
+.simulator-panel.simulator-deck-below {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr) 290px;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
   padding: 13px 18px;
 }
@@ -1725,7 +1725,7 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .forecast-layout,
-  .simulator-deck-below,
+  .simulator-panel.simulator-deck-below,
   .deck-col-sliders {
     grid-template-columns: 1fr;
   }
